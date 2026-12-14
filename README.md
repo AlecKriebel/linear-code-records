@@ -2,7 +2,7 @@
 
 This repository gives generator matrices for 17 linear codes whose minimum distance is one higher than the lower bound in the tables of best known linear codes at [codetables.de](http://www.codetables.de) (maintained by Markus Grassl), as read on 14 December 2026 at 01:09 UTC. Deleting coordinates from two of the codes improves four more entries, so 21 entries of the tables change.
 
-The codes were found and verified on 13 December 2026, between 19:02 and 23:48 UTC.
+The codes were found and verified on 13 December 2026, between 19:02 and 23:48 UTC. This repository was first pushed on 14 December 2026 at 03:21 UTC.
 
 **Status.** Every minimum distance below was confirmed by three exact computations that share no code: a C program that enumerates every codeword, GAP with the GUAVA package, and a JavaScript enumeration in a web browser. A check with Magma, the system the tables are built with, has not been run yet. The codes have not been confirmed by the maintainer of the tables or by anyone else. The constructions are standard (quasi-cyclic codes, Construction X, extension by coordinates); what is new is the codes themselves.
 
@@ -104,13 +104,13 @@ Everything a search program reports is treated as a claim only. A code is record
 
 A code counts as new here if it beats all of the following.
 
-- **codetables.de.** The full tables for GF(5), GF(7), GF(8) and GF(9) and the pages of the individual entries were read again on 14 December 2026 at 01:09 UTC. All 21 entries still showed the old values. The entry dates are in the table above; the oldest is from 2001.
+- **codetables.de.** The full tables for GF(5), GF(7), GF(8) and GF(9) and the pages of the individual entries were read again on 14 December 2026 at 01:09 UTC, and once more at 03:22 UTC, just after the first push. All 21 entries still showed the old values. The entry dates are in the table above; the oldest is from 2001.
 - **MinT**, the database at mint.sbg.ac.at. For all 17 parameter sets its lower bound equals the table's or is lower (`results/mint.json`).
 - **Chen's database of quasi-twisted codes** (`tables/chen_entries.json`).
-- **Claims published in 2026 on GitHub, Zenodo and arXiv** that are not in the tables yet: about 1,800 parameter sets from some 40 sources, listed with their sources in `tables/overlay.json` and `tables/overlay2.json`. The lists were closed under puncturing, shortening, subcodes and lengthening before comparing. The GitHub sources were fetched again on 14 December 2026 at about 01:15 UTC and had not changed; Zenodo and arXiv were searched again at about the same time.
+- **Claims published in 2026 on GitHub, Zenodo and arXiv** that are not in the tables yet: about 1,800 parameter sets from some 40 sources, listed with their sources in `tables/overlay.json` and `tables/overlay2.json`. The lists were closed under puncturing, shortening, subcodes and lengthening before comparing. The GitHub sources were fetched again on 14 December 2026 at about 01:15 UTC and had not changed; Zenodo and arXiv were searched again at about the same time. All three were checked once more at about 03:25 UTC, just after the first push, with the same result.
 - Web searches for the exact parameters of each code.
 
-This area is moving quickly. Six of the 23 codes the search produced had been posted by other groups within the previous three weeks, and several new deposits about record codes appeared on Zenodo during the day of the search. It is possible that a claim was missed, or that someone posted one of these codes between the last check and the first commit of this repository.
+This area is moving quickly. Six of the 23 codes the search produced had been posted by other groups within the previous three weeks, and several new deposits about record codes appeared on Zenodo during the day of the search. It is possible that a claim was missed: the searches above only reach what is indexed under the terms that were tried.
 
 ## Limits
 
