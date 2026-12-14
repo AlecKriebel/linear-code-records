@@ -2,7 +2,7 @@
 
 New codes are reported to the maintainer of the tables by e-mail. The contact page of codetables.de gives the address as `codes [at] codetables.de` (Markus Grassl). Nothing in this repository sends anything: the message below is a draft to send by hand, with `codes/all_seventeen.magma` attached.
 
-Before sending, fill in the three places marked `<...>` and, if you can, run `codes/all_seventeen.magma` in Magma and adjust the sentence about verification.
+Before sending, put your name in the two places marked `<...>` and, if you can, run `codes/all_seventeen.magma` in Magma and adjust the sentence about verification.
 
 ---
 
@@ -22,7 +22,7 @@ I would like to report 17 linear codes that improve lower bounds in your tables 
 
 Construction. Eleven of the codes are quasi-cyclic codes with check polynomial (x-1)h(x) or (x-1)h1(x)h2(x), lengthened by one or two coordinates with Construction X, where the subcode is the quasi-cyclic code without the all-ones word and the auxiliary code is a repetition code. Five codes ([91,11,60] over GF(7); [97,10,69], [98,10,70], [99,10,71] and [115,10,84] over GF(9)) are extensions by one to three coordinates of codes of the same kind with parameters [90,11,59], [96,10,68] and [113,10,82], found by searching for coordinates that are nonzero on all codewords of low weight. [105,9,78] over GF(9) is a puncturing of [106,9,79].
 
-Generator matrices in Magma format are in the attached file all_seventeen.magma. The same matrices, the complete weight distributions and all programs are at <URL OF THIS REPOSITORY>.
+Generator matrices in Magma format are in the attached file all_seventeen.magma. The same matrices, the complete weight distributions and all programs are at https://github.com/AlecKriebel/linear-code-records.
 
 Verification. The minimum distance of every code was computed by enumerating all codewords with a C program, and independently with GAP and GUAVA. I have not run Magma on them.
 
