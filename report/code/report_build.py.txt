@@ -118,6 +118,16 @@ for tag, r in sorted(recs.items(), key=lambda kv: (kv[1]['q'], kv[1]['k'], kv[1]
 if not codes:
     print('no verified records'); sys.exit(1)
 
+# ---------- what is known from other sources: tables/concurrent/summary.json, written by verify/concurrent.py ----------
+CONC = json.load(open(os.path.join(ROOT, 'tables', 'concurrent', 'summary.json')))
+for c in codes:
+    e = CONC['entries'][c['id']]
+    assert e['kind'] == 'code' and e['A_d'] == c['Ad'], c['id']
+    c['others'] = e['others']
+new_codes = [c for c in codes if not c['others']]        # no other code with these parameters is known
+shared_codes = [c for c in codes if c['others']]         # another author's code reaches the same parameters
+assert new_codes and shared_codes
+
 def qname(q):
     return f'GF({q})'
 
@@ -152,8 +162,14 @@ def hint(c):
 
 def card_note(c, t_old, t_new):
     if t_new > t_old:
-        return f"Repairs any {t_new} damaged symbols out of {c['n']}; the previous best guaranteed {t_old}."
-    return f"Detects any {c['d'] - 1} damaged symbols out of {c['n']}; the previous best guaranteed {c['prev'] - 1}."
+        return f"Repairs any {t_new} damaged symbols out of {c['n']}; the best code in the tables guarantees {t_old}."
+    return f"Detects any {c['d'] - 1} damaged symbols out of {c['n']}; the best code in the tables guarantees {c['prev'] - 1}."
+
+def card_status(c):
+    """One line saying what is known from other sources about these parameters."""
+    if not c['others']:
+        return '<p class="card-status is-new">No other code with these numbers is known</p>'
+    return '<p class="card-status">Another author has a code that reaches these numbers too</p>'
 
 MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 def since_note(c):
@@ -169,14 +185,15 @@ for c in codes:
     t_old = (c['prev'] - 1) // 2
     t_new = (c['d'] - 1) // 2
     cards.append(f'''
-    <article class="card" id="card-{c['id']}">
+    <article class="card{'' if not c['others'] else ' shared'}" id="card-{c['id']}">
       <p class="card-field">Alphabet of {c['q']} symbols, {qname(c['q'])}</p>
       <p class="params" aria-label="A code of length {c['n']}, dimension {c['k']}, minimum distance {c['d']}">[{c['n']}, {c['k']}, <b>{c['d']}</b>]{sub(c['q'])}</p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>{c['prev']}</dd></div>
+        <div><dt>In the tables</dt><dd>{c['prev']}</dd></div>
         <div><dt>This code</dt><dd class="new">{c['d']}</dd></div>
         <div><dt>Proven ceiling</dt><dd>{c['ub']}</dd></div>
       </dl>
+      {card_status(c)}
       <p class="card-note">{card_note(c, t_old, t_new)} {fmt(c['q'] ** c['k'])} codewords.{since_note(c)}</p>
       <div class="verify" data-code="{c['id']}">
         <button type="button" class="btn" id="btn-{c['id']}">Check every codeword on this device</button>
@@ -185,33 +202,43 @@ for c in codes:
       </div>
     </article>''')
 
-feat = next((i for i, c in enumerate(codes) if c['id'] == 'q5_n100_k11_d63'),
-            next((i for i, c in enumerate(codes) if (c['d'] - 1) // 2 > (c['prev'] - 1) // 2), 0))
+feat = next((i for i, c in enumerate(codes) if c['id'] == 'q7_n89_k11_d59' and not c['others']),
+            next((i for i, c in enumerate(codes) if not c['others'] and (c['d'] - 1) // 2 > (c['prev'] - 1) // 2),
+                 next(i for i, c in enumerate(codes) if not c['others'])))
 fc = codes[feat]
+assert not fc['others']
 ft_new, ft_old = (fc['d'] - 1) // 2, (fc['prev'] - 1) // 2
 example = (f"Take the code marked [{fc['n']}, {fc['k']}, {fc['d']}]{sub(fc['q'])}. It sends {fc['n']} symbols, each with {fc['q']} possible values, "
            f"of which {fc['k']} carry information. That gives {fc['q']}<sup>{fc['k']}</sup> = {fmt(fc['q'] ** fc['k'])} permitted messages. Any two of them "
            f"differ in at least {fc['d']} places, so {ft_new} damaged symbols can always be repaired. The best code listed for that length and dimension "
-           f"guaranteed {fc['prev']}" + (f" and could repair {ft_old}." if ft_new > ft_old else ".")
-           + (f" Until now a distance of {fc['d']} with {fc['k']} information symbols needed {fc['nextlen']} transmitted symbols." if fc['nextlen'] else ""))
+           f"guarantees {fc['prev']}" + (f" and can repair {ft_old}." if ft_new > ft_old else ".")
+           + (f" In the tables, a distance of {fc['d']} with {fc['k']} information symbols needs {fc['nextlen']} transmitted symbols." if fc['nextlen'] else ""))
 # ---------- damage-and-repair demo on the featured code (prime fields only: symbols are shown as digits) ----------
+# The demo decodes by comparing with every codeword, so it needs a small code over a prime field. None of the codes without a
+# counterpart elsewhere is small enough, so it runs on one of the others and says so.
 demo_section = ''
-if fc['q'] in (2, 3, 5, 7) and fc['q'] ** fc['k'] <= 60_000_000:
+_small = [c for c in codes if c['q'] in (2, 3, 5, 7) and c['q'] ** c['k'] <= 60_000_000]
+dc = next((c for c in _small if c['id'] == 'q5_n100_k11_d63'), _small[0] if _small else None)
+if dc:
+    dt_new, dt_old = (dc['d'] - 1) // 2, (dc['prev'] - 1) // 2
     letters = 0
-    while 27 ** (letters + 1) <= fc['q'] ** fc['k']: letters += 1
+    while 27 ** (letters + 1) <= dc['q'] ** dc['k']: letters += 1
+    which = (f"the [{dc['n']}, {dc['k']}, {dc['d']}]{sub(dc['q'])} code from the list further down" if dc is not fc else "the code above")
+    aside = (" This code is one of those whose numbers another author has reached as well; the demonstration needs a code small enough to "
+             "search through in a few seconds, and the others are too large for that." if dc['others'] else "")
     demo_section = f'''  <section aria-labelledby="demo-h">
     <h2 id="demo-h">Try to break it</h2>
-    <p>Type a word of up to {words(letters)} letters. The page turns it into {fc['k']} symbols, and the code above stretches those into {fc['n']}, each a digit from 0 to {fc['q'] - 1}. Then damage the result: tap any cells to change them, or let the page change {ft_new} at random. Repair compares what is left with all {fmt(fc['q'] ** fc['k'])} codewords and takes the closest.</p>
-    <p>With {ft_new} damaged symbols or fewer, the closest codeword is always the one that was sent. That guarantee is what a minimum distance of {fc['d']} buys{f"; the best code listed before could promise {ft_old}" if ft_new > ft_old else ""}.</p>
-    <div class="demo" id="demo" data-code="{fc['id']}" data-letters="{letters}">
+    <p>Type a word of up to {words(letters)} letters. The page turns it into {dc['k']} symbols, and {which} stretches those into {dc['n']}, each a digit from 0 to {dc['q'] - 1}. Then damage the result: tap any cells to change them, or let the page change {dt_new} at random. Repair compares what is left with all {fmt(dc['q'] ** dc['k'])} codewords and takes the closest.</p>
+    <p>With {dt_new} damaged symbols or fewer, the closest codeword is always the one that was sent. That guarantee is what a minimum distance of {dc['d']} buys{f"; the best code in the tables promises {dt_old}" if dt_new > dt_old else ""}.{aside}</p>
+    <div class="demo" id="demo" data-code="{dc['id']}" data-letters="{letters}">
       <div class="demo-row">
         <label for="demo-word">Word</label>
         <input id="demo-word" type="text" maxlength="{letters}" value="HELLO" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <button type="button" class="btn small" id="demo-damage">Damage {ft_new} at random</button>
+        <button type="button" class="btn small" id="demo-damage">Damage {dt_new} at random</button>
         <button type="button" class="btn small" id="demo-repair">Repair</button>
         <button type="button" class="btn small ghost" id="demo-reset">Start again</button>
       </div>
-      <div class="strip" id="demo-grid" role="group" aria-label="The {fc['n']} transmitted symbols. Tap one to change it."></div>
+      <div class="strip" id="demo-grid" role="group" aria-label="The {dc['n']} transmitted symbols. Tap one to change it."></div>
       <div class="bar" role="progressbar" aria-label="Repair progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
       <p class="verdict" id="demo-status" aria-live="polite"></p>
     </div>
@@ -247,25 +274,100 @@ if redisc:
 else:
     redisc_section = ''
 
-rest = [cards[i].replace('Check every codeword on this device', 'Check every codeword') for i in range(len(cards)) if i != feat]
+def small_card(i):
+    return cards[i].replace('Check every codeword on this device', 'Check every codeword')
 NWC = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve'}
-if rest:
-    nrest = words(len(rest))
-    rest_section = f'''  <section class="wide">
-    <h2>The other {nrest} record{"s" if len(rest) != 1 else ""}</h2>
-    <p class="section-note">Each card has its own check. The larger codes over GF(9) take longest.</p>
+rest_new = [small_card(i) for i, c in enumerate(codes) if i != feat and not c['others']]
+rest_shared = [small_card(i) for i, c in enumerate(codes) if c['others']]
+
+def day(iso):
+    """'2026-11-28T19:00:00Z' -> '28 Nov 2026'"""
+    y, mo, dd = int(iso[0:4]), int(iso[5:7]), int(iso[8:10])
+    return f"{dd} {MONTHS[mo - 1]} {y}"
+MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+def day_long(iso, year=True):
+    """'2026-11-28T19:00:00Z' -> '28 November 2026', for running text"""
+    return f"{int(iso[8:10])} {MONTHS_LONG[int(iso[5:7]) - 1]}" + (f" {int(iso[0:4])}" if year else '')
+def day_time(iso):
+    """'2026-12-14T13:42:36Z' -> '14 Dec 2026, 13:42'"""
+    return f"{day(iso)}, {iso[11:16]}"
+
+SRC = CONC['sources']
+SRC_NAME = {'eulari': 'eulari', 'rajendiran': 'S. Rajendiran'}
+assert set(o['source'] for c in shared_codes for o in c['others']) <= set(SRC_NAME)
+OURS_PUBLIC = CONC['this_repository_public_utc']
+assert all(SRC[k]['public_utc'] > OURS_PUBLIC for k in SRC)          # both sources became public after the codes of this page
+_sent = sorted(o.get('emailed_utc_as_stated') for c in shared_codes for o in c['others'] if o.get('emailed_utc_as_stated'))
+assert _sent and _sent[-1] < '2026-12-13T18:00'                       # every stated date is before this session started
+n_other_codes = len({(o['source'], tuple(o['code'])) for c in shared_codes for o in c['others']})
+n_eulari_codes = len({tuple(o['code']) for c in shared_codes for o in c['others'] if o['source'] == 'eulari'})
+
+# the shorter codes obtained by deleting coordinates (timeline, 23:13 and 23:22): are they reached by the other sources as well?
+_der = {t: e for t, e in CONC['entries'].items() if e['kind'] == 'derived'}
+assert _der and all(e['others'] for e in _der.values())
+derived_note = (f"The timeline below mentions {words(len(_der))} shorter codes over GF(7), of lengths "
+                + ', '.join(str(int(re.search(r'_n(\d+)_', t).group(1))) for t in sorted(_der, key=lambda t: int(re.search(r'_n(\d+)_', t).group(1)))[:-1])
+                + f" and {max(int(re.search(r'_n(\d+)_', t).group(1)) for t in _der)}, that are obtained by deleting symbols and also beat the tables. "
+                "The other repository has codes that give all of them, so they are not claimed as new either.")
+
+_pd = {day(SRC[k]['public_utc']) for k in SRC}
+assert len(_pd) == 1                       # both sources became public on the same day, so the table shows the time only
+public_day = _pd.pop()
+orows = []
+for c in shared_codes:
+    for j, o in enumerate(c['others']):
+        q_, n_, k_, d_ = o['code']
+        assert q_ == c['q'] and o['gives_d'] == c['d']
+        theirs = f"[{n_}, {k_}, {d_}]{sub(q_)}"
+        if (n_, k_, d_) == (c['n'], c['k'], c['d']):
+            assert o['same_weight_distribution_as_ours'] is False
+            rel = 'same numbers, a different code'
+        else:
+            assert k_ == c['k'] and n_ - c['n'] == d_ - c['d'] == 1
+            rel = f"one symbol longer and one better; deleting a symbol gives [{c['n']}, {c['k']}, {c['d']}]"
+        sent = day(o.get('emailed_utc_as_stated')) if o.get('emailed_utc_as_stated') else 'not stated'
+        first = (f'<th scope="row" rowspan="{len(c["others"])}">[{c["n"]}, {c["k"]}, {c["d"]}]{sub(c["q"])}</th>' if j == 0 else '')
+        orows.append(f"<tr>{first}<td>{theirs}</td><td class=\"txt\">{rel}</td><td class=\"who\">{SRC_NAME[o['source']]}</td>"
+                     f"<td>{sent}</td><td>{SRC[o['source']]['public_utc'][11:16]}</td></tr>")
+
+rest_section = f'''  <section class="wide">
+    <h2>The other {words(len(rest_new))} new code{"s" if len(rest_new) != 1 else ""}</h2>
+    <p class="section-note">For these, as for the code at the top, no other code with the same numbers is known. Each card has its own check; allow about a minute for each on a laptop.</p>
     <div class="cards compact">
-{chr(10).join(rest)}
+{chr(10).join(rest_new)}
+    </div>
+  </section>
+
+  <section class="wide" id="others">
+    <h2>{words(len(shared_codes)).capitalize()} codes that others found too</h2>
+    <p>The {words(len(codes))} codes on this page were made public on {day_long(OURS_PUBLIC)} at {OURS_PUBLIC[11:16]} UTC. Later the same day, two other sources appeared.</p>
+    <p>At {SRC['eulari']['public_utc'][11:16]} UTC a repository by a GitHub user who publishes as <a href="{SRC['eulari']['url']}">eulari</a> became public. It holds 111 codes that beat the tables. Its author writes that they were found and checked with AI coding agents, independently of anyone else, and e-mailed to the maintainer of the tables between 27 November and 13 December 2026. {words(n_eulari_codes).capitalize()} of them reach {words(len(shared_codes))} of the {words(len(codes))} sets of numbers on this page, and for those {words(n_eulari_codes)} the stated dates run from {day_long(_sent[0], year=False)} to {day_long(_sent[-1])}: all before this session started. At {SRC['rajendiran']['public_utc'][11:16]} UTC S. Rajendiran had published <a href="https://doi.org/{SRC['rajendiran']['doi']}">an archive on Zenodo</a> that contains one more code with the numbers [113, 7, 89] over GF(9).</p>
+    <p>Claude found both sources in a routine search before the results were archived. It rebuilt every one of these codes from the published files and counted their codewords with the checker used for this page. The other authors' codes are real, and their distances are as stated. They are also different codes from the ones here: wherever the three numbers agree, the count of codewords of each weight does not.</p>
+    <p>So for these {words(len(shared_codes))} sets of numbers, the codes on this page were the first to be made public, and the codes of the other repository were, by its author's account, found and reported earlier. Those e-mail dates are the author's statement and cannot be checked from outside. No priority is claimed here for the {words(len(shared_codes))}. Which code is entered in the tables is for their maintainer to decide.</p>
+    <p>{derived_note}</p>
+    <div class="tablewrap">
+      <table class="others">
+        <thead><tr><th scope="col">Code found here</th><th scope="col">Other author's code</th><th scope="col">How it compares</th><th scope="col">Author</th><th scope="col">Sent to the tables' maintainer, as its author states</th><th scope="col">Public on {public_day} from (UTC)</th></tr></thead>
+        <tbody>
+{chr(10).join(orows)}
+        </tbody>
+      </table>
+    </div>
+    <p class="section-note">The codes on this page were found on 13 December 2026 between 19:02 and 23:49 UTC and have been public since {day_long(OURS_PUBLIC)}, {OURS_PUBLIC[11:16]} UTC.</p>
+    <div class="cards compact">
+{chr(10).join(rest_shared)}
     </div>
   </section>
 '''
-else:
-    rest_section = ''
 
 # ---------- evidence table ----------
 trs = []
-for c in codes:
+for c in new_codes + shared_codes:
     nl = c['nextlen']
+    if c is new_codes[0]:
+        trs.append('<tr class="group"><th colspan="8" scope="colgroup">No other code with these numbers is known</th></tr>')
+    if c is shared_codes[0]:
+        trs.append('<tr class="group"><th colspan="8" scope="colgroup">Another author\'s code reaches these numbers too</th></tr>')
     trs.append(f'''<tr>
       <th scope="row">[{c['n']}, {c['k']}]{sub(c['q'])}</th>
       <td>{c['prev']}</td><td class="new">{c['d']}</td><td>{c['ub']}</td>
@@ -357,7 +459,7 @@ for c in codes:
             src0 = 'Chen\'s database of quasi-twisted codes' if 'Chen' in pr0[2] else 'a 2026 public release'
             only = (f"That code is one better than the table's value for its length ({tb0}), but a code with the same parameters is already listed in "
                     f"{src0}, so it is not counted as new. It has unusually few codewords of minimum weight.")
-        desc = (f"Start from a [{b['n']}, {c['k']}, {d0}] code of the kind used for the other records: {fam}. {only} "
+        desc = (f"Start from a [{b['n']}, {c['k']}, {d0}] code of the kind used for the other codes on this page: {fam}. {only} "
                 f"{how} No codeword of the longer code is then lighter than "
                 f"{c['d']}, one more than the table's value for length {c['n']}.")
     details.append(f'''
@@ -370,7 +472,7 @@ for c in codes:
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-{c['id']}" data-code="{c['id']}"></div>
-        <figcaption>How many of the {fmt(c['q'] ** c['k'] - 1)} nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below {c['prev']}, the previous record.</figcaption>
+        <figcaption>How many of the {fmt(c['q'] ** c['k'] - 1)} nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below {c['prev']}, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -407,10 +509,10 @@ details.append(f'''
 data = [dict(id=c['id'], q=c['q'], n=c['n'], k=c['k'], d=c['d'], prev=c['prev'], ub=c['ub'], rows=c['rows'],
              wd=c['wd'], m=c['m'], L=c['L'], na=(c['n'] - c['m'] * c['L'] if c['m'] else 0)) for c in codes]
 
-yrs = sorted(c['lastmod'][0] for c in codes if c['lastmod'])
-if yrs and len(yrs) == len(codes):
-    age_sentence = (f" According to the tables, the entries they improve were last changed between {yrs[0]} and {yrs[-1]}." if yrs[0] != yrs[-1]
-                    else f" According to the tables, the entries they improve were last changed in {yrs[0]}.")
+yrs = sorted(c['lastmod'][0] for c in new_codes if c['lastmod'])
+if yrs and len(yrs) == len(new_codes):
+    age_sentence = (f" According to the tables, the entries those {words(len(new_codes))} improve were last changed between {yrs[0]} and {yrs[-1]}." if yrs[0] != yrs[-1]
+                    else f" According to the tables, the entries those {words(len(new_codes))} improve were last changed in {yrs[0]}.")
 else:
     age_sentence = ''
 print('lastmod:', [(c['id'], c['lastmod'], c['brouwer'], c['prev']) for c in codes])
@@ -504,6 +606,11 @@ page = (tpl
         .replace('%%CODE_SECTION%%', code_section)
         .replace('%%EXTRA_FINDINGS%%', extra.get('findings_html', ''))
         .replace('%%TIMELINE_EXTRA%%', extra.get('timeline_html', ''))
+        .replace('%%TIMELINE_DAY2%%', extra.get('timeline2_html', ''))
+        .replace('%%NNEW%%', words(len(new_codes)))
+        .replace('%%NNEW_CAP%%', words(len(new_codes)).capitalize())
+        .replace('%%NSHARED%%', words(len(shared_codes)))
+        .replace('%%NSHARED_CAP%%', words(len(shared_codes)).capitalize())
         .replace('%%DATA%%', json.dumps(data, separators=(',', ':'))))
 left = re.findall(r'%%[A-Z_]+%%', page)
 assert not left, left

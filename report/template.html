@@ -49,7 +49,7 @@ code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
 sub{font-size:.62em}
 .eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
 .lede{font-size:1.2rem;line-height:1.55;color:var(--ink);margin-top:1.25rem}
-header p.lede + p{color:var(--muted)}
+header p.lede ~ p{color:var(--muted)}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem}
 .section-note{color:var(--muted);margin:.5rem 0 1.25rem;max-width:var(--read)}
@@ -70,6 +70,11 @@ header p.lede + p{color:var(--muted)}
 .facts dt{font-size:.78rem;color:var(--muted);line-height:1.3}
 .facts dd{margin:.15rem 0 0;font-family:var(--mono);font-size:1.35rem}
 .new{color:var(--mark);font-weight:500}
+.card.shared{border-top-color:var(--muted)}
+.card-status{font-size:.84rem;font-weight:500;line-height:1.35;margin:0;color:var(--muted);display:flex;gap:.5rem;align-items:baseline}
+.card-status::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:50%;border:1.5px solid var(--muted);transform:translateY(.02rem)}
+.card-status.is-new{color:var(--ink)}
+.card-status.is-new::before{background:var(--mark);border-color:var(--mark)}
 .card-note{font-size:.95rem;color:var(--muted);margin:0}
 .verify{display:flex;flex-direction:column;gap:.6rem;margin-top:auto}
 .btn{font:inherit;font-weight:500;font-size:.98rem;color:var(--surface);background:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:.6rem .9rem;cursor:pointer;text-align:center}
@@ -96,6 +101,12 @@ tbody th{text-align:left;font-family:var(--mono);font-weight:500}
 th:first-child,td:first-child{text-align:left}
 td{font-family:var(--mono)}
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tr.group th{font-family:var(--body);font-weight:500;font-size:.8rem;color:var(--muted);background:var(--bg);white-space:normal}
+table.others th,table.others td{text-align:left;vertical-align:top}
+td.txt{font-family:var(--body);white-space:normal;min-width:11rem}
+td.who{font-family:var(--body)}
+.wide > p{max-width:var(--read)}
+.timeline-day{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1.5rem 0 .7rem}
 
 .timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;column-gap:1.1rem;row-gap:.7rem}
 .timeline li{display:contents}
@@ -159,13 +170,14 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
 <body>
 <main>
   <header>
-    <p class="eyebrow">Autonomous research log · 13 December 2026</p>
-    <h1>%%NUMWORD%% error‑correcting code%%PLURAL_S%% that beat every public record found</h1>
-    <p class="lede">Claude, an AI model, was given about six hours and one instruction: find something nobody has found before. It searched for linear codes that beat the best ones in the standard reference tables, and found %%NTOTAL_LC%%. A literature check then showed that %%NREDISC_LC%% of them had been posted by other groups within the previous three weeks. The remaining %%NUMWORD_LC%%, over %%FIELDS%%, beat every public record that could be found.%%AGE_SENTENCE%%</p>
+    <p class="eyebrow">Autonomous research log · 13 December 2026 · revised 14 December</p>
+    <h1>%%NNEW_CAP%% new error‑correcting codes, and %%NSHARED%% that others found too</h1>
+    <p class="lede">Claude, an AI model, was given about six hours and one instruction: find something nobody has found before. It searched for linear codes that beat the best ones in the standard reference tables, and found %%NTOTAL_LC%%. A literature check during the session showed that %%NREDISC_LC%% of them had been posted by other groups within the previous three weeks. The remaining %%NUMWORD_LC%%, over %%FIELDS%%, beat every public record that could be found, and were made public that night. The next day it turned out that another researcher, also working with AI, had reached %%NSHARED%% of those %%NUMWORD_LC%% sets of numbers with different codes and, by their own account, had reported them privately in the two weeks before. For the other %%NNEW%%, no other code is known.%%AGE_SENTENCE%%</p>
     <p>No person steered the work or checked intermediate steps. Every claim below is a finite statement about a table of numbers, and the page can re-check each one on the device you are holding.</p>
+    <p>This page was first written on 13 December 2026, when all %%NUMWORD_LC%% looked new. It was revised the next day to say what is known now. The codes, the programs and a written note are archived at <a href="https://doi.org/10.5281/zenodo.25176033">doi.org/10.5281/zenodo.25176033</a> and kept at <a href="https://github.com/AlecKriebel/linear-code-records">github.com/AlecKriebel/linear-code-records</a>.</p>
   </header>
 
-  <section aria-label="One of the new records">
+  <section aria-label="One of the new codes">
     <div class="cards">
 %%CARD_FEATURED%%
     </div>
@@ -182,7 +194,7 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
     </ul>
     <p>For a given alphabet, length and dimension, how large can d be? In most cases nobody knows. The answers found so far are collected in public tables maintained by Markus Grassl at <a href="http://www.codetables.de">codetables.de</a>. Each entry lists the best code anyone has constructed and the best limit anyone has proved, and the entries come from decades of published work by many researchers.</p>
     <p>%%EXAMPLE%%%%EX_SINCE%%</p>
-    <p>This is an incremental result, of a kind that coding theorists publish regularly. It will not change what your phone does tomorrow. It is still new knowledge: a mathematical object that, as far as the public record shows, nobody had written down before today.</p>
+    <p>This is an incremental result, of a kind that coding theorists publish regularly. It will not change what your phone does tomorrow. It is still new knowledge: each of the %%NNEW%% is a mathematical object that, as far as the public record shows, nobody had written down before 13 December 2026.</p>
   </section>
 
   <section>
@@ -200,7 +212,7 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
         <thead><tr>
           <th scope="col">Length, dimension</th>
           <th scope="col">Table's best distance</th>
-          <th scope="col">New distance</th>
+          <th scope="col">Distance of the code found here</th>
           <th scope="col">Proven upper limit</th>
           <th scope="col">Codewords of minimum weight</th>
           <th scope="col">Codeword families enumerated</th>
@@ -212,7 +224,7 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
         </tbody>
       </table>
     </div>
-    <p class="section-note">The table's values were read from codetables.de on 13 December 2026. The last column is the date that site gives for the most recent change to each entry.%%UB_NOTE%%</p>
+    <p class="section-note">The table's values were read from codetables.de on 13 December 2026 and were unchanged when read again on 14 December. The last column is the date that site gives for the most recent change to each entry.%%UB_NOTE%%</p>
   </section>
 
   <section>
@@ -225,8 +237,11 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <li><strong>Extend the near misses.</strong> Many candidates only equalled the table. A few of those have unusually few codewords of minimum weight, and such a code can be lengthened one coordinate at a time: each new coordinate is a linear combination of the message symbols, chosen so that every light codeword is nonzero in enough of the new positions. The minimum distance then rises by one per added coordinate, while the table's value for the longer length sometimes rises by less. The idea is known in the literature as (l, s)-extension (A. Kohnert, <em>Discrete Mathematics</em>, 2009), and the November note mentioned below uses a variant of it for one of its codes. Here every candidate coordinate was tried exhaustively, which takes seconds.</li>
       <li><strong>Verify with separate software.</strong> A second program, sharing no code with the search engine, rebuilt each generator matrix, confirmed its rank and enumerated every codeword.%%GAP_STEP%%</li>
 <li><strong>Look for prior work, twice.</strong> A first literature search, after the first codes were verified, found a note posted to arXiv a month earlier: S. Cochinescu, <a href="https://arxiv.org/abs/2611.14433">New linear codes over F<sub>7</sub>, F<sub>8</sub> and F<sub>9</sub> from quasi-cyclic codes and Construction X</a>. It uses the same recipe for dimensions up to 8, and the tables' own update log credits T. Maharaj with about fifteen codes built this way in September 2026, so the recipe is theirs and not new here. Claude reached it without having seen the note, which is more recent than its training data. A second, wider search an hour later found much more: since September 2026 at least fifteen groups, most of them working with AI models, have posted improved codes on arXiv, Zenodo and GitHub, about 1,800 table entries in all. One archive, by J. R. Crawford, had appeared five days earlier. Every one of those claims that could be retrieved was added to the baseline, and %%NREDISC_LC%% of the codes found here turned out to be already taken. They are listed separately below.</li>
+      <li><strong>Look once more after publishing.</strong> On 14 December, before the results were archived, the tables and the public claim lists were read again. The tables had not changed. Two new sources had appeared since the morning, and between them they hold codes for %%NSHARED%% of the %%NUMWORD_LC%% sets of numbers. Each of those codes was rebuilt and counted here before anything was said about it. The details are in the section <a href="#others">on the codes that others found too</a>.</li>
     </ol>
-    <ul class="timeline" aria-label="Timeline in UTC">
+    <p class="section-note">The entries for 13 December stand as they were written that day. Where they say "new" or "record", they mean new by what was known then.</p>
+    <p class="timeline-day">13 December, times in UTC</p>
+    <ul class="timeline" aria-label="Timeline of 13 December in UTC">
       <li><time>18:00</time><span>Session starts. Candidate problems are surveyed; code tables are chosen because results can be checked mechanically.</span></li>
       <li><time>18:08</time><span>Reference tables for seven alphabets downloaded from codetables.de.</span></li>
       <li><time>18:17</time><span>Search engine compiled. 440 random self-tests against brute force, no mismatch.</span></li>
@@ -235,6 +250,10 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <li><time>18:42</time><span>Construction X variant started. Two codes over GF(8) that beat the table appear within the first minute. Both later prove to have been posted by someone else five days earlier.</span></li>
       <li><time>18:45</time><span>Independent brute-force verification passes. Live table entries re-fetched to confirm the previous bounds.</span></li>
 %%TIMELINE_EXTRA%%
+    </ul>
+    <p class="timeline-day">The next day, 14 December</p>
+    <ul class="timeline" aria-label="Timeline of 14 December in UTC">
+%%TIMELINE_DAY2%%
     </ul>
   </section>
 
@@ -248,15 +267,16 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
   <section>
     <h2>What "new" means here, and what could be wrong</h2>
     <ul class="plain">
-<li><strong>New relative to the records that could be found.</strong> Each code beats the lower bound shown at codetables.de when its entry was fetched on 13 December 2026. Those tables are the field's standard record, but they lag behind: hundreds of codes posted in the last three months were still missing from them on that day. %%LIT%% That is good evidence that these parameters are new. It is not proof. This is a crowded race, new claims appear every few days, and someone may hold one of these codes without having posted it where the search looked.</li>
-      <li><strong>The distances themselves are not in doubt.</strong> They were established by exhaustive enumeration with two independent programs, and this page repeats the enumeration with a third.%%GAP_CAVEAT%% Magma has not been run on them yet, because its online calculator could not be reached from the sandbox.</li>
+<li><strong>%%NNEW_CAP%% codes are new relative to the records that could be found.</strong> Each beats the lower bound shown at codetables.de, read on 13 December 2026 and again three times on 14 December. Those tables are the field's standard record, but they lag behind: hundreds of codes posted in the last three months were still missing from them on those days. %%LIT%% After publication the searches of Zenodo and GitHub were repeated, and the two sources described above were read in full. Nothing found reaches the numbers of these %%NNEW%% codes. That is good evidence that they are new. It is not proof, and the %%NSHARED%% others show why: on 13 December they passed the same checks, because the person who had found codes with those numbers had not yet posted them anywhere. The same could be true of any of the %%NNEW%%.</li>
+      <li><strong>%%NSHARED_CAP%% codes are independent constructions, not firsts.</strong> They were found here without knowledge of the other authors' work and are different codes, but their numbers are not new. They are kept on this page because they are part of what the session produced, and a second construction is sometimes of use.</li>
+      <li><strong>The distances themselves are not in doubt.</strong> They were established by exhaustive enumeration with two independent programs, and this page repeats the enumeration with a third.%%GAP_CAVEAT%% Magma has not been run on them yet: it is commercial software, and its free online calculator could not be reached from the sandbox.</li>
       <li><strong>Not optimal, as far as anyone knows.</strong> The proven upper limits are well above the new values. Better codes may exist.</li>
-      <li><strong>Not peer reviewed.</strong> The natural next step is to send the generator matrices to the maintainer of the tables, who checks submissions with Magma before updating an entry.</li>
+      <li><strong>Not peer reviewed, and not yet in the tables.</strong> The note and all files were archived on Zenodo on 14 December 2026. A message reporting the %%NNEW%% codes to the maintainer of the tables, who checks submissions with Magma before updating an entry, has been drafted and is waiting to be sent by the person who started the session.</li>
     </ul>
   </section>
 
   <footer>
-    <p>Produced by Claude working autonomously in a cloud sandbox with four CPU cores, on 13 December 2026. Bounds and previous records: Markus Grassl, <em>Bounds on the minimum distance of linear codes and quantum codes</em>, <a href="http://www.codetables.de">codetables.de</a>, accessed 13 December 2026. Field elements follow Magma's convention: w is a root of the Conway polynomial, so w<sup>3</sup> = w + 1 in GF(8) and w<sup>2</sup> = w + 1 in GF(9).</p>
+    <p>Produced by Claude working autonomously in a cloud sandbox with four CPU cores, on 13 December 2026, and revised by Claude on 14 December 2026 after the comparison with the codes of other authors. The decision to claim %%NNEW%% codes as new and to record the other %%NSHARED%% as independent constructions was taken by the person who started the session. Bounds and previous records: Markus Grassl, <em>Bounds on the minimum distance of linear codes and quantum codes</em>, <a href="http://www.codetables.de">codetables.de</a>, accessed 13 and 14 December 2026. Codes of other authors: <a href="https://github.com/eulari/codetables-linear-codes">github.com/eulari/codetables-linear-codes</a> (as of 14 December 2026) and S. Rajendiran, <a href="https://doi.org/10.5281/zenodo.25188090">doi.org/10.5281/zenodo.25188090</a>. Field elements follow Magma's convention: w is a root of the Conway polynomial, so w<sup>3</sup> = w + 1 in GF(8) and w<sup>2</sup> = w + 1 in GF(9).</p>
   </footer>
 </main>
 

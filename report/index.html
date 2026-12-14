@@ -49,7 +49,7 @@ code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
 sub{font-size:.62em}
 .eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
 .lede{font-size:1.2rem;line-height:1.55;color:var(--ink);margin-top:1.25rem}
-header p.lede + p{color:var(--muted)}
+header p.lede ~ p{color:var(--muted)}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem}
 .section-note{color:var(--muted);margin:.5rem 0 1.25rem;max-width:var(--read)}
@@ -70,6 +70,11 @@ header p.lede + p{color:var(--muted)}
 .facts dt{font-size:.78rem;color:var(--muted);line-height:1.3}
 .facts dd{margin:.15rem 0 0;font-family:var(--mono);font-size:1.35rem}
 .new{color:var(--mark);font-weight:500}
+.card.shared{border-top-color:var(--muted)}
+.card-status{font-size:.84rem;font-weight:500;line-height:1.35;margin:0;color:var(--muted);display:flex;gap:.5rem;align-items:baseline}
+.card-status::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:50%;border:1.5px solid var(--muted);transform:translateY(.02rem)}
+.card-status.is-new{color:var(--ink)}
+.card-status.is-new::before{background:var(--mark);border-color:var(--mark)}
 .card-note{font-size:.95rem;color:var(--muted);margin:0}
 .verify{display:flex;flex-direction:column;gap:.6rem;margin-top:auto}
 .btn{font:inherit;font-weight:500;font-size:.98rem;color:var(--surface);background:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:.6rem .9rem;cursor:pointer;text-align:center}
@@ -96,6 +101,12 @@ tbody th{text-align:left;font-family:var(--mono);font-weight:500}
 th:first-child,td:first-child{text-align:left}
 td{font-family:var(--mono)}
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tr.group th{font-family:var(--body);font-weight:500;font-size:.8rem;color:var(--muted);background:var(--bg);white-space:normal}
+table.others th,table.others td{text-align:left;vertical-align:top}
+td.txt{font-family:var(--body);white-space:normal;min-width:11rem}
+td.who{font-family:var(--body)}
+.wide > p{max-width:var(--read)}
+.timeline-day{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1.5rem 0 .7rem}
 
 .timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;column-gap:1.1rem;row-gap:.7rem}
 .timeline li{display:contents}
@@ -159,28 +170,30 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
 <body>
 <main>
   <header>
-    <p class="eyebrow">Autonomous research log · 13 December 2026</p>
-    <h1>Seventeen error‑correcting codes that beat every public record found</h1>
-    <p class="lede">Claude, an AI model, was given about six hours and one instruction: find something nobody has found before. It searched for linear codes that beat the best ones in the standard reference tables, and found twenty-three. A literature check then showed that six of them had been posted by other groups within the previous three weeks. The remaining seventeen, over GF(5), GF(7), GF(8) and GF(9), beat every public record that could be found. According to the tables, the entries they improve were last changed between 2001 and 2014.</p>
+    <p class="eyebrow">Autonomous research log · 13 December 2026 · revised 14 December</p>
+    <h1>Eight new error‑correcting codes, and nine that others found too</h1>
+    <p class="lede">Claude, an AI model, was given about six hours and one instruction: find something nobody has found before. It searched for linear codes that beat the best ones in the standard reference tables, and found twenty-three. A literature check during the session showed that six of them had been posted by other groups within the previous three weeks. The remaining seventeen, over GF(5), GF(7), GF(8) and GF(9), beat every public record that could be found, and were made public that night. The next day it turned out that another researcher, also working with AI, had reached nine of those seventeen sets of numbers with different codes and, by their own account, had reported them privately in the two weeks before. For the other eight, no other code is known. According to the tables, the entries those eight improve were last changed between 2001 and 2014.</p>
     <p>No person steered the work or checked intermediate steps. Every claim below is a finite statement about a table of numbers, and the page can re-check each one on the device you are holding.</p>
+    <p>This page was first written on 13 December 2026, when all seventeen looked new. It was revised the next day to say what is known now. The codes, the programs and a written note are archived at <a href="https://doi.org/10.5281/zenodo.25176033">doi.org/10.5281/zenodo.25176033</a> and kept at <a href="https://github.com/AlecKriebel/linear-code-records">github.com/AlecKriebel/linear-code-records</a>.</p>
   </header>
 
-  <section aria-label="One of the new records">
+  <section aria-label="One of the new codes">
     <div class="cards">
 
-    <article class="card" id="card-q5_n100_k11_d63">
-      <p class="card-field">Alphabet of 5 symbols, GF(5)</p>
-      <p class="params" aria-label="A code of length 100, dimension 11, minimum distance 63">[100, 11, <b>63</b>]<sub>5</sub></p>
+    <article class="card" id="card-q7_n89_k11_d59">
+      <p class="card-field">Alphabet of 7 symbols, GF(7)</p>
+      <p class="params" aria-label="A code of length 89, dimension 11, minimum distance 59">[89, 11, <b>59</b>]<sub>7</sub></p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>62</dd></div>
-        <div><dt>This code</dt><dd class="new">63</dd></div>
-        <div><dt>Proven ceiling</dt><dd>71</dd></div>
+        <div><dt>In the tables</dt><dd>58</dd></div>
+        <div><dt>This code</dt><dd class="new">59</dd></div>
+        <div><dt>Proven ceiling</dt><dd>67</dd></div>
       </dl>
-      <p class="card-note">Repairs any 31 damaged symbols out of 100; the previous best guaranteed 30. 48,828,125 codewords. The table's entry was last changed in 2003.</p>
-      <div class="verify" data-code="q5_n100_k11_d63">
-        <button type="button" class="btn" id="btn-q5_n100_k11_d63">Check every codeword on this device</button>
+      <p class="card-status is-new">No other code with these numbers is known</p>
+      <p class="card-note">Repairs any 29 damaged symbols out of 89; the best code in the tables guarantees 28. 1,977,326,743 codewords. The table's entry was last changed in 2014.</p>
+      <div class="verify" data-code="q7_n89_k11_d59">
+        <button type="button" class="btn" id="btn-q7_n89_k11_d59">Check every codeword on this device</button>
         <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q5_n100_k11_d63" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
+        <p class="verdict" id="out-q7_n89_k11_d59" aria-live="polite">Not run yet. 330 million codeword families to enumerate: allow about a minute on a laptop, several on a phone.</p>
       </div>
     </article>
     </div>
@@ -196,20 +209,20 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <li><span class="term">d</span>, the minimum distance: the smallest number of places in which two permitted messages differ. A code with minimum distance d can always repair ⌊(d − 1) / 2⌋ damaged symbols, wherever they fall.</li>
     </ul>
     <p>For a given alphabet, length and dimension, how large can d be? In most cases nobody knows. The answers found so far are collected in public tables maintained by Markus Grassl at <a href="http://www.codetables.de">codetables.de</a>. Each entry lists the best code anyone has constructed and the best limit anyone has proved, and the entries come from decades of published work by many researchers.</p>
-    <p>Take the code marked [100, 11, 63]<sub>5</sub>. It sends 100 symbols, each with 5 possible values, of which 11 carry information. That gives 5<sup>11</sup> = 48,828,125 permitted messages. Any two of them differ in at least 63 places, so 31 damaged symbols can always be repaired. The best code listed for that length and dimension guaranteed 62 and could repair 30. Until now a distance of 63 with 11 information symbols needed 101 transmitted symbols. The table's entry for these parameters was last changed in 2003.</p>
-    <p>This is an incremental result, of a kind that coding theorists publish regularly. It will not change what your phone does tomorrow. It is still new knowledge: a mathematical object that, as far as the public record shows, nobody had written down before today.</p>
+    <p>Take the code marked [89, 11, 59]<sub>7</sub>. It sends 89 symbols, each with 7 possible values, of which 11 carry information. That gives 7<sup>11</sup> = 1,977,326,743 permitted messages. Any two of them differ in at least 59 places, so 29 damaged symbols can always be repaired. The best code listed for that length and dimension guarantees 58 and can repair 28. In the tables, a distance of 59 with 11 information symbols needs 91 transmitted symbols. The table's entry for these parameters was last changed in 2014.</p>
+    <p>This is an incremental result, of a kind that coding theorists publish regularly. It will not change what your phone does tomorrow. It is still new knowledge: each of the eight is a mathematical object that, as far as the public record shows, nobody had written down before 13 December 2026.</p>
   </section>
 
   <section>
     <h2>Check it yourself</h2>
-    <p>A claim like "any two codewords differ in at least 63 places" can be settled by exhaustion. The button on each card builds every codeword from the generator rows printed further down and counts its nonzero symbols. Multiplying a codeword by a nonzero constant does not change that count, so the program tests one codeword from each such family. Nothing is sent anywhere: the arithmetic runs inside this page.</p>
+    <p>A claim like "any two codewords differ in at least 59 places" can be settled by exhaustion. The button on each card builds every codeword from the generator rows printed further down and counts its nonzero symbols. Multiplying a codeword by a nonzero constant does not change that count, so the program tests one codeword from each such family. Nothing is sent anywhere: the arithmetic runs inside this page.</p>
     <p>For an independent check, the same matrices are given below as input for <a href="http://magma.maths.usyd.edu.au/calc/">Magma</a>, the computer algebra system the reference tables are built with. <code>MinimumDistance(C);</code> should return the claimed value.</p>
   </section>
 
   <section aria-labelledby="demo-h">
     <h2 id="demo-h">Try to break it</h2>
-    <p>Type a word of up to five letters. The page turns it into 11 symbols, and the code above stretches those into 100, each a digit from 0 to 4. Then damage the result: tap any cells to change them, or let the page change 31 at random. Repair compares what is left with all 48,828,125 codewords and takes the closest.</p>
-    <p>With 31 damaged symbols or fewer, the closest codeword is always the one that was sent. That guarantee is what a minimum distance of 63 buys; the best code listed before could promise 30.</p>
+    <p>Type a word of up to five letters. The page turns it into 11 symbols, and the [100, 11, 63]<sub>5</sub> code from the list further down stretches those into 100, each a digit from 0 to 4. Then damage the result: tap any cells to change them, or let the page change 31 at random. Repair compares what is left with all 48,828,125 codewords and takes the closest.</p>
+    <p>With 31 damaged symbols or fewer, the closest codeword is always the one that was sent. That guarantee is what a minimum distance of 63 buys; the best code in the tables promises 30. This code is one of those whose numbers another author has reached as well; the demonstration needs a code small enough to search through in a few seconds, and the others are too large for that.</p>
     <div class="demo" id="demo" data-code="q5_n100_k11_d63" data-letters="5">
       <div class="demo-row">
         <label for="demo-word">Word</label>
@@ -225,163 +238,20 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
   </section>
 
   <section class="wide">
-    <h2>The other sixteen records</h2>
-    <p class="section-note">Each card has its own check. The larger codes over GF(9) take longest.</p>
+    <h2>The other seven new codes</h2>
+    <p class="section-note">For these, as for the code at the top, no other code with the same numbers is known. Each card has its own check; allow about a minute for each on a laptop.</p>
     <div class="cards compact">
-
-    <article class="card" id="card-q5_n57_k11_d32">
-      <p class="card-field">Alphabet of 5 symbols, GF(5)</p>
-      <p class="params" aria-label="A code of length 57, dimension 11, minimum distance 32">[57, 11, <b>32</b>]<sub>5</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>31</dd></div>
-        <div><dt>This code</dt><dd class="new">32</dd></div>
-        <div><dt>Proven ceiling</dt><dd>37</dd></div>
-      </dl>
-      <p class="card-note">Detects any 31 damaged symbols out of 57; the previous best guaranteed 30. 48,828,125 codewords. The table's entry was last changed in 2003.</p>
-      <div class="verify" data-code="q5_n57_k11_d32">
-        <button type="button" class="btn" id="btn-q5_n57_k11_d32">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q5_n57_k11_d32" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
-      </div>
-    </article>
-
-    <article class="card" id="card-q7_n67_k11_d42">
-      <p class="card-field">Alphabet of 7 symbols, GF(7)</p>
-      <p class="params" aria-label="A code of length 67, dimension 11, minimum distance 42">[67, 11, <b>42</b>]<sub>7</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>41</dd></div>
-        <div><dt>This code</dt><dd class="new">42</dd></div>
-        <div><dt>Proven ceiling</dt><dd>49</dd></div>
-      </dl>
-      <p class="card-note">Detects any 41 damaged symbols out of 67; the previous best guaranteed 40. 1,977,326,743 codewords. The table's entry was last changed in 2014.</p>
-      <div class="verify" data-code="q7_n67_k11_d42">
-        <button type="button" class="btn" id="btn-q7_n67_k11_d42">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q7_n67_k11_d42" aria-live="polite">Not run yet. 330 million codeword families to enumerate: allow about a minute on a laptop, several on a phone.</p>
-      </div>
-    </article>
-
-    <article class="card" id="card-q7_n89_k11_d59">
-      <p class="card-field">Alphabet of 7 symbols, GF(7)</p>
-      <p class="params" aria-label="A code of length 89, dimension 11, minimum distance 59">[89, 11, <b>59</b>]<sub>7</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>58</dd></div>
-        <div><dt>This code</dt><dd class="new">59</dd></div>
-        <div><dt>Proven ceiling</dt><dd>67</dd></div>
-      </dl>
-      <p class="card-note">Repairs any 29 damaged symbols out of 89; the previous best guaranteed 28. 1,977,326,743 codewords. The table's entry was last changed in 2014.</p>
-      <div class="verify" data-code="q7_n89_k11_d59">
-        <button type="button" class="btn" id="btn-q7_n89_k11_d59">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q7_n89_k11_d59" aria-live="polite">Not run yet. 330 million codeword families to enumerate: allow about a minute on a laptop, several on a phone.</p>
-      </div>
-    </article>
-
-    <article class="card" id="card-q7_n91_k11_d60">
-      <p class="card-field">Alphabet of 7 symbols, GF(7)</p>
-      <p class="params" aria-label="A code of length 91, dimension 11, minimum distance 60">[91, 11, <b>60</b>]<sub>7</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>59</dd></div>
-        <div><dt>This code</dt><dd class="new">60</dd></div>
-        <div><dt>Proven ceiling</dt><dd>69</dd></div>
-      </dl>
-      <p class="card-note">Detects any 59 damaged symbols out of 91; the previous best guaranteed 58. 1,977,326,743 codewords. The table's entry was last changed in 2007.</p>
-      <div class="verify" data-code="q7_n91_k11_d60">
-        <button type="button" class="btn" id="btn-q7_n91_k11_d60">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q7_n91_k11_d60" aria-live="polite">Not run yet. 330 million codeword families to enumerate: allow about a minute on a laptop, several on a phone.</p>
-      </div>
-    </article>
-
-    <article class="card" id="card-q8_n92_k9_d66">
-      <p class="card-field">Alphabet of 8 symbols, GF(8)</p>
-      <p class="params" aria-label="A code of length 92, dimension 9, minimum distance 66">[92, 9, <b>66</b>]<sub>8</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>65</dd></div>
-        <div><dt>This code</dt><dd class="new">66</dd></div>
-        <div><dt>Proven ceiling</dt><dd>73</dd></div>
-      </dl>
-      <p class="card-note">Detects any 65 damaged symbols out of 92; the previous best guaranteed 64. 134,217,728 codewords. The table's entry was last changed in 2003.</p>
-      <div class="verify" data-code="q8_n92_k9_d66">
-        <button type="button" class="btn" id="btn-q8_n92_k9_d66">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q8_n92_k9_d66" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
-      </div>
-    </article>
-
-    <article class="card" id="card-q9_n113_k7_d89">
-      <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
-      <p class="params" aria-label="A code of length 113, dimension 7, minimum distance 89">[113, 7, <b>89</b>]<sub>9</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>88</dd></div>
-        <div><dt>This code</dt><dd class="new">89</dd></div>
-        <div><dt>Proven ceiling</dt><dd>95</dd></div>
-      </dl>
-      <p class="card-note">Repairs any 44 damaged symbols out of 113; the previous best guaranteed 43. 4,782,969 codewords. The table's entry was last changed in 2004.</p>
-      <div class="verify" data-code="q9_n113_k7_d89">
-        <button type="button" class="btn" id="btn-q9_n113_k7_d89">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q9_n113_k7_d89" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
-      </div>
-    </article>
-
-    <article class="card" id="card-q9_n105_k9_d78">
-      <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
-      <p class="params" aria-label="A code of length 105, dimension 9, minimum distance 78">[105, 9, <b>78</b>]<sub>9</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>77</dd></div>
-        <div><dt>This code</dt><dd class="new">78</dd></div>
-        <div><dt>Proven ceiling</dt><dd>86</dd></div>
-      </dl>
-      <p class="card-note">Detects any 77 damaged symbols out of 105; the previous best guaranteed 76. 387,420,489 codewords. The table's entry was last changed in 2004.</p>
-      <div class="verify" data-code="q9_n105_k9_d78">
-        <button type="button" class="btn" id="btn-q9_n105_k9_d78">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q9_n105_k9_d78" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
-      </div>
-    </article>
-
-    <article class="card" id="card-q9_n106_k9_d79">
-      <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
-      <p class="params" aria-label="A code of length 106, dimension 9, minimum distance 79">[106, 9, <b>79</b>]<sub>9</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>78</dd></div>
-        <div><dt>This code</dt><dd class="new">79</dd></div>
-        <div><dt>Proven ceiling</dt><dd>87</dd></div>
-      </dl>
-      <p class="card-note">Repairs any 39 damaged symbols out of 106; the previous best guaranteed 38. 387,420,489 codewords. The table's entry was last changed in 2004.</p>
-      <div class="verify" data-code="q9_n106_k9_d79">
-        <button type="button" class="btn" id="btn-q9_n106_k9_d79">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q9_n106_k9_d79" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
-      </div>
-    </article>
-
-    <article class="card" id="card-q9_n125_k9_d95">
-      <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
-      <p class="params" aria-label="A code of length 125, dimension 9, minimum distance 95">[125, 9, <b>95</b>]<sub>9</sub></p>
-      <dl class="facts">
-        <div><dt>Best listed before</dt><dd>94</dd></div>
-        <div><dt>This code</dt><dd class="new">95</dd></div>
-        <div><dt>Proven ceiling</dt><dd>103</dd></div>
-      </dl>
-      <p class="card-note">Repairs any 47 damaged symbols out of 125; the previous best guaranteed 46. 387,420,489 codewords. The table's entry was last changed in 2008.</p>
-      <div class="verify" data-code="q9_n125_k9_d95">
-        <button type="button" class="btn" id="btn-q9_n125_k9_d95">Check every codeword</button>
-        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-        <p class="verdict" id="out-q9_n125_k9_d95" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
-      </div>
-    </article>
 
     <article class="card" id="card-q9_n75_k10_d52">
       <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
       <p class="params" aria-label="A code of length 75, dimension 10, minimum distance 52">[75, 10, <b>52</b>]<sub>9</sub></p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>51</dd></div>
+        <div><dt>In the tables</dt><dd>51</dd></div>
         <div><dt>This code</dt><dd class="new">52</dd></div>
         <div><dt>Proven ceiling</dt><dd>58</dd></div>
       </dl>
-      <p class="card-note">Detects any 51 damaged symbols out of 75; the previous best guaranteed 50. 3,486,784,401 codewords. The table's entry was last changed in 2001.</p>
+      <p class="card-status is-new">No other code with these numbers is known</p>
+      <p class="card-note">Detects any 51 damaged symbols out of 75; the best code in the tables guarantees 50. 3,486,784,401 codewords. The table's entry was last changed in 2001.</p>
       <div class="verify" data-code="q9_n75_k10_d52">
         <button type="button" class="btn" id="btn-q9_n75_k10_d52">Check every codeword</button>
         <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -393,11 +263,12 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
       <p class="params" aria-label="A code of length 97, dimension 10, minimum distance 69">[97, 10, <b>69</b>]<sub>9</sub></p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>68</dd></div>
+        <div><dt>In the tables</dt><dd>68</dd></div>
         <div><dt>This code</dt><dd class="new">69</dd></div>
         <div><dt>Proven ceiling</dt><dd>77</dd></div>
       </dl>
-      <p class="card-note">Repairs any 34 damaged symbols out of 97; the previous best guaranteed 33. 3,486,784,401 codewords. The table's entry was last changed in 2003.</p>
+      <p class="card-status is-new">No other code with these numbers is known</p>
+      <p class="card-note">Repairs any 34 damaged symbols out of 97; the best code in the tables guarantees 33. 3,486,784,401 codewords. The table's entry was last changed in 2003.</p>
       <div class="verify" data-code="q9_n97_k10_d69">
         <button type="button" class="btn" id="btn-q9_n97_k10_d69">Check every codeword</button>
         <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -409,11 +280,12 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
       <p class="params" aria-label="A code of length 98, dimension 10, minimum distance 70">[98, 10, <b>70</b>]<sub>9</sub></p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>69</dd></div>
+        <div><dt>In the tables</dt><dd>69</dd></div>
         <div><dt>This code</dt><dd class="new">70</dd></div>
         <div><dt>Proven ceiling</dt><dd>78</dd></div>
       </dl>
-      <p class="card-note">Detects any 69 damaged symbols out of 98; the previous best guaranteed 68. 3,486,784,401 codewords. The table's entry was last changed in 2003.</p>
+      <p class="card-status is-new">No other code with these numbers is known</p>
+      <p class="card-note">Detects any 69 damaged symbols out of 98; the best code in the tables guarantees 68. 3,486,784,401 codewords. The table's entry was last changed in 2003.</p>
       <div class="verify" data-code="q9_n98_k10_d70">
         <button type="button" class="btn" id="btn-q9_n98_k10_d70">Check every codeword</button>
         <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -425,11 +297,12 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
       <p class="params" aria-label="A code of length 99, dimension 10, minimum distance 71">[99, 10, <b>71</b>]<sub>9</sub></p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>70</dd></div>
+        <div><dt>In the tables</dt><dd>70</dd></div>
         <div><dt>This code</dt><dd class="new">71</dd></div>
         <div><dt>Proven ceiling</dt><dd>79</dd></div>
       </dl>
-      <p class="card-note">Repairs any 35 damaged symbols out of 99; the previous best guaranteed 34. 3,486,784,401 codewords. The table's entry was last changed in 2005.</p>
+      <p class="card-status is-new">No other code with these numbers is known</p>
+      <p class="card-note">Repairs any 35 damaged symbols out of 99; the best code in the tables guarantees 34. 3,486,784,401 codewords. The table's entry was last changed in 2005.</p>
       <div class="verify" data-code="q9_n99_k10_d71">
         <button type="button" class="btn" id="btn-q9_n99_k10_d71">Check every codeword</button>
         <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -441,11 +314,12 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
       <p class="params" aria-label="A code of length 112, dimension 10, minimum distance 82">[112, 10, <b>82</b>]<sub>9</sub></p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>81</dd></div>
+        <div><dt>In the tables</dt><dd>81</dd></div>
         <div><dt>This code</dt><dd class="new">82</dd></div>
         <div><dt>Proven ceiling</dt><dd>91</dd></div>
       </dl>
-      <p class="card-note">Detects any 81 damaged symbols out of 112; the previous best guaranteed 80. 3,486,784,401 codewords. The table's entry was last changed in 2007.</p>
+      <p class="card-status is-new">No other code with these numbers is known</p>
+      <p class="card-note">Detects any 81 damaged symbols out of 112; the best code in the tables guarantees 80. 3,486,784,401 codewords. The table's entry was last changed in 2007.</p>
       <div class="verify" data-code="q9_n112_k10_d82">
         <button type="button" class="btn" id="btn-q9_n112_k10_d82">Check every codeword</button>
         <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -457,11 +331,12 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
       <p class="params" aria-label="A code of length 115, dimension 10, minimum distance 84">[115, 10, <b>84</b>]<sub>9</sub></p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>83</dd></div>
+        <div><dt>In the tables</dt><dd>83</dd></div>
         <div><dt>This code</dt><dd class="new">84</dd></div>
         <div><dt>Proven ceiling</dt><dd>93</dd></div>
       </dl>
-      <p class="card-note">Detects any 83 damaged symbols out of 115; the previous best guaranteed 82. 3,486,784,401 codewords. The table's entry was last changed in 2003.</p>
+      <p class="card-status is-new">No other code with these numbers is known</p>
+      <p class="card-note">Detects any 83 damaged symbols out of 115; the best code in the tables guarantees 82. 3,486,784,401 codewords. The table's entry was last changed in 2003.</p>
       <div class="verify" data-code="q9_n115_k10_d84">
         <button type="button" class="btn" id="btn-q9_n115_k10_d84">Check every codeword</button>
         <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -473,15 +348,199 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
       <p class="params" aria-label="A code of length 116, dimension 10, minimum distance 85">[116, 10, <b>85</b>]<sub>9</sub></p>
       <dl class="facts">
-        <div><dt>Best listed before</dt><dd>84</dd></div>
+        <div><dt>In the tables</dt><dd>84</dd></div>
         <div><dt>This code</dt><dd class="new">85</dd></div>
         <div><dt>Proven ceiling</dt><dd>94</dd></div>
       </dl>
-      <p class="card-note">Repairs any 42 damaged symbols out of 116; the previous best guaranteed 41. 3,486,784,401 codewords. The table's entry was last changed in 2003.</p>
+      <p class="card-status is-new">No other code with these numbers is known</p>
+      <p class="card-note">Repairs any 42 damaged symbols out of 116; the best code in the tables guarantees 41. 3,486,784,401 codewords. The table's entry was last changed in 2003.</p>
       <div class="verify" data-code="q9_n116_k10_d85">
         <button type="button" class="btn" id="btn-q9_n116_k10_d85">Check every codeword</button>
         <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         <p class="verdict" id="out-q9_n116_k10_d85" aria-live="polite">Not run yet. 436 million codeword families to enumerate: allow about a minute on a laptop, several on a phone.</p>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="wide" id="others">
+    <h2>Nine codes that others found too</h2>
+    <p>The seventeen codes on this page were made public on 14 December 2026 at 03:21 UTC. Later the same day, two other sources appeared.</p>
+    <p>At 13:42 UTC a repository by a GitHub user who publishes as <a href="https://github.com/eulari/codetables-linear-codes">eulari</a> became public. It holds 111 codes that beat the tables. Its author writes that they were found and checked with AI coding agents, independently of anyone else, and e-mailed to the maintainer of the tables between 27 November and 13 December 2026. Nine of them reach nine of the seventeen sets of numbers on this page, and for those nine the stated dates run from 28 November to 11 December 2026: all before this session started. At 10:52 UTC S. Rajendiran had published <a href="https://doi.org/10.5281/zenodo.25188090">an archive on Zenodo</a> that contains one more code with the numbers [113, 7, 89] over GF(9).</p>
+    <p>Claude found both sources in a routine search before the results were archived. It rebuilt every one of these codes from the published files and counted their codewords with the checker used for this page. The other authors' codes are real, and their distances are as stated. They are also different codes from the ones here: wherever the three numbers agree, the count of codewords of each weight does not.</p>
+    <p>So for these nine sets of numbers, the codes on this page were the first to be made public, and the codes of the other repository were, by its author's account, found and reported earlier. Those e-mail dates are the author's statement and cannot be checked from outside. No priority is claimed here for the nine. Which code is entered in the tables is for their maintainer to decide.</p>
+    <p>The timeline below mentions four shorter codes over GF(7), of lengths 66, 86, 87 and 88, that are obtained by deleting symbols and also beat the tables. The other repository has codes that give all of them, so they are not claimed as new either.</p>
+    <div class="tablewrap">
+      <table class="others">
+        <thead><tr><th scope="col">Code found here</th><th scope="col">Other author's code</th><th scope="col">How it compares</th><th scope="col">Author</th><th scope="col">Sent to the tables' maintainer, as its author states</th><th scope="col">Public on 14 Dec 2026 from (UTC)</th></tr></thead>
+        <tbody>
+<tr><th scope="row" rowspan="1">[57, 11, 32]<sub>5</sub></th><td>[57, 11, 32]<sub>5</sub></td><td class="txt">same numbers, a different code</td><td class="who">eulari</td><td>11 Dec 2026</td><td>13:42</td></tr>
+<tr><th scope="row" rowspan="1">[100, 11, 63]<sub>5</sub></th><td>[100, 11, 63]<sub>5</sub></td><td class="txt">same numbers, a different code</td><td class="who">eulari</td><td>28 Nov 2026</td><td>13:42</td></tr>
+<tr><th scope="row" rowspan="1">[67, 11, 42]<sub>7</sub></th><td>[67, 11, 42]<sub>7</sub></td><td class="txt">same numbers, a different code</td><td class="who">eulari</td><td>11 Dec 2026</td><td>13:42</td></tr>
+<tr><th scope="row" rowspan="1">[91, 11, 60]<sub>7</sub></th><td>[92, 11, 61]<sub>7</sub></td><td class="txt">one symbol longer and one better; deleting a symbol gives [91, 11, 60]</td><td class="who">eulari</td><td>11 Dec 2026</td><td>13:42</td></tr>
+<tr><th scope="row" rowspan="1">[92, 9, 66]<sub>8</sub></th><td>[92, 9, 66]<sub>8</sub></td><td class="txt">same numbers, a different code</td><td class="who">eulari</td><td>2 Dec 2026</td><td>13:42</td></tr>
+<tr><th scope="row" rowspan="3">[113, 7, 89]<sub>9</sub></th><td>[113, 7, 89]<sub>9</sub></td><td class="txt">same numbers, a different code</td><td class="who">eulari</td><td>28 Nov 2026</td><td>13:42</td></tr>
+<tr><td>[114, 7, 90]<sub>9</sub></td><td class="txt">one symbol longer and one better; deleting a symbol gives [113, 7, 89]</td><td class="who">eulari</td><td>2 Dec 2026</td><td>13:42</td></tr>
+<tr><td>[113, 7, 89]<sub>9</sub></td><td class="txt">same numbers, a different code</td><td class="who">S. Rajendiran</td><td>not stated</td><td>10:52</td></tr>
+<tr><th scope="row" rowspan="1">[105, 9, 78]<sub>9</sub></th><td>[106, 9, 79]<sub>9</sub></td><td class="txt">one symbol longer and one better; deleting a symbol gives [105, 9, 78]</td><td class="who">eulari</td><td>2 Dec 2026</td><td>13:42</td></tr>
+<tr><th scope="row" rowspan="1">[106, 9, 79]<sub>9</sub></th><td>[106, 9, 79]<sub>9</sub></td><td class="txt">same numbers, a different code</td><td class="who">eulari</td><td>2 Dec 2026</td><td>13:42</td></tr>
+<tr><th scope="row" rowspan="1">[125, 9, 95]<sub>9</sub></th><td>[125, 9, 95]<sub>9</sub></td><td class="txt">same numbers, a different code</td><td class="who">eulari</td><td>2 Dec 2026</td><td>13:42</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-note">The codes on this page were found on 13 December 2026 between 19:02 and 23:49 UTC and have been public since 14 December 2026, 03:21 UTC.</p>
+    <div class="cards compact">
+
+    <article class="card shared" id="card-q5_n57_k11_d32">
+      <p class="card-field">Alphabet of 5 symbols, GF(5)</p>
+      <p class="params" aria-label="A code of length 57, dimension 11, minimum distance 32">[57, 11, <b>32</b>]<sub>5</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>31</dd></div>
+        <div><dt>This code</dt><dd class="new">32</dd></div>
+        <div><dt>Proven ceiling</dt><dd>37</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Detects any 31 damaged symbols out of 57; the best code in the tables guarantees 30. 48,828,125 codewords. The table's entry was last changed in 2003.</p>
+      <div class="verify" data-code="q5_n57_k11_d32">
+        <button type="button" class="btn" id="btn-q5_n57_k11_d32">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q5_n57_k11_d32" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
+      </div>
+    </article>
+
+    <article class="card shared" id="card-q5_n100_k11_d63">
+      <p class="card-field">Alphabet of 5 symbols, GF(5)</p>
+      <p class="params" aria-label="A code of length 100, dimension 11, minimum distance 63">[100, 11, <b>63</b>]<sub>5</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>62</dd></div>
+        <div><dt>This code</dt><dd class="new">63</dd></div>
+        <div><dt>Proven ceiling</dt><dd>71</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Repairs any 31 damaged symbols out of 100; the best code in the tables guarantees 30. 48,828,125 codewords. The table's entry was last changed in 2003.</p>
+      <div class="verify" data-code="q5_n100_k11_d63">
+        <button type="button" class="btn" id="btn-q5_n100_k11_d63">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q5_n100_k11_d63" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
+      </div>
+    </article>
+
+    <article class="card shared" id="card-q7_n67_k11_d42">
+      <p class="card-field">Alphabet of 7 symbols, GF(7)</p>
+      <p class="params" aria-label="A code of length 67, dimension 11, minimum distance 42">[67, 11, <b>42</b>]<sub>7</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>41</dd></div>
+        <div><dt>This code</dt><dd class="new">42</dd></div>
+        <div><dt>Proven ceiling</dt><dd>49</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Detects any 41 damaged symbols out of 67; the best code in the tables guarantees 40. 1,977,326,743 codewords. The table's entry was last changed in 2014.</p>
+      <div class="verify" data-code="q7_n67_k11_d42">
+        <button type="button" class="btn" id="btn-q7_n67_k11_d42">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q7_n67_k11_d42" aria-live="polite">Not run yet. 330 million codeword families to enumerate: allow about a minute on a laptop, several on a phone.</p>
+      </div>
+    </article>
+
+    <article class="card shared" id="card-q7_n91_k11_d60">
+      <p class="card-field">Alphabet of 7 symbols, GF(7)</p>
+      <p class="params" aria-label="A code of length 91, dimension 11, minimum distance 60">[91, 11, <b>60</b>]<sub>7</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>59</dd></div>
+        <div><dt>This code</dt><dd class="new">60</dd></div>
+        <div><dt>Proven ceiling</dt><dd>69</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Detects any 59 damaged symbols out of 91; the best code in the tables guarantees 58. 1,977,326,743 codewords. The table's entry was last changed in 2007.</p>
+      <div class="verify" data-code="q7_n91_k11_d60">
+        <button type="button" class="btn" id="btn-q7_n91_k11_d60">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q7_n91_k11_d60" aria-live="polite">Not run yet. 330 million codeword families to enumerate: allow about a minute on a laptop, several on a phone.</p>
+      </div>
+    </article>
+
+    <article class="card shared" id="card-q8_n92_k9_d66">
+      <p class="card-field">Alphabet of 8 symbols, GF(8)</p>
+      <p class="params" aria-label="A code of length 92, dimension 9, minimum distance 66">[92, 9, <b>66</b>]<sub>8</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>65</dd></div>
+        <div><dt>This code</dt><dd class="new">66</dd></div>
+        <div><dt>Proven ceiling</dt><dd>73</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Detects any 65 damaged symbols out of 92; the best code in the tables guarantees 64. 134,217,728 codewords. The table's entry was last changed in 2003.</p>
+      <div class="verify" data-code="q8_n92_k9_d66">
+        <button type="button" class="btn" id="btn-q8_n92_k9_d66">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q8_n92_k9_d66" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
+      </div>
+    </article>
+
+    <article class="card shared" id="card-q9_n113_k7_d89">
+      <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
+      <p class="params" aria-label="A code of length 113, dimension 7, minimum distance 89">[113, 7, <b>89</b>]<sub>9</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>88</dd></div>
+        <div><dt>This code</dt><dd class="new">89</dd></div>
+        <div><dt>Proven ceiling</dt><dd>95</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Repairs any 44 damaged symbols out of 113; the best code in the tables guarantees 43. 4,782,969 codewords. The table's entry was last changed in 2004.</p>
+      <div class="verify" data-code="q9_n113_k7_d89">
+        <button type="button" class="btn" id="btn-q9_n113_k7_d89">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q9_n113_k7_d89" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
+      </div>
+    </article>
+
+    <article class="card shared" id="card-q9_n105_k9_d78">
+      <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
+      <p class="params" aria-label="A code of length 105, dimension 9, minimum distance 78">[105, 9, <b>78</b>]<sub>9</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>77</dd></div>
+        <div><dt>This code</dt><dd class="new">78</dd></div>
+        <div><dt>Proven ceiling</dt><dd>86</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Detects any 77 damaged symbols out of 105; the best code in the tables guarantees 76. 387,420,489 codewords. The table's entry was last changed in 2004.</p>
+      <div class="verify" data-code="q9_n105_k9_d78">
+        <button type="button" class="btn" id="btn-q9_n105_k9_d78">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q9_n105_k9_d78" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
+      </div>
+    </article>
+
+    <article class="card shared" id="card-q9_n106_k9_d79">
+      <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
+      <p class="params" aria-label="A code of length 106, dimension 9, minimum distance 79">[106, 9, <b>79</b>]<sub>9</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>78</dd></div>
+        <div><dt>This code</dt><dd class="new">79</dd></div>
+        <div><dt>Proven ceiling</dt><dd>87</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Repairs any 39 damaged symbols out of 106; the best code in the tables guarantees 38. 387,420,489 codewords. The table's entry was last changed in 2004.</p>
+      <div class="verify" data-code="q9_n106_k9_d79">
+        <button type="button" class="btn" id="btn-q9_n106_k9_d79">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q9_n106_k9_d79" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
+      </div>
+    </article>
+
+    <article class="card shared" id="card-q9_n125_k9_d95">
+      <p class="card-field">Alphabet of 9 symbols, GF(9)</p>
+      <p class="params" aria-label="A code of length 125, dimension 9, minimum distance 95">[125, 9, <b>95</b>]<sub>9</sub></p>
+      <dl class="facts">
+        <div><dt>In the tables</dt><dd>94</dd></div>
+        <div><dt>This code</dt><dd class="new">95</dd></div>
+        <div><dt>Proven ceiling</dt><dd>103</dd></div>
+      </dl>
+      <p class="card-status">Another author has a code that reaches these numbers too</p>
+      <p class="card-note">Repairs any 47 damaged symbols out of 125; the best code in the tables guarantees 46. 387,420,489 codewords. The table's entry was last changed in 2008.</p>
+      <div class="verify" data-code="q9_n125_k9_d95">
+        <button type="button" class="btn" id="btn-q9_n125_k9_d95">Check every codeword</button>
+        <div class="bar" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="verdict" id="out-q9_n125_k9_d95" aria-live="polite">Not run yet. Takes a few seconds on a laptop, a little longer on a phone.</p>
       </div>
     </article>
     </div>
@@ -494,7 +553,7 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
         <thead><tr>
           <th scope="col">Length, dimension</th>
           <th scope="col">Table's best distance</th>
-          <th scope="col">New distance</th>
+          <th scope="col">Distance of the code found here</th>
           <th scope="col">Proven upper limit</th>
           <th scope="col">Codewords of minimum weight</th>
           <th scope="col">Codeword families enumerated</th>
@@ -502,27 +561,7 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
           <th scope="col">Table entry last changed</th>
         </tr></thead>
         <tbody>
-<tr>
-      <th scope="row">[57, 11]<sub>5</sub></th>
-      <td>31</td><td class="new">32</td><td>37</td>
-      <td>1,980</td>
-      <td>12,207,031</td>
-      <td>58</td>
-      <td>30 Jun 2003</td></tr>
-<tr>
-      <th scope="row">[100, 11]<sub>5</sub></th>
-      <td>62</td><td class="new">63</td><td>71</td>
-      <td>2,112</td>
-      <td>12,207,031</td>
-      <td>101</td>
-      <td>10 Jul 2003</td></tr>
-<tr>
-      <th scope="row">[67, 11]<sub>7</sub></th>
-      <td>41</td><td class="new">42</td><td>49</td>
-      <td>2,574</td>
-      <td>329,554,457</td>
-      <td>68</td>
-      <td>27 Aug 2014</td></tr>
+<tr class="group"><th colspan="8" scope="colgroup">No other code with these numbers is known</th></tr>
 <tr>
       <th scope="row">[89, 11]<sub>7</sub></th>
       <td>58</td><td class="new">59</td><td>67</td>
@@ -530,48 +569,6 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <td>329,554,457</td>
       <td>91</td>
       <td>25 Aug 2014</td></tr>
-<tr>
-      <th scope="row">[91, 11]<sub>7</sub></th>
-      <td>59</td><td class="new">60</td><td>69</td>
-      <td>1,728</td>
-      <td>329,554,457</td>
-      <td>92</td>
-      <td>12 Feb 2007</td></tr>
-<tr>
-      <th scope="row">[92, 9]<sub>8</sub></th>
-      <td>65</td><td class="new">66</td><td>73</td>
-      <td>3,003</td>
-      <td>19,173,961</td>
-      <td>93</td>
-      <td>23 Jul 2003</td></tr>
-<tr>
-      <th scope="row">[113, 7]<sub>9</sub></th>
-      <td>88</td><td class="new">89</td><td>95</td>
-      <td>3,136</td>
-      <td>597,871</td>
-      <td>114</td>
-      <td>19 Oct 2004</td></tr>
-<tr>
-      <th scope="row">[105, 9]<sub>9</sub></th>
-      <td>77</td><td class="new">78</td><td>86</td>
-      <td>7,000</td>
-      <td>48,427,561</td>
-      <td>106</td>
-      <td>19 Oct 2004</td></tr>
-<tr>
-      <th scope="row">[106, 9]<sub>9</sub></th>
-      <td>78</td><td class="new">79</td><td>87</td>
-      <td>9,240</td>
-      <td>48,427,561</td>
-      <td>107</td>
-      <td>19 Oct 2004</td></tr>
-<tr>
-      <th scope="row">[125, 9]<sub>9</sub></th>
-      <td>94</td><td class="new">95</td><td>103</td>
-      <td>8,856</td>
-      <td>48,427,561</td>
-      <td>126</td>
-      <td>7 Oct 2008</td></tr>
 <tr>
       <th scope="row">[75, 10]<sub>9</sub></th>
       <td>51</td><td class="new">52</td><td>58</td>
@@ -621,10 +618,74 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <td>435,848,050</td>
       <td>117</td>
       <td>23 Oct 2003</td></tr>
+<tr class="group"><th colspan="8" scope="colgroup">Another author's code reaches these numbers too</th></tr>
+<tr>
+      <th scope="row">[57, 11]<sub>5</sub></th>
+      <td>31</td><td class="new">32</td><td>37</td>
+      <td>1,980</td>
+      <td>12,207,031</td>
+      <td>58</td>
+      <td>30 Jun 2003</td></tr>
+<tr>
+      <th scope="row">[100, 11]<sub>5</sub></th>
+      <td>62</td><td class="new">63</td><td>71</td>
+      <td>2,112</td>
+      <td>12,207,031</td>
+      <td>101</td>
+      <td>10 Jul 2003</td></tr>
+<tr>
+      <th scope="row">[67, 11]<sub>7</sub></th>
+      <td>41</td><td class="new">42</td><td>49</td>
+      <td>2,574</td>
+      <td>329,554,457</td>
+      <td>68</td>
+      <td>27 Aug 2014</td></tr>
+<tr>
+      <th scope="row">[91, 11]<sub>7</sub></th>
+      <td>59</td><td class="new">60</td><td>69</td>
+      <td>1,728</td>
+      <td>329,554,457</td>
+      <td>92</td>
+      <td>12 Feb 2007</td></tr>
+<tr>
+      <th scope="row">[92, 9]<sub>8</sub></th>
+      <td>65</td><td class="new">66</td><td>73</td>
+      <td>3,003</td>
+      <td>19,173,961</td>
+      <td>93</td>
+      <td>23 Jul 2003</td></tr>
+<tr>
+      <th scope="row">[113, 7]<sub>9</sub></th>
+      <td>88</td><td class="new">89</td><td>95</td>
+      <td>3,136</td>
+      <td>597,871</td>
+      <td>114</td>
+      <td>19 Oct 2004</td></tr>
+<tr>
+      <th scope="row">[105, 9]<sub>9</sub></th>
+      <td>77</td><td class="new">78</td><td>86</td>
+      <td>7,000</td>
+      <td>48,427,561</td>
+      <td>106</td>
+      <td>19 Oct 2004</td></tr>
+<tr>
+      <th scope="row">[106, 9]<sub>9</sub></th>
+      <td>78</td><td class="new">79</td><td>87</td>
+      <td>9,240</td>
+      <td>48,427,561</td>
+      <td>107</td>
+      <td>19 Oct 2004</td></tr>
+<tr>
+      <th scope="row">[125, 9]<sub>9</sub></th>
+      <td>94</td><td class="new">95</td><td>103</td>
+      <td>8,856</td>
+      <td>48,427,561</td>
+      <td>126</td>
+      <td>7 Oct 2008</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="section-note">The table's values were read from codetables.de on 13 December 2026. The last column is the date that site gives for the most recent change to each entry. Each upper limit is the tighter of the one on codetables.de and the one in the MinT database; MinT's is tighter for seven of these.</p>
+    <p class="section-note">The table's values were read from codetables.de on 13 December 2026 and were unchanged when read again on 14 December. The last column is the date that site gives for the most recent change to each entry. Each upper limit is the tighter of the one on codetables.de and the one in the MinT database; MinT's is tighter for seven of these.</p>
   </section>
 
   <section>
@@ -637,8 +698,11 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <li><strong>Extend the near misses.</strong> Many candidates only equalled the table. A few of those have unusually few codewords of minimum weight, and such a code can be lengthened one coordinate at a time: each new coordinate is a linear combination of the message symbols, chosen so that every light codeword is nonzero in enough of the new positions. The minimum distance then rises by one per added coordinate, while the table's value for the longer length sometimes rises by less. The idea is known in the literature as (l, s)-extension (A. Kohnert, <em>Discrete Mathematics</em>, 2009), and the November note mentioned below uses a variant of it for one of its codes. Here every candidate coordinate was tried exhaustively, which takes seconds.</li>
       <li><strong>Verify with separate software.</strong> A second program, sharing no code with the search engine, rebuilt each generator matrix, confirmed its rank and enumerated every codeword. As a further check the matrices were given to GAP, an established open-source computer algebra system that shares nothing with the programs above. Its coding theory package GUAVA computed the minimum distance of each code with a different algorithm and returned the same values. Finally, the complete list of codeword weights of each code was put through the MacWilliams identities, a classical formula that turns it into the corresponding list for the dual code. A miscounted list would almost surely produce fractions or negative counts; every list passed.</li>
 <li><strong>Look for prior work, twice.</strong> A first literature search, after the first codes were verified, found a note posted to arXiv a month earlier: S. Cochinescu, <a href="https://arxiv.org/abs/2611.14433">New linear codes over F<sub>7</sub>, F<sub>8</sub> and F<sub>9</sub> from quasi-cyclic codes and Construction X</a>. It uses the same recipe for dimensions up to 8, and the tables' own update log credits T. Maharaj with about fifteen codes built this way in September 2026, so the recipe is theirs and not new here. Claude reached it without having seen the note, which is more recent than its training data. A second, wider search an hour later found much more: since September 2026 at least fifteen groups, most of them working with AI models, have posted improved codes on arXiv, Zenodo and GitHub, about 1,800 table entries in all. One archive, by J. R. Crawford, had appeared five days earlier. Every one of those claims that could be retrieved was added to the baseline, and six of the codes found here turned out to be already taken. They are listed separately below.</li>
+      <li><strong>Look once more after publishing.</strong> On 14 December, before the results were archived, the tables and the public claim lists were read again. The tables had not changed. Two new sources had appeared since the morning, and between them they hold codes for nine of the seventeen sets of numbers. Each of those codes was rebuilt and counted here before anything was said about it. The details are in the section <a href="#others">on the codes that others found too</a>.</li>
     </ol>
-    <ul class="timeline" aria-label="Timeline in UTC">
+    <p class="section-note">The entries for 13 December stand as they were written that day. Where they say "new" or "record", they mean new by what was known then.</p>
+    <p class="timeline-day">13 December, times in UTC</p>
+    <ul class="timeline" aria-label="Timeline of 13 December in UTC">
       <li><time>18:00</time><span>Session starts. Candidate problems are surveyed; code tables are chosen because results can be checked mechanically.</span></li>
       <li><time>18:08</time><span>Reference tables for seven alphabets downloaded from codetables.de.</span></li>
       <li><time>18:17</time><span>Search engine compiled. 440 random self-tests against brute force, no mismatch.</span></li>
@@ -669,6 +733,20 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       <li><time>23:22</time><span>The same search gives a sixteenth code: length 89, dimension 11, minimum distance 59 over GF(7), where the table has 58. Deleting one, two or three of its coordinates also beats the table&#39;s values for lengths 88, 87 and 86.</span></li>
       <li><time>23:49</time><span>The last pass of that search ends with ties only. One of them, a length-90 code with few lightest codewords, takes one extra coordinate and becomes a seventeenth record: length 91, dimension 11, minimum distance 60 over GF(7), where the table has 59.</span></li>
     </ul>
+    <p class="timeline-day">The next day, 14 December</p>
+    <ul class="timeline" aria-label="Timeline of 14 December in UTC">
+      <li><time>03:21</time><span>The codes, the programs and the source of this page are made public in a GitHub repository.</span></li>
+      <li><time>03:50</time><span>The table entries are read again. All still show the old values.</span></li>
+      <li><time>10:52</time><span>S. Rajendiran publishes an archive of codes on Zenodo. One of them has the numbers [113, 7, 89] over GF(9).</span></li>
+      <li><time>13:42</time><span>A GitHub repository by the user eulari becomes public. It holds 111 codes which, its author writes, were e-mailed to the maintainer of the tables between 27 November and 13 December.</span></li>
+      <li><time>14:17</time><span>Before the written note is archived, the public record is searched again. A search of Zenodo turns up the first of these two sources.</span></li>
+      <li><time>14:24</time><span>A search of GitHub turns up the second.</span></li>
+      <li><time>14:44</time><span>The code from the Zenodo archive has been rebuilt from its published description and every codeword counted. It is a genuine [113, 7, 89] code, and a different one from the code here.</span></li>
+      <li><time>14:54</time><span>The codes of the GitHub repository that matter here have been counted as well. All are as their author states. They reach nine of the seventeen sets of numbers on this page, and none of the other eight.</span></li>
+      <li><time>15:07</time><span>The table entries are read a last time, and the searches of Zenodo and GitHub are repeated. Nothing else has appeared.</span></li>
+      <li><time>15:12</time><span>The note, the repository and the message to the maintainer are rewritten: eight codes are claimed as new, nine are recorded as independent constructions. That call was made by the person who started the session.</span></li>
+      <li><time>15:17</time><span>The note and all files are archived on Zenodo under a permanent identifier.</span></li>
+    </ul>
   </section>
 
   <section class="wide">
@@ -683,7 +761,7 @@ footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padd
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q5_n57_k11_d32" data-code="q5_n57_k11_d32"></div>
-        <figcaption>How many of the 48,828,124 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 31, the previous record.</figcaption>
+        <figcaption>How many of the 48,828,124 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 31, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -717,7 +795,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q5_n100_k11_d63" data-code="q5_n100_k11_d63"></div>
-        <figcaption>How many of the 48,828,124 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 62, the previous record.</figcaption>
+        <figcaption>How many of the 48,828,124 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 62, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -751,7 +829,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q7_n67_k11_d42" data-code="q7_n67_k11_d42"></div>
-        <figcaption>How many of the 1,977,326,742 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 41, the previous record.</figcaption>
+        <figcaption>How many of the 1,977,326,742 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 41, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -785,7 +863,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q7_n89_k11_d59" data-code="q7_n89_k11_d59"></div>
-        <figcaption>How many of the 1,977,326,742 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 58, the previous record.</figcaption>
+        <figcaption>How many of the 1,977,326,742 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 58, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -812,14 +890,14 @@ C; MinimumDistance(C);
 
     <section class="code" id="code-q7_n91_k11_d60">
       <h3>[91, 11, 60]<sub>7</sub></h3>
-      <p>Start from a [90, 11, 59] code of the kind used for the other records: 8 blocks of 11 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 10, plus the all-ones word and 2 extra coordinates. That code is one better than the table's value for its length (58), but a code with the same parameters is already listed in Chen's database of quasi-twisted codes, so it is not counted as new. It has unusually few codewords of minimum weight. Append one more coordinate, a fixed linear combination of the 11 message symbols, chosen by a computer search so that every codeword of weight 59 is nonzero in it. No codeword of the longer code is then lighter than 60, one more than the table's value for length 91.</p>
+      <p>Start from a [90, 11, 59] code of the kind used for the other codes on this page: 8 blocks of 11 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 10, plus the all-ones word and 2 extra coordinates. That code is one better than the table's value for its length (58), but a code with the same parameters is already listed in Chen's database of quasi-twisted codes, so it is not counted as new. It has unusually few codewords of minimum weight. Append one more coordinate, a fixed linear combination of the 11 message symbols, chosen by a computer search so that every codeword of weight 59 is nonzero in it. No codeword of the longer code is then lighter than 60, one more than the table's value for length 91.</p>
       <figure class="portrait">
         <canvas id="cv-q7_n91_k11_d60" data-code="q7_n91_k11_d60" role="img" aria-label="Generator matrix drawn as a grid: 11 rows by 91 columns, one cell per symbol"></canvas>
         <figcaption>The generator matrix: 11 rows of 91 symbols. Empty cells are zero, and the six shades are the nonzero symbols. Every codeword is a combination of these rows.</figcaption>
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q7_n91_k11_d60" data-code="q7_n91_k11_d60"></div>
-        <figcaption>How many of the 1,977,326,742 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 59, the previous record.</figcaption>
+        <figcaption>How many of the 1,977,326,742 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 59, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -853,7 +931,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q8_n92_k9_d66" data-code="q8_n92_k9_d66"></div>
-        <figcaption>How many of the 134,217,727 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 65, the previous record.</figcaption>
+        <figcaption>How many of the 134,217,727 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 65, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -885,7 +963,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n113_k7_d89" data-code="q9_n113_k7_d89"></div>
-        <figcaption>How many of the 4,782,968 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 88, the previous record.</figcaption>
+        <figcaption>How many of the 4,782,968 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 88, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -915,7 +993,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n105_k9_d78" data-code="q9_n105_k9_d78"></div>
-        <figcaption>How many of the 387,420,488 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 77, the previous record.</figcaption>
+        <figcaption>How many of the 387,420,488 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 77, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -947,7 +1025,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n106_k9_d79" data-code="q9_n106_k9_d79"></div>
-        <figcaption>How many of the 387,420,488 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 78, the previous record.</figcaption>
+        <figcaption>How many of the 387,420,488 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 78, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -979,7 +1057,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n125_k9_d95" data-code="q9_n125_k9_d95"></div>
-        <figcaption>How many of the 387,420,488 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 94, the previous record.</figcaption>
+        <figcaption>How many of the 387,420,488 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 94, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -1011,7 +1089,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n75_k10_d52" data-code="q9_n75_k10_d52"></div>
-        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 51, the previous record.</figcaption>
+        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 51, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -1037,14 +1115,14 @@ C; MinimumDistance(C);
 
     <section class="code" id="code-q9_n97_k10_d69">
       <h3>[97, 10, 69]<sub>9</sub></h3>
-      <p>Start from a [96, 10, 68] code of the kind used for the other records: 5 blocks of 19 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 9, plus the all-ones word and 1 extra coordinate. That code only equals the table's value for its length, but it has unusually few codewords of minimum weight. Append one more coordinate, a fixed linear combination of the 10 message symbols, chosen by a computer search so that every codeword of weight 68 is nonzero in it. No codeword of the longer code is then lighter than 69, one more than the table's value for length 97.</p>
+      <p>Start from a [96, 10, 68] code of the kind used for the other codes on this page: 5 blocks of 19 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 9, plus the all-ones word and 1 extra coordinate. That code only equals the table's value for its length, but it has unusually few codewords of minimum weight. Append one more coordinate, a fixed linear combination of the 10 message symbols, chosen by a computer search so that every codeword of weight 68 is nonzero in it. No codeword of the longer code is then lighter than 69, one more than the table's value for length 97.</p>
       <figure class="portrait">
         <canvas id="cv-q9_n97_k10_d69" data-code="q9_n97_k10_d69" role="img" aria-label="Generator matrix drawn as a grid: 10 rows by 97 columns, one cell per symbol"></canvas>
         <figcaption>The generator matrix: 10 rows of 97 symbols. Empty cells are zero, and the eight shades are the nonzero symbols. Every codeword is a combination of these rows.</figcaption>
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n97_k10_d69" data-code="q9_n97_k10_d69"></div>
-        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 68, the previous record.</figcaption>
+        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 68, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -1070,14 +1148,14 @@ C; MinimumDistance(C);
 
     <section class="code" id="code-q9_n98_k10_d70">
       <h3>[98, 10, 70]<sub>9</sub></h3>
-      <p>Start from a [96, 10, 68] code of the kind used for the other records: 5 blocks of 19 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 9, plus the all-ones word and 1 extra coordinate. That code only equals the table's value for its length, but it has unusually few codewords of minimum weight. Append 2 more coordinates, each a fixed linear combination of the 10 message symbols, chosen by computer search so that every codeword of weight 68 is nonzero in both and every codeword of weight 69 in at least one. No codeword of the longer code is then lighter than 70, one more than the table's value for length 98.</p>
+      <p>Start from a [96, 10, 68] code of the kind used for the other codes on this page: 5 blocks of 19 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 9, plus the all-ones word and 1 extra coordinate. That code only equals the table's value for its length, but it has unusually few codewords of minimum weight. Append 2 more coordinates, each a fixed linear combination of the 10 message symbols, chosen by computer search so that every codeword of weight 68 is nonzero in both and every codeword of weight 69 in at least one. No codeword of the longer code is then lighter than 70, one more than the table's value for length 98.</p>
       <figure class="portrait">
         <canvas id="cv-q9_n98_k10_d70" data-code="q9_n98_k10_d70" role="img" aria-label="Generator matrix drawn as a grid: 10 rows by 98 columns, one cell per symbol"></canvas>
         <figcaption>The generator matrix: 10 rows of 98 symbols. Empty cells are zero, and the eight shades are the nonzero symbols. Every codeword is a combination of these rows.</figcaption>
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n98_k10_d70" data-code="q9_n98_k10_d70"></div>
-        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 69, the previous record.</figcaption>
+        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 69, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -1103,14 +1181,14 @@ C; MinimumDistance(C);
 
     <section class="code" id="code-q9_n99_k10_d71">
       <h3>[99, 10, 71]<sub>9</sub></h3>
-      <p>Start from a [96, 10, 68] code of the kind used for the other records: 5 blocks of 19 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 9, plus the all-ones word and 1 extra coordinate. That code only equals the table's value for its length, but it has unusually few codewords of minimum weight. Append 3 more coordinates, each a fixed linear combination of the 10 message symbols, chosen by computer search so that every codeword of weight 68 is nonzero in all three, every codeword of weight 69 in at least two, and every codeword of weight 70 in at least one. No codeword of the longer code is then lighter than 71, one more than the table's value for length 99.</p>
+      <p>Start from a [96, 10, 68] code of the kind used for the other codes on this page: 5 blocks of 19 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 9, plus the all-ones word and 1 extra coordinate. That code only equals the table's value for its length, but it has unusually few codewords of minimum weight. Append 3 more coordinates, each a fixed linear combination of the 10 message symbols, chosen by computer search so that every codeword of weight 68 is nonzero in all three, every codeword of weight 69 in at least two, and every codeword of weight 70 in at least one. No codeword of the longer code is then lighter than 71, one more than the table's value for length 99.</p>
       <figure class="portrait">
         <canvas id="cv-q9_n99_k10_d71" data-code="q9_n99_k10_d71" role="img" aria-label="Generator matrix drawn as a grid: 10 rows by 99 columns, one cell per symbol"></canvas>
         <figcaption>The generator matrix: 10 rows of 99 symbols. Empty cells are zero, and the eight shades are the nonzero symbols. Every codeword is a combination of these rows.</figcaption>
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n99_k10_d71" data-code="q9_n99_k10_d71"></div>
-        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 70, the previous record.</figcaption>
+        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 70, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -1143,7 +1221,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n112_k10_d82" data-code="q9_n112_k10_d82"></div>
-        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 81, the previous record.</figcaption>
+        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 81, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -1169,14 +1247,14 @@ C; MinimumDistance(C);
 
     <section class="code" id="code-q9_n115_k10_d84">
       <h3>[115, 10, 84]<sub>9</sub></h3>
-      <p>Start from a [113, 10, 82] code of the kind used for the other records: 3 blocks of 37 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 9, plus the all-ones word and 2 extra coordinates. That code only equals the table's value for its length, but it has unusually few codewords of minimum weight. Append 2 more coordinates, each a fixed linear combination of the 10 message symbols, chosen by computer search so that every codeword of weight 82 is nonzero in both and every codeword of weight 83 in at least one. No codeword of the longer code is then lighter than 84, one more than the table's value for length 115.</p>
+      <p>Start from a [113, 10, 82] code of the kind used for the other codes on this page: 3 blocks of 37 coordinates from a quasi-twisted code with an irreducible check polynomial of degree 9, plus the all-ones word and 2 extra coordinates. That code only equals the table's value for its length, but it has unusually few codewords of minimum weight. Append 2 more coordinates, each a fixed linear combination of the 10 message symbols, chosen by computer search so that every codeword of weight 82 is nonzero in both and every codeword of weight 83 in at least one. No codeword of the longer code is then lighter than 84, one more than the table's value for length 115.</p>
       <figure class="portrait">
         <canvas id="cv-q9_n115_k10_d84" data-code="q9_n115_k10_d84" role="img" aria-label="Generator matrix drawn as a grid: 10 rows by 115 columns, one cell per symbol"></canvas>
         <figcaption>The generator matrix: 10 rows of 115 symbols. Empty cells are zero, and the eight shades are the nonzero symbols. Every codeword is a combination of these rows.</figcaption>
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n115_k10_d84" data-code="q9_n115_k10_d84"></div>
-        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 83, the previous record.</figcaption>
+        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 83, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -1209,7 +1287,7 @@ C; MinimumDistance(C);
       </figure>
       <figure class="chart">
         <div class="chart-box" id="ch-q9_n116_k10_d85" data-code="q9_n116_k10_d85"></div>
-        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 84, the previous record.</figcaption>
+        <figcaption>How many of the 3,486,784,400 nonzero codewords have each weight (number of nonzero symbols), on a logarithmic scale. Nothing lies at or below 84, the value in the tables.</figcaption>
       </figure>
       <details>
         <summary>Generator matrix as Magma input</summary>
@@ -1501,7 +1579,7 @@ MinimumDistance(C17);
 
   <section>
     <h2>The programs</h2>
-    <p>Everything was written during the session: about 2,600 lines of C, C++ and Python. The listings are stored beside this page so that they outlive the sandbox they ran in. They are working research code, written against the clock.</p>
+    <p>Everything was written during the session: about 2,700 lines of C, C++ and Python. The listings are stored beside this page so that they outlive the sandbox they ran in. They are working research code, written against the clock.</p>
     <div class="codelist">
       <details class="codefile" data-src="code/src_qt.cpp.txt">
         <summary><span class="cf-name">src/qt.cpp</span> <span class="cf-desc">Search engine core, in C++. Builds the weight tables for quasi-twisted codes and computes exact minimum distances of candidates. 446 lines.</span></summary>
@@ -1604,7 +1682,7 @@ MinimumDistance(C17);
         <pre id="cf-verify-macwilliams-py" tabindex="0">Loading…</pre>
       </details>
       <details class="codefile" data-src="code/report_build.py.txt">
-        <summary><span class="cf-name">report/build.py</span> <span class="cf-desc">Builds this page from the verified results. 512 lines.</span></summary>
+        <summary><span class="cf-name">report/build.py</span> <span class="cf-desc">Builds this page from the verified results. 619 lines.</span></summary>
         <div class="copyrow"><button type="button" class="btn small" data-copy="cf-report-build-py">Copy</button><span class="copied" aria-live="polite"></span></div>
         <pre id="cf-report-build-py" tabindex="0">Loading…</pre>
       </details>
@@ -1614,15 +1692,16 @@ MinimumDistance(C17);
   <section>
     <h2>What "new" means here, and what could be wrong</h2>
     <ul class="plain">
-<li><strong>New relative to the records that could be found.</strong> Each code beats the lower bound shown at codetables.de when its entry was fetched on 13 December 2026. Those tables are the field's standard record, but they lag behind: hundreds of codes posted in the last three months were still missing from them on that day. Three further baselines were therefore checked the same day. First, Chen's online database of quasi-twisted codes (5,070 codes, last modified 11 November 2026). Second, every public release of new codes from 2026 that could be found: the arXiv note by Cochinescu and its repository; J. R. Crawford's Zenodo archive and repository (about 1,250 entries, 8 December), together with its registry of 14 other releases; the repositories of Loop Studio, Quantavane (A. Canli), V. Patankar, I. Bolívar Centeno, T. Abirached and nondoli11; and Zenodo deposits by S. Vivas, M. Cannon, O. E. Gbedozin, E. Volokitin, A. Arifuddin, mobluehq and VerifyHash, the latest dated 13 December. In all, about 1,800 claimed entries were loaded, and a code is listed above only if nothing among them, nor anything that follows from them by the standard rules, equals or beats it. Third, a web search for each parameter set on this page returned no earlier claim. MinT, the Salzburg database of code and net parameters (last updated in September 2024), also lists lower values for all seventeen. That is good evidence that these parameters are new. It is not proof. This is a crowded race, new claims appear every few days, and someone may hold one of these codes without having posted it where the search looked.</li>
-      <li><strong>The distances themselves are not in doubt.</strong> They were established by exhaustive enumeration with two independent programs, and this page repeats the enumeration with a third. A fourth, GAP with the GUAVA package, computed the same values with a different algorithm. Magma has not been run on them yet, because its online calculator could not be reached from the sandbox.</li>
+<li><strong>Eight codes are new relative to the records that could be found.</strong> Each beats the lower bound shown at codetables.de, read on 13 December 2026 and again three times on 14 December. Those tables are the field's standard record, but they lag behind: hundreds of codes posted in the last three months were still missing from them on those days. Three further baselines were therefore checked the same day. First, Chen's online database of quasi-twisted codes (5,070 codes, last modified 11 November 2026). Second, every public release of new codes from 2026 that could be found: the arXiv note by Cochinescu and its repository; J. R. Crawford's Zenodo archive and repository (about 1,250 entries, 8 December), together with its registry of 14 other releases; the repositories of Loop Studio, Quantavane (A. Canli), V. Patankar, I. Bolívar Centeno, T. Abirached and nondoli11; and Zenodo deposits by S. Vivas, M. Cannon, O. E. Gbedozin, E. Volokitin, A. Arifuddin, mobluehq and VerifyHash, the latest dated 13 December. In all, about 1,800 claimed entries were loaded, and a code is listed above only if nothing among them, nor anything that follows from them by the standard rules, equals or beats it. Third, a web search for each parameter set on this page returned no earlier claim. MinT, the Salzburg database of code and net parameters (last updated in September 2024), also lists lower values for all seventeen. After publication the searches of Zenodo and GitHub were repeated, and the two sources described above were read in full. Nothing found reaches the numbers of these eight codes. That is good evidence that they are new. It is not proof, and the nine others show why: on 13 December they passed the same checks, because the person who had found codes with those numbers had not yet posted them anywhere. The same could be true of any of the eight.</li>
+      <li><strong>Nine codes are independent constructions, not firsts.</strong> They were found here without knowledge of the other authors' work and are different codes, but their numbers are not new. They are kept on this page because they are part of what the session produced, and a second construction is sometimes of use.</li>
+      <li><strong>The distances themselves are not in doubt.</strong> They were established by exhaustive enumeration with two independent programs, and this page repeats the enumeration with a third. A fourth, GAP with the GUAVA package, computed the same values with a different algorithm. Magma has not been run on them yet: it is commercial software, and its free online calculator could not be reached from the sandbox.</li>
       <li><strong>Not optimal, as far as anyone knows.</strong> The proven upper limits are well above the new values. Better codes may exist.</li>
-      <li><strong>Not peer reviewed.</strong> The natural next step is to send the generator matrices to the maintainer of the tables, who checks submissions with Magma before updating an entry.</li>
+      <li><strong>Not peer reviewed, and not yet in the tables.</strong> The note and all files were archived on Zenodo on 14 December 2026. A message reporting the eight codes to the maintainer of the tables, who checks submissions with Magma before updating an entry, has been drafted and is waiting to be sent by the person who started the session.</li>
     </ul>
   </section>
 
   <footer>
-    <p>Produced by Claude working autonomously in a cloud sandbox with four CPU cores, on 13 December 2026. Bounds and previous records: Markus Grassl, <em>Bounds on the minimum distance of linear codes and quantum codes</em>, <a href="http://www.codetables.de">codetables.de</a>, accessed 13 December 2026. Field elements follow Magma's convention: w is a root of the Conway polynomial, so w<sup>3</sup> = w + 1 in GF(8) and w<sup>2</sup> = w + 1 in GF(9).</p>
+    <p>Produced by Claude working autonomously in a cloud sandbox with four CPU cores, on 13 December 2026, and revised by Claude on 14 December 2026 after the comparison with the codes of other authors. The decision to claim eight codes as new and to record the other nine as independent constructions was taken by the person who started the session. Bounds and previous records: Markus Grassl, <em>Bounds on the minimum distance of linear codes and quantum codes</em>, <a href="http://www.codetables.de">codetables.de</a>, accessed 13 and 14 December 2026. Codes of other authors: <a href="https://github.com/eulari/codetables-linear-codes">github.com/eulari/codetables-linear-codes</a> (as of 14 December 2026) and S. Rajendiran, <a href="https://doi.org/10.5281/zenodo.25188090">doi.org/10.5281/zenodo.25188090</a>. Field elements follow Magma's convention: w is a root of the Conway polynomial, so w<sup>3</sup> = w + 1 in GF(8) and w<sup>2</sup> = w + 1 in GF(9).</p>
   </footer>
 </main>
 
