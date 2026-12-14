@@ -1,0 +1,343 @@
+{
+ "_comment": "Codes of other authors that reach one of the 21 parameter sets of this repository. Written by verify/concurrent.py. A_d values were recounted here with verify/mindist. The times at which codes were e-mailed to the maintainer of the tables are those stated in the source and have not been verified here.",
+ "this_repository_public_utc": "2026-12-14T03:21:41Z",
+ "sources": {
+  "eulari": {
+   "what": "GitHub repository eulari/codetables-linear-codes, 111 codes",
+   "url": "https://github.com/eulari/codetables-linear-codes",
+   "commit": "3c33b4435ca0c0c35a47d3b0aa57f217d3a6eccf",
+   "public_utc": "2026-12-14T13:42:36Z",
+   "licence": "CC0 1.0",
+   "statement": "README: the codes were e-mailed to Markus Grassl between 2026-11-27 and 2026-12-13 and were found independently."
+  },
+  "rajendiran": {
+   "what": "S. Rajendiran, Zenodo deposit",
+   "doi": "10.5281/zenodo.25188090",
+   "public_utc": "2026-12-14T10:52:54Z",
+   "licence": "CC BY 4.0"
+  }
+ },
+ "entries": {
+  "q5_n57_k11_d32": {
+   "kind": "code",
+   "A_d": 1980,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      5,
+      57,
+      11,
+      32
+     ],
+     "A_d": 1716,
+     "gives_d": 32,
+     "emailed_utc_as_stated": "2026-12-11T18:04:00Z",
+     "file": "tables/concurrent/eulari_q5_n57_k11_d32.mat",
+     "same_weight_distribution_as_ours": false
+    }
+   ]
+  },
+  "q5_n100_k11_d63": {
+   "kind": "code",
+   "A_d": 2112,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      5,
+      100,
+      11,
+      63
+     ],
+     "A_d": 2112,
+     "gives_d": 63,
+     "emailed_utc_as_stated": "2026-11-28T19:00:00Z",
+     "file": "tables/concurrent/eulari_q5_n100_k11_d63.mat",
+     "same_weight_distribution_as_ours": false
+    }
+   ]
+  },
+  "q7_n67_k11_d42": {
+   "kind": "code",
+   "A_d": 2574,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      7,
+      67,
+      11,
+      42
+     ],
+     "A_d": 4422,
+     "gives_d": 42,
+     "emailed_utc_as_stated": "2026-12-11T18:04:00Z",
+     "file": "tables/concurrent/eulari_q7_n67_k11_d42.mat",
+     "same_weight_distribution_as_ours": false
+    }
+   ]
+  },
+  "q7_n89_k11_d59": {
+   "kind": "code",
+   "A_d": 3828,
+   "others": []
+  },
+  "q7_n91_k11_d60": {
+   "kind": "code",
+   "A_d": 1728,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      7,
+      92,
+      11,
+      61
+     ],
+     "A_d": 3372,
+     "gives_d": 60,
+     "emailed_utc_as_stated": "2026-12-11T18:04:00Z",
+     "file": "tables/concurrent/eulari_q7_n92_k11_d61.mat"
+    }
+   ]
+  },
+  "q8_n92_k9_d66": {
+   "kind": "code",
+   "A_d": 3003,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      8,
+      92,
+      9,
+      66
+     ],
+     "A_d": 3374,
+     "gives_d": 66,
+     "emailed_utc_as_stated": "2026-12-02T11:51:00Z",
+     "file": "tables/concurrent/eulari_q8_n92_k9_d66.mat",
+     "same_weight_distribution_as_ours": false
+    }
+   ]
+  },
+  "q9_n75_k10_d52": {
+   "kind": "code",
+   "A_d": 7696,
+   "others": []
+  },
+  "q9_n97_k10_d69": {
+   "kind": "code",
+   "A_d": 1312,
+   "others": []
+  },
+  "q9_n98_k10_d70": {
+   "kind": "code",
+   "A_d": 2264,
+   "others": []
+  },
+  "q9_n99_k10_d71": {
+   "kind": "code",
+   "A_d": 3704,
+   "others": []
+  },
+  "q9_n105_k9_d78": {
+   "kind": "code",
+   "A_d": 7000,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      9,
+      106,
+      9,
+      79
+     ],
+     "A_d": 8400,
+     "gives_d": 78,
+     "emailed_utc_as_stated": "2026-12-02T11:51:00Z",
+     "file": "tables/concurrent/eulari_q9_n106_k9_d79.mat"
+    }
+   ]
+  },
+  "q9_n106_k9_d79": {
+   "kind": "code",
+   "A_d": 9240,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      9,
+      106,
+      9,
+      79
+     ],
+     "A_d": 8400,
+     "gives_d": 79,
+     "emailed_utc_as_stated": "2026-12-02T11:51:00Z",
+     "file": "tables/concurrent/eulari_q9_n106_k9_d79.mat",
+     "same_weight_distribution_as_ours": false
+    }
+   ]
+  },
+  "q9_n112_k10_d82": {
+   "kind": "code",
+   "A_d": 4440,
+   "others": []
+  },
+  "q9_n113_k7_d89": {
+   "kind": "code",
+   "A_d": 3136,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      9,
+      113,
+      7,
+      89
+     ],
+     "A_d": 4592,
+     "gives_d": 89,
+     "emailed_utc_as_stated": "2026-11-28T19:00:00Z",
+     "file": "tables/concurrent/eulari_q9_n113_k7_d89.mat",
+     "same_weight_distribution_as_ours": false
+    },
+    {
+     "source": "eulari",
+     "code": [
+      9,
+      114,
+      7,
+      90
+     ],
+     "A_d": 4240,
+     "gives_d": 89,
+     "emailed_utc_as_stated": "2026-12-02T11:51:00Z",
+     "file": "tables/concurrent/eulari_q9_n114_k7_d90.mat"
+    },
+    {
+     "source": "rajendiran",
+     "code": [
+      9,
+      113,
+      7,
+      89
+     ],
+     "A_d": 1592,
+     "gives_d": 89,
+     "file": "tables/concurrent/rajendiran_q9_n113_k7_d89.mat",
+     "same_weight_distribution_as_ours": false
+    }
+   ]
+  },
+  "q9_n115_k10_d84": {
+   "kind": "code",
+   "A_d": 2672,
+   "others": []
+  },
+  "q9_n116_k10_d85": {
+   "kind": "code",
+   "A_d": 4560,
+   "others": []
+  },
+  "q9_n125_k9_d95": {
+   "kind": "code",
+   "A_d": 8856,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      9,
+      125,
+      9,
+      95
+     ],
+     "A_d": 13120,
+     "gives_d": 95,
+     "emailed_utc_as_stated": "2026-12-02T11:51:00Z",
+     "file": "tables/concurrent/eulari_q9_n125_k9_d95.mat",
+     "same_weight_distribution_as_ours": false
+    }
+   ]
+  },
+  "q7_n66_k11_d41": {
+   "kind": "derived",
+   "A_d": 1716,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      7,
+      67,
+      11,
+      42
+     ],
+     "A_d": 4422,
+     "gives_d": 41,
+     "emailed_utc_as_stated": "2026-12-11T18:04:00Z",
+     "file": "tables/concurrent/eulari_q7_n67_k11_d42.mat"
+    }
+   ]
+  },
+  "q7_n86_k11_d56": {
+   "kind": "derived",
+   "A_d": 1026,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      7,
+      88,
+      11,
+      58
+     ],
+     "A_d": 3828,
+     "gives_d": 56,
+     "emailed_utc_as_stated": "2026-12-11T18:04:00Z",
+     "file": "tables/concurrent/eulari_q7_n88_k11_d58.mat"
+    }
+   ]
+  },
+  "q7_n87_k11_d57": {
+   "kind": "derived",
+   "A_d": 1776,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      7,
+      88,
+      11,
+      58
+     ],
+     "A_d": 3828,
+     "gives_d": 57,
+     "emailed_utc_as_stated": "2026-12-11T18:04:00Z",
+     "file": "tables/concurrent/eulari_q7_n88_k11_d58.mat"
+    }
+   ]
+  },
+  "q7_n88_k11_d58": {
+   "kind": "derived",
+   "A_d": 2904,
+   "others": [
+    {
+     "source": "eulari",
+     "code": [
+      7,
+      88,
+      11,
+      58
+     ],
+     "A_d": 3828,
+     "gives_d": 58,
+     "emailed_utc_as_stated": "2026-12-11T18:04:00Z",
+     "file": "tables/concurrent/eulari_q7_n88_k11_d58.mat",
+     "same_weight_distribution_as_ours": false
+    }
+   ]
+  }
+ }
+}

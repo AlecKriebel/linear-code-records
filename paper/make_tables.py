@@ -6,6 +6,8 @@ number in those parts is typed by hand.  Sources:
   results/records.json      d, A_d (output of verify/mindist) and the search line of every code
   results/structure.json    block structure, d(C0), w1 (output of verify/structure.py)
   paper/table_entries.json  bounds and dates of the 21 table entries as read from codetables.de
+  tables/concurrent/summary.json
+                            codes of other authors that reach the same parameter sets (output of verify/concurrent.py)
   codes/*.mat               the generator matrices
 
 usage: make_tables.py            rewrite the generated parts of main.tex
@@ -19,11 +21,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 recs = json.load(open(os.path.join(ROOT, 'results', 'records.json')))
 S = json.load(open(os.path.join(ROOT, 'results', 'structure.json')))
 T = json.load(open(os.path.join(HERE, 'table_entries.json')))['entries']
+OTH = json.load(open(os.path.join(ROOT, 'tables', 'concurrent', 'summary.json')))['entries']
 
-ORDER = ['q5_n57_k11_d32', 'q5_n100_k11_d63', 'q7_n67_k11_d42', 'q7_n89_k11_d59', 'q7_n91_k11_d60', 'q8_n92_k9_d66',
-         'q9_n113_k7_d89', 'q9_n105_k9_d78', 'q9_n106_k9_d79', 'q9_n125_k9_d95', 'q9_n75_k10_d52', 'q9_n97_k10_d69',
-         'q9_n98_k10_d70', 'q9_n99_k10_d71', 'q9_n112_k10_d82', 'q9_n115_k10_d84', 'q9_n116_k10_d85']
+# part (a): no other code with these parameters is known; part (b): codes of other authors reach the parameters
+NEW = ['q7_n89_k11_d59', 'q9_n75_k10_d52', 'q9_n97_k10_d69', 'q9_n98_k10_d70', 'q9_n99_k10_d71', 'q9_n112_k10_d82',
+       'q9_n115_k10_d84', 'q9_n116_k10_d85']
+INDEP = ['q5_n57_k11_d32', 'q5_n100_k11_d63', 'q7_n67_k11_d42', 'q7_n91_k11_d60', 'q8_n92_k9_d66', 'q9_n113_k7_d89',
+         'q9_n105_k9_d78', 'q9_n106_k9_d79', 'q9_n125_k9_d95']
+ORDER = NEW + INDEP
 assert sorted(ORDER) == sorted(t for t, x in recs.items() if x['improves']) == sorted(S)
+assert all(not OTH[t]['others'] for t in NEW) and all(OTH[t]['others'] for t in INDEP)
 COROLLARIES = [('q7_n66_k11_d41', 'q7_n67_k11_d42', 1), ('q7_n88_k11_d58', 'q7_n89_k11_d59', 1),
                ('q7_n87_k11_d57', 'q7_n89_k11_d59', 2), ('q7_n86_k11_d56', 'q7_n89_k11_d59', 3)]
 
@@ -41,8 +48,10 @@ def mindist_file(tag, sub=''):
     m = re.search(r'MINIMUM_DISTANCE=(\d+)\s+A_d=(\d+)', txt); return int(m.group(1)), int(m.group(2))
 
 def table_results():
-    rows = []
+    rows = ['\\multicolumn{7}{@{}l}{\\emph{(a) No other code with these parameters is known to us}} \\\\']
     for tag in ORDER:
+        if tag == INDEP[0]:
+            rows += ['\\midrule', '\\multicolumn{7}{@{}l}{\\emph{(b) Codes of other authors reach these parameters (Table~\\ref{tab:concurrent})}} \\\\']
         x, s = recs[tag], S[tag]; q, n, k, d = x['q'], x['n'], x['k'], x['d_verified']
         e = T[f'{q},{n},{k}']; assert e['lower'] == d - 1 == x['table_lb'] and e['upper'] == x['table_ub'], tag
         dd, ad = mindist_file(tag); assert (dd, ad) == (d, x['A_d']), tag
@@ -64,6 +73,29 @@ def table_corollaries():
         assert all(r1 == r2[:n] for r1, r2 in zip(a, b)), tag
         what = 'last coordinate' if cut == 1 else f'last {cut} coordinates'
         rows.append(f"{q} & \\([{n},{k},\\mathbf{{{d}}}]\\) & {e['lower']} & {e['upper']} & {e['last_modified']} & {num(ad)} & \\({par(q, x['n'], k, x['d_verified'])}\\) without its {what} \\\\")
+    return '\n'.join(rows)
+
+def when(stamp):
+    """'2026-12-11T18:04:00Z' -> '11 Dec., 18:04'; the letter of 28 November has only an approximate time in the source."""
+    mo = re.fullmatch(r'2026-(11|12)-(\d\d)T(\d\d):(\d\d):00Z', stamp); mon = {'11': 'Nov.', '12': 'Dec.'}[mo.group(1)]
+    if stamp == '2026-11-28T19:00:00Z': return f'{int(mo.group(2))} {mon}, about 19:00'
+    return f'{int(mo.group(2))} {mon}, {mo.group(3)}:{mo.group(4)}'
+
+def table_concurrent():
+    """For each parameter set of part (b) and of the corollary: the codes of other authors that reach it."""
+    cite = {'eulari': '\\cite{Eulari}', 'rajendiran': '\\cite{Rajendiran}'}
+    rows = []
+    for tag in INDEP + [c[0] for c in COROLLARIES]:
+        q, n, k, d = map(int, re.match(r'q(\d+)_n(\d+)_k(\d+)_d(\d+)', tag).groups()); e = OTH[tag]
+        sub = 'corollaries' if e['kind'] == 'derived' else ''
+        dd, ad = mindist_file(tag, sub); assert (dd, ad) == (d, e['A_d']) and e['others'], tag
+        if tag == COROLLARIES[0][0]: rows.append('\\midrule')
+        for i, o in enumerate(e['others']):
+            oq, on, ok, od = o['code']; assert oq == q and o['gives_d'] >= d, tag
+            if (on, ok, od) == (n, k, d): assert o['same_weight_distribution_as_ours'] is False, tag
+            first = f"\\({par(q, n, k, d)}\\) & {num(ad)}" if i == 0 else ' & '
+            sent = when(o['emailed_utc_as_stated']) if 'emailed_utc_as_stated' in o else '--'
+            rows.append(f"{first} & \\({par(oq, on, ok, od)}\\) & {num(o['A_d'])} & {cite[o['source']]} & {sent} \\\\")
     return '\n'.join(rows)
 
 def structures():
@@ -127,8 +159,8 @@ def appendix():
                    % (i, par(q, n, k, d), layout, '\n'.join(lines)))
     return '\n\n'.join(out)
 
-BLOCKS = {'results': table_results, 'corollaries': table_corollaries, 'structure': table_structure,
-          'extension': table_extension, 'appendix': appendix}
+BLOCKS = {'results': table_results, 'corollaries': table_corollaries, 'concurrent': table_concurrent,
+          'structure': table_structure, 'extension': table_extension, 'appendix': appendix}
 
 def render(src):
     for name, fn in BLOCKS.items():

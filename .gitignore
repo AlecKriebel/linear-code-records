@@ -12,7 +12,7 @@ tables/tab*.html
 results/*.table_entry.html
 report/code_manifest.json
 
-# LaTeX by-products of the note (the PDF is kept as paper/seventeen-new-linear-codes.pdf)
+# LaTeX by-products of the note (the PDF is kept as paper/eight-new-linear-codes.pdf)
 paper/*.aux
 paper/*.log
 paper/*.out

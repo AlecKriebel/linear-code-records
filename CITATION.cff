@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these codes, please cite the note archived at Zenodo."
-title: "Seventeen new best-known linear codes over GF(5), GF(7), GF(8) and GF(9)"
+title: "Eight new best-known linear codes over GF(7) and GF(9), and nine independent constructions"
 type: dataset
 authors:
   - family-names: Kriebel

@@ -1,5 +1,5 @@
 {
- "_comment": "Lower bound, upper bound and date of last change of 21 entries of the tables of best known linear codes at codetables.de (M. Grassl), as shown on the pages BKLC.php?q=..&n=..&k=.. read on 14 December 2026 between 03:50 and 03:52 UTC and found unchanged at 14:15 UTC. Keys are q,n,k.",
+ "_comment": "Lower bound, upper bound and date of last change of 21 entries of the tables of best known linear codes at codetables.de (M. Grassl), as shown on the pages BKLC.php?q=..&n=..&k=.. read on 14 December 2026 between 03:50 and 03:52 UTC and found unchanged at 14:15 and 15:07 UTC. Keys are q,n,k.",
  "entries": {
   "5,57,11": {
    "lower": 31,
