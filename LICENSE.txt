@@ -1,0 +1,14 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright 2026 Alec Kriebel.
+
+The note, the generator matrices, the original prose and the accompanying
+programs in this package are licensed under the Creative Commons Attribution
+4.0 International License.
+License terms: https://creativecommons.org/licenses/by/4.0/legalcode
+License summary: https://creativecommons.org/licenses/by/4.0/
+
+The tables of codetables.de are not included. The lists in tables/ record the
+parameters and sources of results published by others; those results remain
+credited to their authors. Cited third-party publications are not included
+and retain their own rights.

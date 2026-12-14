@@ -1,0 +1,839 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyvrb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Seventeen new best-known linear codes over GF(5), GF(7), GF(8) and GF(9)},
+  pdfauthor={Alec Kriebel}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\matsize}{\fontsize{6.2}{7.3}\selectfont}
+
+\title{Seventeen new best-known linear codes\\over \(\F_5\), \(\F_7\), \(\F_8\) and \(\F_9\)}
+\author{Alec Kriebel\thanks{ORCID: \href{https://orcid.org/0009-0001-9320-500X}{0009-0001-9320-500X}.}}
+\date{14 December 2026 \quad Version 1.0.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give generator matrices of seventeen linear codes over the fields with
+\(5\), \(7\), \(8\) and \(9\) elements whose minimum distance is one larger
+than the lower bound in Grassl's tables of best known linear codes, as read
+on 14 December 2026. Deleting coordinates from two of them improves four
+further entries, so that \(21\) entries of the tables are improved. Eleven of
+the codes consist of a one-generator quasi-cyclic code, the all-ones word and
+one or two further coordinates supplied by Construction~X. Five are obtained
+from codes of this kind by appending one, two or three coordinates, and one
+by deleting a coordinate. Each minimum distance was computed exactly by
+three independent programs, two of which enumerate all codewords. The codes
+were
+found and checked by an AI system working autonomously;
+Section~\ref{sec:scope} states how, and what has not been checked.
+\end{abstract}
+
+\section{Result}
+
+Let \(q\) be a prime power and \(\F_q\) the field with \(q\) elements. A
+linear \([n,k,d]_q\) code is a \(k\)-dimensional subspace of \(\F_q^n\) in
+which the least number of nonzero coordinates of a nonzero vector is \(d\),
+the \emph{minimum distance}. We write \(A_d\) for the number of codewords
+with exactly \(d\) nonzero coordinates. For \(q\le 9\), the tables of
+Grassl~\cite{Grassl} record, for each \(n\) and \(k\) in their range, the
+largest \(d\) for which an \([n,k,d]_q\) code is known, together with the best
+known upper bound on \(d\).
+
+\begin{theorem}\label{thm:main}
+There are linear codes with the following parameters \([n,k,d]\):
+\begin{align*}
+\text{over }\F_5:&\quad [57,11,32],\ [100,11,63];\\
+\text{over }\F_7:&\quad [67,11,42],\ [89,11,59],\ [91,11,60];\\
+\text{over }\F_8:&\quad [92,9,66];\\
+\text{over }\F_9:&\quad [113,7,89],\ [105,9,78],\ [106,9,79],\ [125,9,95],\
+  [75,10,52],\ [97,10,69],\\
+ &\quad [98,10,70],\ [99,10,71],\ [112,10,82],\ [115,10,84],\ [116,10,85].
+\end{align*}
+In each case \(d\) is one larger than the lower bound listed
+in~\cite{Grassl} on 14 December 2026.
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:matrices} gives a generator matrix of each code; the same
+matrices are available in machine-readable form~\cite{archive}. Their ranks
+and complete weight distributions were computed by enumerating all codewords
+(Section~\ref{sec:verification}). Table~\ref{tab:results} compares the
+resulting minimum distances with the tables.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}clcccrl@{}}
+\toprule
+\(q\) & code & \multicolumn{2}{c}{bounds in \cite{Grassl}} & entry dated & \(A_d\) & obtained from \\
+ & & lower & upper & & & \\
+\midrule
+%%BEGIN:results
+5 & \([57,11,\mathbf{32}]\) & 31 & 37 & 2003-06-30 & 1{,}980 & Lemma~\ref{lem:x} \\
+5 & \([100,11,\mathbf{63}]\) & 62 & 71 & 2003-07-10 & 2{,}112 & Lemma~\ref{lem:x} \\
+7 & \([67,11,\mathbf{42}]\) & 41 & 49 & 2014-08-27 & 2{,}574 & Lemma~\ref{lem:x} \\
+7 & \([89,11,\mathbf{59}]\) & 58 & 67 & 2014-08-25 & 3{,}828 & Lemma~\ref{lem:x} \\
+7 & \([91,11,\mathbf{60}]\) & 59 & 69 & 2007-02-12 & 1{,}728 & \([90,11,59]_{7}\) and 1 more coordinate \\
+8 & \([92,9,\mathbf{66}]\) & 65 & 73 & 2003-07-23 & 3{,}003 & Lemma~\ref{lem:x} \\
+9 & \([113,7,\mathbf{89}]\) & 88 & 95 & 2004-10-19 & 3{,}136 & Lemma~\ref{lem:x} \\
+9 & \([105,9,\mathbf{78}]\) & 77 & 86 & 2004-10-19 & 7{,}000 & \([106,9,79]_{9}\) less one coordinate \\
+9 & \([106,9,\mathbf{79}]\) & 78 & 87 & 2004-10-19 & 9{,}240 & Lemma~\ref{lem:x} \\
+9 & \([125,9,\mathbf{95}]\) & 94 & 104 & 2008-10-07 & 8{,}856 & Lemma~\ref{lem:x} \\
+9 & \([75,10,\mathbf{52}]\) & 51 & 59 & 2001-12-17 & 7{,}696 & Lemma~\ref{lem:x} \\
+9 & \([97,10,\mathbf{69}]\) & 68 & 78 & 2003-10-30 & 1{,}312 & \([96,10,68]_{9}\) and 1 more coordinate \\
+9 & \([98,10,\mathbf{70}]\) & 69 & 79 & 2003-10-30 & 2{,}264 & \([96,10,68]_{9}\) and 2 more coordinates \\
+9 & \([99,10,\mathbf{71}]\) & 70 & 80 & 2005-06-07 & 3{,}704 & \([96,10,68]_{9}\) and 3 more coordinates \\
+9 & \([112,10,\mathbf{82}]\) & 81 & 91 & 2007-02-09 & 4{,}440 & Lemma~\ref{lem:x} \\
+9 & \([115,10,\mathbf{84}]\) & 83 & 94 & 2003-10-23 & 2{,}672 & \([113,10,82]_{9}\) and 2 more coordinates \\
+9 & \([116,10,\mathbf{85}]\) & 84 & 95 & 2003-10-23 & 4{,}560 & Lemma~\ref{lem:x} \\
+%%END:results
+\bottomrule
+\end{tabular}
+\caption{The seventeen codes. The bounds and the date of the last change of
+each entry are those shown by~\cite{Grassl} on 14 December 2026.
+\(A_d\) is the number of codewords of minimum weight.}
+\label{tab:results}
+\end{table}
+
+\begin{corollary}\label{cor:punctured}
+There are linear codes over \(\F_7\) with parameters \([66,11,41]\),
+\([86,11,56]\), \([87,11,57]\) and \([88,11,58]\). In each case \(d\) is one
+larger than the lower bound listed in~\cite{Grassl} on 14 December 2026.
+\end{corollary}
+
+\begin{proof}
+Deleting a coordinate from an \([n,k,d]_q\) code with \(d\ge 2\) gives an
+\([n-1,k,d']_q\) code with \(d'\ge d-1\). Delete the last coordinate of the
+\([67,11,42]_7\) code, and the last one, two or three coordinates of the
+\([89,11,59]_7\) code. Enumeration shows that the four codes obtained have
+exactly the stated minimum distances (Table~\ref{tab:corollaries}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}clcccrl@{}}
+\toprule
+\(q\) & code & \multicolumn{2}{c}{bounds in \cite{Grassl}} & entry dated & \(A_d\) & obtained from \\
+ & & lower & upper & & & \\
+\midrule
+%%BEGIN:corollaries
+7 & \([66,11,\mathbf{41}]\) & 40 & 48 & 2007-02-06 & 1{,}716 & \([67,11,42]_{7}\) without its last coordinate \\
+7 & \([88,11,\mathbf{58}]\) & 57 & 66 & 2007-02-12 & 2{,}904 & \([89,11,59]_{7}\) without its last coordinate \\
+7 & \([87,11,\mathbf{57}]\) & 56 & 65 & 2007-02-12 & 1{,}776 & \([89,11,59]_{7}\) without its last 2 coordinates \\
+7 & \([86,11,\mathbf{56}]\) & 55 & 64 & 2007-02-12 & 1{,}026 & \([89,11,59]_{7}\) without its last 3 coordinates \\
+%%END:corollaries
+\bottomrule
+\end{tabular}
+\caption{The four codes of Corollary~\ref{cor:punctured}.}
+\label{tab:corollaries}
+\end{table}
+
+\begin{remark}\label{rem:closure}
+Together these are \(21\) improved entries. The usual rules by which one
+code yields others (deleting a coordinate, shortening, passing to a subcode,
+appending a zero coordinate) were applied to the \(21\) codes, and the results
+compared with the tables and with the published claims of
+Section~\ref{sec:novelty}; no further entry is improved. Each improvement is
+by one, and none of the codes meets its upper bound.
+\end{remark}
+
+\section{The constructions}\label{sec:constructions}
+
+\subsection{Quasi-cyclic codes}
+
+Let \(m\) be coprime to \(q\) and \(R=\F_q[x]/(x^m-1)\). We identify \(R\)
+with \(\F_q^m\) by \(c_0+c_1x+\dots+c_{m-1}x^{m-1}\mapsto(c_0,\dots,c_{m-1})\),
+so that multiplication by \(x\) is the cyclic shift. For a divisor \(h\) of
+\(x^m-1\) let \(M(h)=\{c\in R: hc=0\}\) be the cyclic code with check
+polynomial \(h\); its dimension is \(\deg h\). For
+\(g=(g_1,\dots,g_L)\in M(h)^L\) put
+\[
+ Q(g)=\{(ag_1,\dots,ag_L): a\in R\}\subseteq\F_q^{Lm}.
+\]
+This is a one-generator quasi-cyclic code of index \(L\): it is invariant
+under the cyclic shift applied to all \(L\) blocks simultaneously. Its
+dimension is at most \(\deg h\), with equality exactly when \(h\) is the
+monic polynomial of least degree that annihilates every \(g_j\).
+
+\subsection{Adding the all-ones word}
+
+Let \(\one\) denote an all-ones word and \(\wt\) the number of nonzero
+coordinates.
+
+\begin{lemma}\label{lem:x}
+Let \(C_0\subseteq\F_q^N\) be a nonzero linear code with \(\one\notin C_0\),
+and let \(a\ge 1\). Put
+\[
+ C=\{(c+\lambda\one\mid\lambda,\dots,\lambda): c\in C_0,\ \lambda\in\F_q\}
+ \subseteq\F_q^{N+a},
+\]
+with \(a\) coordinates after the bar. Then \(\dim C=\dim C_0+1\) and
+\[
+ d(C)=\min\{d(C_0),\,w_1+a\},\qquad
+ w_1=\min\{\wt(c+\one): c\in C_0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The words with \(\lambda=0\) are the words of \(C_0\) followed by \(a\)
+zeros. A word with \(\lambda\ne 0\) has weight \(\wt(c+\lambda\one)+a\), and
+\(\wt(c+\lambda\one)=\wt(\lambda^{-1}c+\one)\), where \(\lambda^{-1}c\) runs
+through \(C_0\).
+\end{proof}
+
+This is Construction~X of Sloane, Reddy and Chen~\cite{SRC} for the pair
+\(C_0\subset C_0+\langle\one\rangle\), with the \([a,1,a]\) repetition code
+as auxiliary code. Construction~X was applied systematically to chains of
+quasi-cyclic codes by Grassl and White~\cite{GW}.
+
+Eleven of the seventeen codes have the form of Lemma~\ref{lem:x} with
+\(C_0=Q(g)\) and \(a\in\{1,2\}\), where \(h\) is irreducible or a product of
+two distinct irreducible polynomials, \(x-1\) does not divide \(h\), and
+\(\dim Q(g)=\deg h=k-1\). No nonzero constant word lies in \(M(h)\), so
+\(\one\notin Q(g)\), and \(Q(g)+\langle\one\rangle\) is a one-generator
+quasi-cyclic code with check polynomial \((x-1)h\).
+Table~\ref{tab:structure} lists \(m\), \(L\), the degrees of the irreducible
+factors of \(h\), the number \(a\) of tail coordinates and the two
+quantities of Lemma~\ref{lem:x}, which were computed by enumeration. For
+all eleven codes \(d(C_0)=w_1+a\): both terms of the minimum are attained.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+code & \(m\) & \(L\) & degrees of the factors of \(h\) & \(a\) & \(d(C_0)\) & \(w_1\) & \(w_1+a\) \\
+\midrule
+%%BEGIN:structure
+\([57,11,32]_{5}\) & 11 & 5 & 5, 5 & 2 & 32 & 30 & 32 \\
+\([100,11,63]_{5}\) & 33 & 3 & 10 & 1 & 63 & 62 & 63 \\
+\([67,11,42]_{7}\) & 11 & 6 & 10 & 1 & 42 & 41 & 42 \\
+\([89,11,59]_{7}\) & 11 & 8 & 10 & 1 & 59 & 58 & 59 \\
+\([90,11,59]_{7}\)\(^{*}\) & 11 & 8 & 10 & 2 & 59 & 57 & 59 \\
+\([92,9,66]_{8}\) & 13 & 7 & 4, 4 & 1 & 66 & 65 & 66 \\
+\([113,7,89]_{9}\) & 28 & 4 & 3, 3 & 1 & 89 & 88 & 89 \\
+\([106,9,79]_{9}\) & 35 & 3 & 2, 6 & 1 & 79 & 78 & 79 \\
+\([125,9,95]_{9}\) & 41 & 3 & 4, 4 & 2 & 95 & 93 & 95 \\
+\([75,10,52]_{9}\) & 37 & 2 & 9 & 1 & 52 & 51 & 52 \\
+\([96,10,68]_{9}\)\(^{*}\) & 19 & 5 & 9 & 1 & 69 & 67 & 68 \\
+\([112,10,82]_{9}\) & 37 & 3 & 9 & 1 & 82 & 81 & 82 \\
+\([113,10,82]_{9}\)\(^{*}\) & 37 & 3 & 9 & 2 & 82 & 81 & 83 \\
+\([116,10,85]_{9}\) & 19 & 6 & 9 & 2 & 85 & 83 & 85 \\
+%%END:structure
+\bottomrule
+\end{tabular}
+\caption{Codes of the form of Lemma~\ref{lem:x} with \(C_0=Q(g)\): length
+\(Lm+a\), dimension \(1+\deg h\), minimum distance
+\(\min\{d(C_0),w_1+a\}\). The three rows marked \(^{*}\) are the base codes of
+Section~\ref{sec:extension}; they are not among the seventeen new codes.}
+\label{tab:structure}
+\end{table}
+
+In the matrices of Appendix~\ref{app:matrices} the first row is the all-ones
+word followed by \(a\) ones, and the remaining \(k-1\) rows span \(Q(g)\) and
+vanish on the tail. The structure was confirmed from these matrices with
+GAP~\cite{GAP}: for each code, the span of rows \(2,\dots,k\) on the first
+\(Lm\) coordinates is invariant under the shift of all blocks, the shift acts
+on it with minimal polynomial equal to its characteristic polynomial \(h\),
+\(h\) divides \(x^m-1\) and is not divisible by \(x-1\), and the irreducible
+factors of \(h\) have the degrees given in Table~\ref{tab:structure}.
+
+\subsection{Appending coordinates}\label{sec:extension}
+
+Let \(G\) be a generator matrix of an \([n,k,d]_q\) code and
+\(v_1,\dots,v_t\in\F_q^k\) column vectors. The code generated by
+\((G\mid v_1\,\cdots\,v_t)\) has minimum distance at least \(d+t\) if and only
+if, for \(0\le j<t\), every \(u\in\F_q^k\) with \(\wt(uG)=d+j\) satisfies
+\(u\cdot v_i\ne 0\) for at least \(t-j\) of the indices \(i\). Finding such
+columns is the \((l,s)\)-extension problem of Kohnert~\cite{Kohnert} with
+\(l=s=t\).
+
+Five of the seventeen codes arise in this way from three base codes of the
+form of Lemma~\ref{lem:x}, the rows marked \(^{*}\) in
+Table~\ref{tab:structure}. These base codes have few codewords of the
+lowest weights (Table~\ref{tab:extension}), and suitable columns were found
+by direct search. For \(t\le 2\), columns were sampled among those that are
+nonzero on all codewords of weight \(d\). For \(t=3\), each of the
+\((9^{10}-1)/8\) possible columns, up to scalar multiples, was tested
+against the codewords of weight \(68\); among the admissible ones, those vanishing on the fewest codewords
+of weight \(69\) were kept, and a triple was sought whose sets of zeros among
+the codewords of weight \(69\) are pairwise disjoint and which has no common
+zero among the codewords of weight \(70\). The appended coordinates are the
+last \(t\) columns of the matrices in Appendix~\ref{app:matrices}; they were
+chosen separately for each code, so the three extensions of the
+\([96,10,68]_9\) code are not nested.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrcl@{}}
+\toprule
+base code \([n,k,d]_q\) & \(A_d\) & \(A_{d+1}\) & \(A_{d+2}\) & \(t\) & extended codes \\
+\midrule
+%%BEGIN:extension
+\([90,11,59]_{7}\) & 660 & 7{,}722 & 22{,}506 & 1 & \([91,11,60]_{7}\) \\
+\([96,10,68]_{9}\) & 152 & 9{,}728 & 25{,}992 & 1, 2, 3 & \([97,10,69]_{9}\), \([98,10,70]_{9}\), \([99,10,71]_{9}\) \\
+\([113,10,82]_{9}\) & 296 & 10{,}360 & 30{,}784 & 2 & \([115,10,84]_{9}\) \\
+%%END:extension
+\bottomrule
+\end{tabular}
+\caption{The base codes and the number of their codewords of the three
+lowest weights.}
+\label{tab:extension}
+\end{table}
+
+The base codes are not claimed as new. The \([96,10,68]_9\) and
+\([113,10,82]_9\) codes have the minimum distance already in the tables. The
+\([90,11,59]_7\) code exceeds the lower bound \(58\) of the tables, but a code
+with these parameters is listed in Chen's database of quasi-twisted
+codes~\cite{ChenDB}.
+
+\subsection{Deleting a coordinate}
+
+The \([105,9,78]_9\) code is the \([106,9,79]_9\) code without its tail
+coordinate. It is therefore the quasi-cyclic code
+\(Q(g)+\langle\one\rangle\) itself, with \(m=35\) and \(L=3\). The same
+holds for the \([66,11,41]_7\) and \([88,11,58]_7\) codes of
+Corollary~\ref{cor:punctured}, with \(m=11\) and \(L=6\) and \(8\).
+
+\section{How the codes were found}\label{sec:search}
+
+Let \(h\) be an irreducible factor of \(x^m-1\) of degree \(e\). Then
+\(M(h)\) is a field with \(q^e\) elements on which \(x\) acts as
+multiplication by an element \(\theta\). The weight of \(u\in M(h)\) is
+unchanged when \(u\) is multiplied by \(\theta\) or by a nonzero scalar, so
+it depends only on the class of \(u\) in the cyclic group
+\(\Gamma=M(h)^{\times}/\langle\theta,\F_q^{\times}\rangle\). A nonzero block
+\(g_j\) therefore matters only through its class \(s_j\in\Gamma\), and the
+weight of the codeword \(a\cdot g\) is \(\sum_j W(\alpha s_j)\), where
+\(\alpha\) is the class of \(a\) and \(W\) is a table with \(|\Gamma|\)
+entries. The same holds, with a larger group, when \(h\) has two factors and
+for the words that involve \(\one\).
+
+The search changes one block at a time. For a given block, the number of
+codewords below a target weight that would result from each possible class
+\(s_j\) is a cross-correlation over the group; it is computed for all
+classes at once with fast Fourier transforms, and the best class is taken. A
+tabu rule lets the search leave local optima. This was run for
+\(q\in\{5,7,8,9\}\) over a range of block lengths \(m\), factors \(h\),
+numbers of blocks \(L\) and tails \(a\in\{1,2\}\), with the tables
+of~\cite{Grassl} and the published claims of Section~\ref{sec:novelty} as
+targets. Codes that only equalled the best known minimum distance but had
+few codewords of minimum weight were passed to the extension search of
+Section~\ref{sec:extension}.
+
+Heuristic search for one-generator quasi-cyclic and quasi-twisted codes is a
+standard source of record codes; see Chen~\cite{Chen15} and the
+database~\cite{ChenDB}. Several data sets published in 2026 obtained new
+codes over small fields with searches and constructions of the same kind, for
+example~\cite{Bolivar,Crawford,Volokitin}. The codes of this note are new
+instances of known constructions, not a new method.
+
+\section{Verification}\label{sec:verification}
+
+Everything reported by a search program was treated as a claim. A code was
+recorded only after its generator matrix had been rebuilt from the search
+output and checked as follows.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \emph{Enumeration in C.} A program that shares no code with the search
+programs reads the matrix, computes its rank by Gaussian elimination,
+enumerates all \((q^k-1)/(q-1)\) nonzero codewords up to scalar multiples and
+prints the complete weight distribution. The values of \(d\) and \(A_d\) in
+Tables~\ref{tab:results} and~\ref{tab:corollaries} are its output. The same
+program produced \(d(C_0)\) and \(w_1\) in Table~\ref{tab:structure} and the
+counts in Table~\ref{tab:extension}.
+\item \emph{GAP.} The minimum distance of each of the seventeen matrices was
+computed with the function \texttt{MinimumDistance} of the package
+GUAVA~3.18~\cite{GUAVA} in GAP~4.12.1~\cite{GAP}. All seventeen values agree
+with (i). The runs took between \(2\) seconds and \(19\) minutes.
+\item \emph{Enumeration in JavaScript.} A third implementation, which runs in
+a web browser, enumerated the codewords of the seventeen codes and returned
+the same \(d\) and \(A_d\).
+\item \emph{MacWilliams identities.} For each of the seventeen codes the
+MacWilliams transform of the weight distribution consists of nonnegative
+integers with sum \(q^{n-k}\), as the weight distribution of the dual code
+must. This is a consistency check and not an independent proof.
+\item \emph{Reproduction.} The matrices were regenerated from the stored
+search output with the published source code and are identical, byte for
+byte, to the published files. The matrices printed in
+Appendix~\ref{app:matrices} were extracted from the PDF file of this note
+and are identical to those files as well.
+\end{enumerate}
+
+A verification with Magma has not been run. The codes had not been reported
+to the maintainer of the tables, or confirmed by anyone else, when this
+version was written.
+
+\section{Comparison with known codes}\label{sec:novelty}
+
+The statement that the codes are new is relative to the following sources.
+Times are in UTC.
+
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{The tables~\cite{Grassl}.} The complete tables for
+\(q=5,7,8,9\) were read on 13 December 2026 and again on 14 December 2026
+at 01:09, 03:22 and 03:50; the pages of the \(21\) individual entries were
+read at 03:50. All \(21\) entries showed the lower bounds given in
+Tables~\ref{tab:results} and~\ref{tab:corollaries}; the oldest of them
+dates from 2001.
+\item \emph{MinT~\cite{MinT}.} For the seventeen parameter sets the lower
+bounds of MinT are equal to those of the tables or smaller.
+\item \emph{Chen's database of quasi-twisted codes~\cite{ChenDB}}, read on
+13 December 2026.
+\item \emph{Claims published in 2026 that are not yet in the tables.} About
+\(1{,}800\) parameter sets from some \(40\) sources on GitHub, Zenodo and
+arXiv were collected, among them the collections~\cite{Crawford,Loop,Vivas}.
+The list, with the source of each entry, is part of the
+archive~\cite{archive}. It was closed under the rules of
+Remark~\ref{rem:closure} before the comparison. The GitHub sources and arXiv
+were last read on 14 December 2026 at about 03:25, and Zenodo was searched
+again between 03:51 and 03:56.
+\end{itemize}
+
+The codes were found on 13 December 2026 between 19:02 and 23:48 and were
+first made public in the repository~\cite{archive} on 14 December 2026 at
+03:21.
+
+This is a bounded search and not a certificate of priority. The area is
+moving quickly: six of the \(23\) codes that the search produced had
+already been published by others, five of them within the preceding three
+weeks (Section~\ref{sec:again}), and new deposits on record codes appeared
+on Zenodo during the days of the search. A claim that is not indexed under the
+terms that were tried, or that is unpublished, cannot be excluded.
+
+\section{Codes that were found again}\label{sec:again}
+
+The search also produced six codes that exceed the lower bounds of the
+tables but whose parameters had already been published by others. They are
+not claimed here, and are kept in the archive only as a check that the
+search reproduces known results:
+\begin{itemize}[leftmargin=1.6em]
+\item \([33,10,17]_5\), listed in Chen's database~\cite{ChenDB}, where it is
+credited to A.~Canli;
+\item \([77,9,53]_7\), published by Loop~\cite{Loop} on 27--28 November 2026;
+\item \([95,9,68]_8\), \([96,9,69]_8\), \([103,9,75]_8\) and
+\([120,9,89]_8\), contained in the collection of
+Crawford~\cite{Crawford} of 8 December 2026, which for length \(103\) has the
+better \([102,9,75]_8\). The parameters \([95,9,68]_8\) and
+\([103,9,75]_8\) are also contained in the data set of
+Vivas~\cite{Vivas} of the same day.
+\end{itemize}
+
+\section{Scope, verification and disclosures}\label{sec:scope}
+
+The result is incremental. Each of the \(21\) entries improves by one, the
+gaps to the upper bounds remain between \(5\) and \(10\) for the seventeen
+codes, and the constructions are standard; what is new is the codes. The
+searches are heuristic, so the fact that they stopped finding codes says
+nothing about which codes exist.
+
+The minimum distances rest on exact machine computation by three programs
+that share no code, two of them by complete enumeration of the codewords. No
+verification with Magma has been run,
+and the codes have not been confirmed by the maintainer of the tables. The
+statement that the codes are new rests on the bounded search of
+Section~\ref{sec:novelty}.
+
+The search programs, the verification programs, the comparison with
+published claims and the text of this note were written by Claude, an AI
+model made by Anthropic, working autonomously in a cloud environment with
+four CPU cores on 13 and 14 December 2026. The session was started by the
+author with an open-ended request for a new result. The choice of problem,
+the search and all checks reported here were made by the AI system without
+human intervention, and no independent human verification of the
+computations is claimed. This preprint has not undergone independent human
+peer review.
+
+The generator matrices, the complete weight distributions, all programs,
+the logs of the searches and the source of this note are available
+in~\cite{archive}.
+
+\begin{thebibliography}{99}
+\bibitem{archive}
+A.~Kriebel, \emph{Seventeen new best-known linear codes over
+\(\F_5\), \(\F_7\), \(\F_8\) and \(\F_9\)}: this note with its source and
+verification archive, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.25176033}{doi:10.5281/zenodo.25176033};
+repository
+\url{https://github.com/AlecKriebel/linear-code-records}.
+
+\bibitem{Bolivar}
+I.~Bol\'{\i}var Centeno, \emph{New linear codes over GF(4): thirteen codes
+above the lower bounds of codetables.de}, Zenodo, version 1.0.0, 5 November
+2026,
+\href{https://doi.org/10.5281/zenodo.23989998}{doi:10.5281/zenodo.23989998}.
+
+\bibitem{Chen15}
+E.~Z.~Chen, A new iterative computer search algorithm for good
+quasi-twisted codes, \emph{Des. Codes Cryptogr.} \textbf{76} (2015),
+307--323.
+\href{https://doi.org/10.1007/s10623-014-9950-8}{doi:10.1007/s10623-014-9950-8}.
+
+\bibitem{ChenDB}
+E.~Z.~Chen, \emph{Online database of quasi-twisted codes},
+\url{http://databases.cs.hkr.se/qtcodes/}, accessed 13 December 2026.
+
+\bibitem{Crawford}
+J.~R.~Crawford, \emph{Linear code records over GF(2)--GF(9): 338 records
+checked in Magma V2.30-1 and 914 records checked only with our own
+programs}, Zenodo, version 2.1.0, 8 December 2026,
+\href{https://doi.org/10.5281/zenodo.24865344}{doi:10.5281/zenodo.24865344}.
+
+\bibitem{GAP}
+The GAP~Group, \emph{GAP -- Groups, Algorithms, and Programming},
+Version 4.12.1, 2022, \url{https://www.gap-system.org}.
+
+\bibitem{Grassl}
+M.~Grassl, \emph{Bounds on the minimum distance of linear codes and quantum
+codes}, online at \url{http://www.codetables.de}, accessed 13 and 14
+December 2026.
+
+\bibitem{GW}
+M.~Grassl and G.~White, New codes from chains of quasi-cyclic codes, in
+\emph{Proc. IEEE International Symposium on Information Theory (ISIT 2005)},
+Adelaide, 2005, 2095--2099.
+\href{https://doi.org/10.1109/ISIT.2005.1523715}{doi:10.1109/ISIT.2005.1523715}.
+
+\bibitem{GUAVA}
+R.~Baart, T.~Boothby, J.~Cramwinckel, J.~Fields, D.~Joyner, R.~Miller,
+E.~Minkes, E.~Roijackers, L.~Ruscio and C.~Tjhai, \emph{GUAVA, a GAP package
+for computing with error-correcting codes}, Version 3.18, 2023.
+
+\bibitem{Kohnert}
+A.~Kohnert, \((l,s)\)-extension of linear codes, \emph{Discrete Math.}
+\textbf{309} (2009), 412--417.
+\href{https://doi.org/10.1016/j.disc.2007.12.028}{doi:10.1016/j.disc.2007.12.028}.
+
+\bibitem{Loop}
+Loop, \emph{New records in combinatorics and discrete geometry (November
+2026)}, Zenodo, version 1.2.0, 29 November 2026,
+\href{https://doi.org/10.5281/zenodo.24630884}{doi:10.5281/zenodo.24630884}.
+
+\bibitem{MinT}
+R.~Sch\"urer and W.~Ch.~Schmid, MinT: a database for optimal net
+parameters, in \emph{Monte Carlo and Quasi-Monte Carlo Methods 2004},
+Springer, Berlin, 2006, 457--469.
+\href{https://doi.org/10.1007/3-540-31186-6_28}{doi:10.1007/3-540-31186-6\_28};
+database at \url{http://mint.sbg.ac.at}, accessed 13 December 2026.
+
+\bibitem{SRC}
+N.~J.~A.~Sloane, S.~M.~Reddy and C.-L.~Chen, New binary codes, \emph{IEEE
+Trans. Inform. Theory} \textbf{18} (1972), 503--510.
+\href{https://doi.org/10.1109/TIT.1972.1054833}{doi:10.1109/TIT.1972.1054833}.
+
+\bibitem{Vivas}
+S.~Vivas, \emph{New linear codes over GF(5), GF(7), GF(8) and GF(9)},
+Zenodo, version 1.0, 8 December 2026,
+\href{https://doi.org/10.5281/zenodo.24962158}{doi:10.5281/zenodo.24962158}.
+
+\bibitem{Volokitin}
+E.~Volokitin, \emph{New non-binary linear codes via joint nested
+quasi-twisted orbit optimization}, Zenodo, version 1.0.1, 11 December 2026,
+\href{https://doi.org/10.5281/zenodo.25084522}{doi:10.5281/zenodo.25084522}.
+\end{thebibliography}
+
+\appendix
+\section{Generator matrices}\label{app:matrices}
+
+Each matrix has \(k\) rows and \(n\) columns, one character per entry. A dot
+is the zero element of the field. Over \(\F_5\) and \(\F_7\) a digit is the
+residue it denotes. Over \(\F_8\) and \(\F_9\) a digit \(e\) denotes \(w^e\),
+so that \(0\) is the element \(1\); here \(w\) is a root of the Conway
+polynomial, \(w^3=w+1\) in \(\F_8\) and \(w^2=w+1\) in \(\F_9\), the
+primitive element used by Magma and GAP. Spaces separate the blocks, the
+tail and the appended coordinates and have no other meaning. The same
+matrices are in the archive~\cite{archive} as plain text and as Magma input.
+
+\medskip
+\microtypesetup{activate=false}
+%%BEGIN:appendix
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.1.} \([57,11,32]_{5}\): 5 blocks of length 11, 2 tail coordinates.
+\begin{Verbatim}[fontsize=\matsize]
+11111111111 11111111111 11111111111 11111111111 11111111111 11
+1.3431441.4 .3..1.41114 .11343.224. 144.324.444 2.4.24.12.. ..
+.1211122212 32212142332 31.24113212 1.22224232. 14..23.1342 ..
+.3124.4231. 323322424.. 33.44111323 3144314.4.1 3143142...2 ..
+.2424343341 .2433112112 ..224211.21 11111344324 1411233.433 ..
+.11322.3323 .3.2.431412 4131.1.3444 2221.413244 .4422....21 ..
+133414.414. 24234.43314 244422242.4 43243.13442 41.31.44341 ..
+.2122211121 .321..1.21. 331.14.42.2 34.14132331 2343.2.2342 ..
+.1443.32.21 212..22114. 331244113.3 33..43.4431 42.11.233.4 ..
+.4443122334 24444413211 4.1121414.2 31413.14233 21.13313344 ..
+.12.3313232 221...4.4.2 .3.32133212 .1.3..34.13 12.42113123 ..
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.2.} \([100,11,63]_{5}\): 3 blocks of length 33, 1 tail coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+111111111111111111111111111111111 111111111111111111111111111111111 111111111111111111111111111111111 1
+1.132.3..22..441..34414..32.22142 ..24.44442.4214324.11413222421.21 14.3.21344413.33.4221133.423..4.. .
+.4....142422..432413.331.123...1. 441424114143411124.34.323.24.43.1 1...114311314312.332123124243423. .
+.222443.1.1422233.334211113322112 241..42..223331.43...3.314.2...3. 2341.121121.442322.22.33222214214 .
+.43..34.24131341341.232.414424341 1434321121..4.234224.442244422441 1412.2.1.423331234314.13123.11423 .
+.4342333.3.44.22..331.1224122421. 3.1.44443323.232322.244.2243442.4 312141222123221111244.4213.3214.3 .
+.433.2211442.14332123431132.13232 22312.4.3..41.3112132.4221244443. 433412.3.122224.13.32.4..24222223 .
+.4..2311.312234412.224342141243.. 343.212323.44113133...3214.3.432. 334431413223133.3414134133212332. .
+.2.34112311431.4.3131.1.422412434 ..21231222.21314.414.434.342.2431 4331342.333.1313.413.111434144421 .
+.221322232112.3422432241313114412 124331424411121344123.32414.22434 2.1221314.231424443.24.4.14.31134 .
+.322133.3.43324412..242414.1..232 331.31211342131...2424.1142432..2 .44.1.4314..3223...442.3431.12.23 .
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.3.} \([67,11,42]_{7}\): 6 blocks of length 11, 1 tail coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+11111111111 11111111111 11111111111 11111111111 11111111111 11111111111 1
+1.45456631. 42.51.54.34 345.46453.1 .233221125. 61465236324 .43313241.. .
+..422.4342. 33.24452.41 11.253.5443 442...25.22 2313215.452 .44.5141423 .
+.65.3565156 3.63634.334 24.2461.2.. 464.6.43323 235241.4563 .66.5612531 .
+.6632142623 6.234614252 21522564134 32443.34336 .5.2.644455 34.51114.36 .
+.6234414121 4.354.41563 3264.112243 36151236645 4.16.624435 113355.5.66 .
+.55..43.362 5125321225. 36156555.6. 66333156414 .521163..46 46.43631521 .
+.2614.45643 366.542.621 21516413633 66.46.34454 4333231664. 6566456.155 .
+.6263313146 41611234.24 534132621.1 5.3346.65.3 252.5666442 3..264.6644 .
+.421.44.411 2.25.523423 133.36112.1 4153313215. .4452.42124 2424142.1.1 .
+.3632165466 .3353515622 542.133.613 41432351543 .1.21413.45 12143345561 .
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.4.} \([89,11,59]_{7}\): 8 blocks of length 11, 1 tail coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+11111111111 11111111111 11111111111 11111111111 11111111111 11111111111 11111111111 11111111111 1
+1.45456631. 42.51.54.34 345.46453.1 .233221125. 61465236324 .43313241.. 53634.22631 4452.33464. .
+..422.4342. 33.24452.41 11.253.5443 442...25.22 2313215.452 .44.5141423 12462251462 531552265.1 .
+.65.3565156 3.63634.334 24.2461.2.. 464.6.43323 235241.4563 .66.5612531 24434223..4 .651124.144 .
+.6632142623 6.234614252 21522564134 32443.34336 .5.2.644455 34.51114.36 1126.15525. 26342656611 .
+.6234414121 4.354.41563 3264.112243 36151236645 4.16.624435 113355.5.66 .31.6.51212 315653366.4 .
+.55..43.362 5125321225. 36156555.6. 66333156414 .521163..46 46.43631521 12634435.25 23432231125 .
+.2614.45643 366.542.621 21516413633 66.46.34454 4333231664. 6566456.155 321.255.541 46626233433 .
+.6263313146 41611234.24 534132621.1 5.3346.65.3 252.5666442 3..264.6644 6621.543465 .6116.1436. .
+.421.44.411 2.25.523423 133.36112.1 4153313215. .4452.42124 2424142.1.1 .3.2352166. 31445253125 .
+.3632165466 .3353515622 542.133.613 41432351543 .1.21413.45 12143345561 33143225264 653.4.44441 .
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.5.} \([91,11,60]_{7}\): 8 blocks of length 11, 2 tail coordinates, 1 appended coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+11111111111 11111111111 11111111111 11111111111 11111111111 11111111111 11111111111 11111111111 11 3
+1.45456631. 1.6152635.6 234463..6.. 662221..11. 5242.316363 61.2.14.61. 45.62362554 665.4466212 .. 3
+..422.4342. 44313643446 46661254..1 63341636343 321.3446516 2.63631313. 25541523125 .16435156.4 .. 1
+.65.3565156 13553133.22 456.2544.41 .31.14.3315 2123661.455 32..2.11651 3.55..5.2.1 4.6535424.2 .. 6
+.6632142623 2.42351443. 4.34553211. 16536.13154 4224.651344 .4264...131 .65132.5436 34413615456 .. .
+.6234414121 41341421134 4.1.3544545 2.642.45345 64442524.56 .5.26.54544 346411.2331 .2.65613.66 .. 1
+.55..43.362 11312..4162 11612363156 16.45424655 1422.31.645 365..261336 32442654246 464.5245624 .. 1
+.2614.45643 45421..534. 5631431.221 55.13.35312 53.434333.. 23223431116 51336352331 .4243125... .. 2
+.6263313146 2.442..6154 134..32.26. 6462466..44 .2315.26432 513554422.4 1.326445253 4.5362322.1 .. 5
+.421.44.411 ..1426.4443 45.655.235. 3432.63124. .26.2.33453 354.3354465 25211534165 352.1123.65 .. 1
+.3632165466 51536554555 6651356665. ...1625.662 435326.36.3 351131352.4 3.45..24343 21233246345 .. 4
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.6.} \([92,9,66]_{8}\): 7 blocks of length 13, 1 tail coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000 0000000000000 0000000000000 0000000000000 0000000000000 0000000000000 0000000000000 0
+033210155222. .0.12600621.0 .0550.133.331 4.00.4541.145 35641..52.0.5 552156...6512 110210.421664 .
+.211626626112 30012.546..0. 63231603120.3 5413401122426 .4153021.6155 04023.4346246 431510530545. .
+.046316.44526 355421135.254 3.5.03..62431 .345344022450 063.3606.22.6 3266145353650 1132231151.15 .
+..45552031622 .65.620630401 .314040555351 1..6635046222 3344641063562 3452.53112455 4.5.221213106 .
+031152.320522 116316.031440 56.5144635513 0.20265261215 .04346054.021 .36.63.115511 .640105145161 .
+.166212212661 2234631002035 0150611330342 344.2340153.6 .155.551.6226 1250151534006 3000454563.60 .
+.436456061.42 051216256202. 342631323.416 3240406410566 5412336252350 4660.44433202 10042240010.0 .
+.452362.55012 111565604.014 502500633026. 5.6160.0616.5 465136.545351 .3.1502624244 03.453.013206 .
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.7.} \([113,7,89]_{9}\): 4 blocks of length 28, 1 tail coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000000000000000000 0000000000000000000000000000 0000000000000000000000000000 0000000000000000000000000000 0
+0654.036432.614210.472076.25 0357640613542647132042571062 5267555304533316231117401777 5113.133771.711557.577335.35 .
+.600446.466224.244002.022660 50654.036432.614210.472076.2 7456060523464630124241670202 363..12141..70727..56505..34 .
+.67616..45474..23252..01030. 0.600446.466224.244002.02266 5722544350032213661007144766 4504074236265201404306726216 .
+036.654472.210036.654472.210 2.042426.406062.042426.40606 4525641016120545256410161205 1634511527015516345115270155 .
+.620204.264640.620204.264640 2..67216..23652..67216..2365 3045.4.7401.0.3045.4.7401.0. 5362176172653253621761726532 .
+..45074..01430..45074..01430 0713633435727707136334357277 10.257354.613710.257354.6137 4101612054525641016120545256 .
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.8.} \([105,9,78]_{9}\): 3 blocks of length 35.
+\begin{Verbatim}[fontsize=\matsize]
+00000000000000000000000000000000000 00000000000000000000000000000000000 00000000000000000000000000000000000
+06560065600656006560065600656006560 21244212442124421244212442124421244 17671176711767117671176711767117671
+.0514.0514.0514.0514.0514.0514.0514 4150.4150.4150.4150.4150.4150.4150. .1625.1625.1625.1625.1625.1625.1625
+024.0056050.555775413607114202545.3 5112526.623243124564765451222.23.1. .561502525323126636.261011741.00.44
+.54326707676655762144154..354436547 07005.34553200741.654.54711737.4.4. 30.7130207244.364..6455060615633545
+.015.5313373.16.3701027154615404723 026651644675207441340.2312463147325 756722.677407177107361513062147.2.5
+.225104374.243034147446264.67.12236 10763347161740637.2637315.6.1112647 15071060765040175417035653.63407335
+.3513156315430314063.70..6142104401 30.711.6..2704.4..61121.673575.3130 5.5450417160.04446.43.0.441.0303157
+.16.74612.067164257..24711355234102 016522541464.47730465.6402373766177 1260033234665.453555745466342360020
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.9.} \([106,9,79]_{9}\): 3 blocks of length 35, 1 tail coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+00000000000000000000000000000000000 00000000000000000000000000000000000 00000000000000000000000000000000000 0
+06560065600656006560065600656006560 21244212442124421244212442124421244 17671176711767117671176711767117671 .
+.0514.0514.0514.0514.0514.0514.0514 4150.4150.4150.4150.4150.4150.4150. .1625.1625.1625.1625.1625.1625.1625 .
+024.0056050.555775413607114202545.3 5112526.623243124564765451222.23.1. .561502525323126636.261011741.00.44 .
+.54326707676655762144154..354436547 07005.34553200741.654.54711737.4.4. 30.7130207244.364..6455060615633545 .
+.015.5313373.16.3701027154615404723 026651644675207441340.2312463147325 756722.677407177107361513062147.2.5 .
+.225104374.243034147446264.67.12236 10763347161740637.2637315.6.1112647 15071060765040175417035653.63407335 .
+.3513156315430314063.70..6142104401 30.711.6..2704.4..61121.673575.3130 5.5450417160.04446.43.0.441.0303157 .
+.16.74612.067164257..24711355234102 016522541464.47730465.6402373766177 1260033234665.453555745466342360020 .
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.10.} \([125,9,95]_{9}\): 3 blocks of length 41, 2 tail coordinates.
+\begin{Verbatim}[fontsize=\matsize]
+00000000000000000000000000000000000000000 00000000000000000000000000000000000000000 00000000000000000000000000000000000000000 00
+05076602353120726102662016270213532066705 0666567.45654.76566600431.1571331751.1340 201170.435546472026331.34404007.577264630 ..
+.533266357.317226771.0..51201015454651..4 67430554711.3123572...6317657.55301147032 .03.6362.336351575153633.2636.30.22411422 ..
+.313165302.564.36322722363.465.203561313. .451334..66..433154.330502403171304205033 1623.62.762523670332210405.14045667743276 ..
+.637601231576542372.41027.75.3.7.13.36450 412.226323016054..5731..014254767266.650. 57124201761507155170516710242175567474765 ..
+00603327606212015267557625102126067233060 745055.3372.0.04140.0.2733.55054765544556 7240330427533165414726700.007627414561335 ..
+.3265.1267..5211445.453637372710.1005561. 513.07.5035706546211...5562012431741.34.7 703336.530471.2777437131601024.0645425753 ..
+.1150.6.62726.6.0511.33632543322334523633 0666.55.66603.5137114065746475604117315.3 0562545503.67266276.3055452650237.454.732 ..
+.3613564324077...3340670217527.12.5371.65 273541.137..375.501736405713252.616753140 047031103.46623005726314476220.745574304. ..
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.11.} \([75,10,52]_{9}\): 2 blocks of length 37, 1 tail coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000000000000000000000000000 0000000000000000000000000000000000000 0
+0304.067217565670271615775.3203.35554 15274246.634261.07516126.045427324164 .
+.2717237641442357.433005710.4..740364 467.75123.077504.71516144.34434.14217 .
+.002746.31461465.12665750223613022336 521556533471677324.171..0544031561447 .
+.374.5630112634.11.71.70.0673300524.3 2.065462.250.54073004.4.5...761.0637. .
+.26.503735207..353557312.76710760.332 504606041..165125717510.51123264.5720 .
+.1001263454776512273137.060212752.60. .56334.3110474427542.62214545370.044. .
+.720662.6.2557263417.525347615.673454 74.24.7162451500.621453354.77.5076411 .
+.455.3534005433.156702147.1475.156.30 27534.37470624401230.774034.613712441 .
+.263454311313107..3216446440227404273 4111.06.1046702502.101.72253.15750.03 .
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.12.} \([97,10,69]_{9}\): 5 blocks of length 19, 1 tail coordinate, 1 appended coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 0 3
+03073703746300.2273 647612333502453505. 31732.763511665.417 57205.7.3706054216. 3..05644144.7150303 . 1
+.10.7434.477647..25 016.1501.150146.3.4 77453667.04.1414531 7.647.7510635073572 507.25.3.7232.70053 . .
+.7.0150505617460622 56241722365363300.7 623.035.1166141.752 6.14720305273400.11 04032.3310432724142 . 4
+.77075.50013...3423 3746..2140711662721 .05505..1.0701.7576 12.1.33.747.7.42262 .603230.26406414500 . 3
+.206.57065111116716 111373754.4.3650240 6705777.3072501.260 505054.202457722410 656206056545235.1.1 . 6
+..75037.5340337342. 5142.6141221140333. .32551262230736.732 2206034.573140763.2 31..43.0673.67323.0 . 2
+.717224264..13..723 .1705.00261.2303202 7101561460.61223664 7135.77474674636647 07307.0755003151130 . .
+.340.77246445124456 1520.71.3.365033641 1563473525151132152 7721316.5002.235213 50740234147601.7727 . 6
+.616120410.30422254 .431160773.3153470. 06321.5.22765033315 .7.752.110126711761 00305.4746244436514 . 5
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.13.} \([98,10,70]_{9}\): 5 blocks of length 19, 1 tail coordinate, 2 appended coordinates.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 0 .4
+03073703746300.2273 647612333502453505. 31732.763511665.417 57205.7.3706054216. 3..05644144.7150303 . .4
+.10.7434.477647..25 016.1501.150146.3.4 77453667.04.1414531 7.647.7510635073572 507.25.3.7232.70053 . 16
+.7.0150505617460622 56241722365363300.7 623.035.1166141.752 6.14720305273400.11 04032.3310432724142 . 11
+.77075.50013...3423 3746..2140711662721 .05505..1.0701.7576 12.1.33.747.7.42262 .603230.26406414500 . 67
+.206.57065111116716 111373754.4.3650240 6705777.3072501.260 505054.202457722410 656206056545235.1.1 . 56
+..75037.5340337342. 5142.6141221140333. .32551262230736.732 2206034.573140763.2 31..43.0673.67323.0 . 40
+.717224264..13..723 .1705.00261.2303202 7101561460.61223664 7135.77474674636647 07307.0755003151130 . 27
+.340.77246445124456 1520.71.3.365033641 1563473525151132152 7721316.5002.235213 50740234147601.7727 . 50
+.616120410.30422254 .431160773.3153470. 06321.5.22765033315 .7.752.110126711761 00305.4746244436514 . .4
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.14.} \([99,10,71]_{9}\): 5 blocks of length 19, 1 tail coordinate, 3 appended coordinates.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 0 .00
+03073703746300.2273 647612333502453505. 31732.763511665.417 57205.7.3706054216. 3..05644144.7150303 . 051
+.10.7434.477647..25 016.1501.150146.3.4 77453667.04.1414531 7.647.7510635073572 507.25.3.7232.70053 . 24.
+.7.0150505617460622 56241722365363300.7 623.035.1166141.752 6.14720305273400.11 04032.3310432724142 . 467
+.77075.50013...3423 3746..2140711662721 .05505..1.0701.7576 12.1.33.747.7.42262 .603230.26406414500 . .47
+.206.57065111116716 111373754.4.3650240 6705777.3072501.260 505054.202457722410 656206056545235.1.1 . 72.
+..75037.5340337342. 5142.6141221140333. .32551262230736.732 2206034.573140763.2 31..43.0673.67323.0 . 747
+.717224264..13..723 .1705.00261.2303202 7101561460.61223664 7135.77474674636647 07307.0755003151130 . 355
+.340.77246445124456 1520.71.3.365033641 1563473525151132152 7721316.5002.235213 50740234147601.7727 . 560
+.616120410.30422254 .431160773.3153470. 06321.5.22765033315 .7.752.110126711761 00305.4746244436514 . 664
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.15.} \([112,10,82]_{9}\): 3 blocks of length 37, 1 tail coordinate.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000000000000000000000000000 0000000000000000000000000000000000000 0000000000000000000000000000000000000 0
+0304.067217565670271615775.3203.35554 15274246.634261.07516126.045427324164 1...22653125015554654.634675..0424411 .
+.2717237641442357.433005710.4..740364 467.75123.077504.71516144.34434.14217 .11.3077.6072433024747673..245.1620.2 .
+.002746.31461465.12665750223613022336 521556533471677324.171..0544031561447 534.22054671374650451.634.67203.31441 .
+.374.5630112634.11.71.70.0673300524.3 2.065462.250.54073004.4.5...761.0637. 631527253646240454666245145764254.746 .
+.26.503735207..353557312.76710760.332 504606041..165125717510.51123264.5720 1107.625.25336427542630.676124206.666 .
+.1001263454776512273137.060212752.60. .56334.3110474427542.62214545370.044. .46.741311671627676675152.3003721.332 .
+.720662.6.2557263417.525347615.673454 74.24.7162451500.621453354.77.5076411 42.6.053011.61.310005.41.136.171.0066 .
+.455.3534005433.156702147.1475.156.30 27534.37470624401230.774034.613712441 64411264647...465736.423..672637135.0 .
+.263454311313107..3216446440227404273 4111.06.1046702502.101.72253.15750.03 055427151461627.623630342451.03530605 .
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.16.} \([115,10,84]_{9}\): 3 blocks of length 37, 2 tail coordinates, 2 appended coordinates.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000000000000000000000000000 0000000000000000000000000000000000000 0000000000000000000000000000000000000 00 1.
+0304.067217565670271615775.3203.35554 24250653374046060060720264113660.6021 32403343.3654266136102025040666651115 .. 06
+.2717237641442357.433005710.4..740364 5732.04435.60771.3455733750432..005.5 14205.762240717654132024.3776.3077313 .. 50
+.002746.31461465.12665750223613022336 57.65423233007.71541107.62.6525571323 022200751.07564313237740.344735221216 .. 57
+.374.5630112634.11.71.70.0673300524.3 406073.12527220055.35.61.466260577.7. .124344374.33567615042316017131227032 .. 60
+.26.503735207..353557312.76710760.332 2133.2343676521647511747..05427426717 1506677553.316.5434003224.62551263645 .. 61
+.1001263454776512273137.060212752.60. 15764.6664134.57725116674026112275717 1372767762310724.3040.236521524306764 .. .1
+.720662.6.2557263417.525347615.673454 .1.3.23030.14233.440.311257334.417077 603211644765517362207.153440..4.53443 .. 51
+.455.3534005433.156702147.1475.156.30 .3715230333004270.66720660.0.70232643 7765642.746.64564460526447101303330.4 .. 73
+.263454311313107..3216446440227404273 675752654443..62243.512.4572.40063314 443722607.303610163155306025..626.210 .. .7
+\end{Verbatim}
+\end{minipage}\par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\textbf{A.17.} \([116,10,85]_{9}\): 6 blocks of length 19, 2 tail coordinates.
+\begin{Verbatim}[fontsize=\matsize]
+0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 0000000000000000000 00
+03073703746300.2273 5.0344006020..12.76 543.56.44640050374. 3722637546320354363 204304354.3..123..3 244.545746..357.406 ..
+.10.7434.477647..25 3730773314532410320 6542201460316255615 226432.46610.311247 7565.142020017231.5 .313676225547112223 ..
+.7.0150505617460622 05237166607.17.1231 53341532.3.60366.27 37646612362143573.4 510.06167367.435.75 211140026.411757552 ..
+.77075.50013...3423 .6324225551.23.2363 0257046731..72.2.03 4773760523454736525 13072242.53.4.40330 311445.372025522225 ..
+.206.57065111116716 127.7126.5563713420 01361201133..500347 4.24717456676113204 75671234231614443.5 .1.263440337.607410 ..
+..75037.5340337342. 0.65016.12771343155 76.4016.030432.3600 0536104436103310132 234460.740325245.14 0126656701735243572 ..
+.717224264..13..723 310751002.410743413 317..170.1326320636 7614144.1.5.0707165 6000060767.25344735 247.1.371334451.1.0 ..
+.340.77246445124456 231334.56216120335. 350740.2016025..451 73.23247153.6345.22 75.07217616206217.4 6676..2103.54076405 ..
+.616120410.30422254 1366.10211257043334 .550352600.13..6120 47.47045405710.671. 1244615454672375205 4.72052101110314476 ..
+\end{Verbatim}
+\end{minipage}\par\medskip
+%%END:appendix
+
+\end{document}

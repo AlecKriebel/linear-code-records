@@ -1,0 +1,110 @@
+{
+ "_comment": "Lower bound, upper bound and date of last change of 21 entries of the tables of best known linear codes at codetables.de (M. Grassl), as shown on the pages BKLC.php?q=..&n=..&k=.. read on 14 December 2026 between 03:50 and 03:52 UTC. Keys are q,n,k.",
+ "entries": {
+  "5,57,11": {
+   "lower": 31,
+   "upper": 37,
+   "last_modified": "2003-06-30"
+  },
+  "5,100,11": {
+   "lower": 62,
+   "upper": 71,
+   "last_modified": "2003-07-10"
+  },
+  "7,67,11": {
+   "lower": 41,
+   "upper": 49,
+   "last_modified": "2014-08-27"
+  },
+  "7,89,11": {
+   "lower": 58,
+   "upper": 67,
+   "last_modified": "2014-08-25"
+  },
+  "7,91,11": {
+   "lower": 59,
+   "upper": 69,
+   "last_modified": "2007-02-12"
+  },
+  "8,92,9": {
+   "lower": 65,
+   "upper": 73,
+   "last_modified": "2003-07-23"
+  },
+  "9,113,7": {
+   "lower": 88,
+   "upper": 95,
+   "last_modified": "2004-10-19"
+  },
+  "9,105,9": {
+   "lower": 77,
+   "upper": 86,
+   "last_modified": "2004-10-19"
+  },
+  "9,106,9": {
+   "lower": 78,
+   "upper": 87,
+   "last_modified": "2004-10-19"
+  },
+  "9,125,9": {
+   "lower": 94,
+   "upper": 104,
+   "last_modified": "2008-10-07"
+  },
+  "9,75,10": {
+   "lower": 51,
+   "upper": 59,
+   "last_modified": "2001-12-17"
+  },
+  "9,97,10": {
+   "lower": 68,
+   "upper": 78,
+   "last_modified": "2003-10-30"
+  },
+  "9,98,10": {
+   "lower": 69,
+   "upper": 79,
+   "last_modified": "2003-10-30"
+  },
+  "9,99,10": {
+   "lower": 70,
+   "upper": 80,
+   "last_modified": "2005-06-07"
+  },
+  "9,112,10": {
+   "lower": 81,
+   "upper": 91,
+   "last_modified": "2007-02-09"
+  },
+  "9,115,10": {
+   "lower": 83,
+   "upper": 94,
+   "last_modified": "2003-10-23"
+  },
+  "9,116,10": {
+   "lower": 84,
+   "upper": 95,
+   "last_modified": "2003-10-23"
+  },
+  "7,66,11": {
+   "lower": 40,
+   "upper": 48,
+   "last_modified": "2007-02-06"
+  },
+  "7,86,11": {
+   "lower": 55,
+   "upper": 64,
+   "last_modified": "2007-02-12"
+  },
+  "7,87,11": {
+   "lower": 56,
+   "upper": 65,
+   "last_modified": "2007-02-12"
+  },
+  "7,88,11": {
+   "lower": 57,
+   "upper": 66,
+   "last_modified": "2007-02-12"
+  }
+ }
+}

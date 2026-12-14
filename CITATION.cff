@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these codes, please cite the note archived at Zenodo."
+title: "Seventeen new best-known linear codes over GF(5), GF(7), GF(8) and GF(9)"
+type: dataset
+authors:
+  - family-names: Kriebel
+    given-names: Alec
+    orcid: "https://orcid.org/0009-0001-9320-500X"
+version: 1.0.0
+date-released: 2026-12-14
+doi: 10.5281/zenodo.25176033
+license: CC-BY-4.0
+repository-code: "https://github.com/AlecKriebel/linear-code-records"
+keywords:
+  - linear codes
+  - minimum distance
+  - quasi-cyclic codes
+  - Construction X

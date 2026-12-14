@@ -1,0 +1,58 @@
+# Output of verify/qc_structure.py (GAP): Z(q) is GAP's primitive element of GF(q), x_1 the indeterminate.
+CODE q5_n100_k11_d63 dim 10 invariant true degree 10 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 10 ]
+  h = x_1^10+Z(5)^3*x_1^9-x_1^7+Z(5)^3*x_1^6+x_1^5-x_1^4+x_1^3+Z(5)*x_1^2+x_1+Z(5)^0
+  factor x_1^10+Z(5)^3*x_1^9-x_1^7+Z(5)^3*x_1^6+x_1^5-x_1^4+x_1^3+Z(5)*x_1^2+x_1+Z(5)^0
+CODE q5_n57_k11_d32 dim 10 invariant true degree 10 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 5, 5 ]
+  h = x_1^10+x_1^9+x_1^8+x_1^7+x_1^6+x_1^5+x_1^4+x_1^3+x_1^2+x_1+Z(5)^0
+  factor x_1^5+Z(5)*x_1^4-x_1^3+x_1^2+x_1-Z(5)^0
+  factor x_1^5-x_1^4-x_1^3+x_1^2+Z(5)^3*x_1-Z(5)^0
+CODE q7_n67_k11_d42 dim 10 invariant true degree 10 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 10 ]
+  h = x_1^10+x_1^9+x_1^8+x_1^7+x_1^6+x_1^5+x_1^4+x_1^3+x_1^2+x_1+Z(7)^0
+  factor x_1^10+x_1^9+x_1^8+x_1^7+x_1^6+x_1^5+x_1^4+x_1^3+x_1^2+x_1+Z(7)^0
+CODE q7_n89_k11_d59 dim 10 invariant true degree 10 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 10 ]
+  h = x_1^10+x_1^9+x_1^8+x_1^7+x_1^6+x_1^5+x_1^4+x_1^3+x_1^2+x_1+Z(7)^0
+  factor x_1^10+x_1^9+x_1^8+x_1^7+x_1^6+x_1^5+x_1^4+x_1^3+x_1^2+x_1+Z(7)^0
+CODE q7_n91_k11_d60 dim 10 invariant true degree 10 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 10 ]
+  h = x_1^10+x_1^9+x_1^8+x_1^7+x_1^6+x_1^5+x_1^4+x_1^3+x_1^2+x_1+Z(7)^0
+  factor x_1^10+x_1^9+x_1^8+x_1^7+x_1^6+x_1^5+x_1^4+x_1^3+x_1^2+x_1+Z(7)^0
+CODE q8_n92_k9_d66 dim 8 invariant true degree 8 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 4, 4 ]
+  h = x_1^8+Z(2^3)*x_1^7+Z(2^3)^5*x_1^5+Z(2^3)^2*x_1^4+Z(2^3)^5*x_1^3+Z(2^3)*x_1+Z(2)^0
+  factor x_1^4+Z(2^3)^5*x_1^3+Z(2^3)^6*x_1^2+Z(2^3)^5*x_1+Z(2)^0
+  factor x_1^4+Z(2^3)^6*x_1^3+Z(2^3)^3*x_1^2+Z(2^3)^6*x_1+Z(2)^0
+CODE q9_n105_k9_d78 dim 8 invariant true degree 8 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 2, 6 ]
+  h = x_1^8+Z(3^2)^2*x_1^7+Z(3^2)^3*x_1^6+x_1^5+Z(3^2)^6*x_1^4+Z(3^2)^6*x_1^2+Z(3^2)^3*x_1+Z(3)^0
+  factor x_1^2+Z(3^2)*x_1+Z(3)^0
+  factor x_1^6+x_1^5+Z(3^2)*x_1^4+Z(3^2)^6*x_1^3+Z(3^2)^2*x_1+Z(3)^0
+CODE q9_n106_k9_d79 dim 8 invariant true degree 8 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 2, 6 ]
+  h = x_1^8+Z(3^2)^2*x_1^7+Z(3^2)^3*x_1^6+x_1^5+Z(3^2)^6*x_1^4+Z(3^2)^6*x_1^2+Z(3^2)^3*x_1+Z(3)^0
+  factor x_1^2+Z(3^2)*x_1+Z(3)^0
+  factor x_1^6+x_1^5+Z(3^2)*x_1^4+Z(3^2)^6*x_1^3+Z(3^2)^2*x_1+Z(3)^0
+CODE q9_n112_k10_d82 dim 9 invariant true degree 9 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 9 ]
+  h = x_1^9+Z(3^2)^6*x_1^8-x_1^7+Z(3^2)^6*x_1^6+Z(3^2)^7*x_1^5+Z(3^2)*x_1^4+Z(3^2)^6*x_1^3+x_1^2+Z(3^2)^6*x_1-Z(3)^0
+  factor x_1^9+Z(3^2)^6*x_1^8-x_1^7+Z(3^2)^6*x_1^6+Z(3^2)^7*x_1^5+Z(3^2)*x_1^4+Z(3^2)^6*x_1^3+x_1^2+Z(3^2)^6*x_1-Z(3)^0
+CODE q9_n113_k7_d89 dim 6 invariant true degree 6 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 3, 3 ]
+  h = x_1^6+Z(3^2)^3*x_1^5+Z(3^2)^7*x_1+Z(3^2)^6
+  factor x_1^3+Z(3^2)^7*x_1^2+Z(3^2)^3*x_1+Z(3^2)^6
+  factor x_1^3+Z(3^2)^7*x_1^2+Z(3^2)^5*x_1+Z(3)^0
+CODE q9_n115_k10_d84 dim 9 invariant true degree 9 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 9 ]
+  h = x_1^9+Z(3^2)^6*x_1^8-x_1^7+Z(3^2)^6*x_1^6+Z(3^2)^7*x_1^5+Z(3^2)*x_1^4+Z(3^2)^6*x_1^3+x_1^2+Z(3^2)^6*x_1-Z(3)^0
+  factor x_1^9+Z(3^2)^6*x_1^8-x_1^7+Z(3^2)^6*x_1^6+Z(3^2)^7*x_1^5+Z(3^2)*x_1^4+Z(3^2)^6*x_1^3+x_1^2+Z(3^2)^6*x_1-Z(3)^0
+CODE q9_n116_k10_d85 dim 9 invariant true degree 9 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 9 ]
+  h = x_1^9+Z(3^2)^3*x_1^8+x_1^7+Z(3^2)^2*x_1^6+Z(3^2)^5*x_1^5+Z(3^2)^3*x_1^4+Z(3^2)^2*x_1^3-x_1^2+Z(3^2)^5*x_1-Z(3)^0
+  factor x_1^9+Z(3^2)^3*x_1^8+x_1^7+Z(3^2)^2*x_1^6+Z(3^2)^5*x_1^5+Z(3^2)^3*x_1^4+Z(3^2)^2*x_1^3-x_1^2+Z(3^2)^5*x_1-Z(3)^0
+CODE q9_n125_k9_d95 dim 8 invariant true degree 8 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 4, 4 ]
+  h = x_1^8+Z(3^2)^7*x_1^7+x_1^6+Z(3^2)^3*x_1^5+Z(3^2)*x_1^4+Z(3^2)^3*x_1^3+x_1^2+Z(3^2)^7*x_1+Z(3)^0
+  factor x_1^4-x_1^3+Z(3^2)^3*x_1^2-x_1+Z(3)^0
+  factor x_1^4+Z(3^2)*x_1^3+Z(3^2)^5*x_1^2+Z(3^2)*x_1+Z(3)^0
+CODE q9_n75_k10_d52 dim 9 invariant true degree 9 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 9 ]
+  h = x_1^9+Z(3^2)^6*x_1^8-x_1^7+Z(3^2)^6*x_1^6+Z(3^2)^7*x_1^5+Z(3^2)*x_1^4+Z(3^2)^6*x_1^3+x_1^2+Z(3^2)^6*x_1-Z(3)^0
+  factor x_1^9+Z(3^2)^6*x_1^8-x_1^7+Z(3^2)^6*x_1^6+Z(3^2)^7*x_1^5+Z(3^2)*x_1^4+Z(3^2)^6*x_1^3+x_1^2+Z(3^2)^6*x_1-Z(3)^0
+CODE q9_n97_k10_d69 dim 9 invariant true degree 9 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 9 ]
+  h = x_1^9+Z(3^2)^3*x_1^8+x_1^7+Z(3^2)^2*x_1^6+Z(3^2)^5*x_1^5+Z(3^2)^3*x_1^4+Z(3^2)^2*x_1^3-x_1^2+Z(3^2)^5*x_1-Z(3)^0
+  factor x_1^9+Z(3^2)^3*x_1^8+x_1^7+Z(3^2)^2*x_1^6+Z(3^2)^5*x_1^5+Z(3^2)^3*x_1^4+Z(3^2)^2*x_1^3-x_1^2+Z(3^2)^5*x_1-Z(3)^0
+CODE q9_n98_k10_d70 dim 9 invariant true degree 9 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 9 ]
+  h = x_1^9+Z(3^2)^3*x_1^8+x_1^7+Z(3^2)^2*x_1^6+Z(3^2)^5*x_1^5+Z(3^2)^3*x_1^4+Z(3^2)^2*x_1^3-x_1^2+Z(3^2)^5*x_1-Z(3)^0
+  factor x_1^9+Z(3^2)^3*x_1^8+x_1^7+Z(3^2)^2*x_1^6+Z(3^2)^5*x_1^5+Z(3^2)^3*x_1^4+Z(3^2)^2*x_1^3-x_1^2+Z(3^2)^5*x_1-Z(3)^0
+CODE q9_n99_k10_d71 dim 9 invariant true degree 9 one_generator true divides_x^m-1 true divisible_by_x-1 false factor_degrees [ 9 ]
+  h = x_1^9+Z(3^2)^3*x_1^8+x_1^7+Z(3^2)^2*x_1^6+Z(3^2)^5*x_1^5+Z(3^2)^3*x_1^4+Z(3^2)^2*x_1^3-x_1^2+Z(3^2)^5*x_1-Z(3)^0
+  factor x_1^9+Z(3^2)^3*x_1^8+x_1^7+Z(3^2)^2*x_1^6+Z(3^2)^5*x_1^5+Z(3^2)^3*x_1^4+Z(3^2)^2*x_1^3-x_1^2+Z(3^2)^5*x_1-Z(3)^0
