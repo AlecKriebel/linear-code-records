@@ -6,6 +6,8 @@ The codes were found and verified on 13 December 2026, between 19:02 and 23:48 U
 
 **Status.** Every minimum distance below was confirmed by three exact computations that share no code: a C program that enumerates every codeword, GAP with the GUAVA package, and a JavaScript enumeration in a web browser. A check with Magma, the system the tables are built with, has not been run yet. The codes have not been confirmed by the maintainer of the tables or by anyone else. The constructions are standard (quasi-cyclic codes, Construction X, extension by coordinates); what is new is the codes themselves.
 
+**A second [113, 7, 89] code.** On 14 December 2026 at 10:52 UTC, seven and a half hours after this repository was first pushed, S. Rajendiran published a different [113, 7, 89] code over GF(9) on Zenodo ([doi:10.5281/zenodo.25188090](https://doi.org/10.5281/zenodo.25188090)). The two codes are not equivalent: that one has 1,592 codewords of weight 89 and the one here has 3,136. Details are under [What "new" was checked against](#what-new-was-checked-against).
+
 If you know of an earlier claim for any of these parameters, or find an error, please open an issue.
 
 **Note and archive.** The codes are described in a short note, [`paper/seventeen-new-linear-codes.pdf`](paper/seventeen-new-linear-codes.pdf). The note and a copy of this repository are archived at Zenodo: [doi:10.5281/zenodo.25176033](https://doi.org/10.5281/zenodo.25176033).
@@ -108,13 +110,16 @@ Everything a search program reports is treated as a claim only. A code is record
 
 A code counts as new here if it beats all of the following.
 
-- **codetables.de.** The full tables for GF(5), GF(7), GF(8) and GF(9) and the pages of the individual entries were read again on 14 December 2026 at 01:09 UTC, at 03:22 UTC, just after the first push, and at 03:50 UTC. All 21 entries still showed the old values. The entry dates are in the table above; the oldest is from 2001.
+- **codetables.de.** The full tables for GF(5), GF(7), GF(8) and GF(9) and the pages of the individual entries were read again on 14 December 2026 at 01:09 UTC, at 03:22 UTC, just after the first push, and at 03:50 UTC; the pages of the 21 entries were read once more at 14:15 UTC. All 21 entries still showed the old values. The entry dates are in the table above; the oldest is from 2001.
 - **MinT**, the database at mint.sbg.ac.at. For all 17 parameter sets its lower bound equals the table's or is lower (`results/mint.json`).
 - **Chen's database of quasi-twisted codes** (`tables/chen_entries.json`).
 - **Claims published in 2026 on GitHub, Zenodo and arXiv** that are not in the tables yet: about 1,800 parameter sets from some 40 sources, listed with their sources in `tables/overlay.json` and `tables/overlay2.json`. The lists were closed under puncturing, shortening, subcodes and lengthening before comparing. The GitHub sources were fetched again on 14 December 2026 at about 01:15 UTC and had not changed; Zenodo and arXiv were searched again at about the same time. All three were checked once more at about 03:25 UTC, just after the first push, with the same result, and Zenodo again between 03:51 and 03:56 UTC.
 - Web searches for the exact parameters of each code.
+- **A search after publication.** On 14 December 2026 between 14:15 and 14:45 UTC, the 21 parameter sets were looked for in the Zenodo records created since 12 December that mention codes of this kind, and in the README files, issues and pull requests of GitHub. The Zenodo collections of Bolívar Centeno, Crawford, Loop, Vivas and Volokitin had no new versions. This search found the code described next.
 
-This area is moving quickly. Six of the 23 codes the search produced had already been posted by others, five of them within the previous three weeks, and several new deposits about record codes appeared on Zenodo during the day of the search. It is possible that a claim was missed: the searches above only reach what is indexed under the terms that were tried.
+**The second [113, 7, 89] code.** S. Rajendiran's deposit [doi:10.5281/zenodo.25188090](https://doi.org/10.5281/zenodo.25188090) appeared on Zenodo on 14 December 2026 at 10:52 UTC. Its [113, 7, 89] code over GF(9) is an evaluation code of length 81 (the polynomials of degree at most two and one cubic, at the points of the affine plane) with 32 further coordinates. `verify/rebuild_concurrent.py` rebuilds its generator matrix from the numbers in the deposit's verification program, and `verify/mindist` counts its codewords: minimum distance 89, with 1,592 codewords of that weight (`tables/concurrent/`). The code in this repository has 3,136, so the two are not equivalent, and they come from different constructions. Both show that the entry can be raised to 89; which one is recorded is for the maintainer of the tables to decide. The other codes of that deposit have dimension at most 9 over GF(5) and at most 8 over GF(7), GF(8) and GF(9), and none of them gives any of the other 20 entries.
+
+This area is moving quickly. Six of the 23 codes the search produced had already been posted by others, five of them within the previous three weeks, several new deposits about record codes appeared on Zenodo during the day of the search, and one of the 17 parameter sets was reached by another author within hours. It is possible that a claim was missed: the searches above only reach what is indexed under the terms that were tried.
 
 ## Limits
 
@@ -133,9 +138,9 @@ The search programs, the checks and the first version of this text were written 
 |---|---|
 | `codes/` | The 17 codes: matrix, Magma input and checker output for each. `corollaries/` and `rediscoveries/` hold the other ten. |
 | `src/` | Search programs: `qt.cpp` (weight tables and matrix construction), `br.py`, `br3.py` (exact one-block search), the sweep drivers, `deep.py` (longer tabu search from near misses), `ext.c`, `ext3.c` (extension), `lit.py` (comparison with published claims). |
-| `verify/` | `mindist.c` (independent checker), `mkmatrix.py` (search line to matrix), GAP scripts and outputs, MacWilliams and MinT checks. |
+| `verify/` | `mindist.c` (independent checker), `mkmatrix.py` (search line to matrix), GAP scripts and outputs, MacWilliams and MinT checks, `rebuild_concurrent.py` (the second [113, 7, 89] code). |
 | `results/` | `records.json` (every verified code with its search line, checker result and SHA-256 of its matrix), plus the files the pipeline wrote. |
-| `tables/` | Search configurations and the lists of published claims. The codetables.de bounds are not redistributed; `tools/fetch_codetables.py` downloads them. See `tables/README.md`. |
+| `tables/` | Search configurations and the lists of published claims; `concurrent/` holds the second [113, 7, 89] code. The codetables.de bounds are not redistributed; `tools/fetch_codetables.py` downloads them. See `tables/README.md`. |
 | `tools/` | `rebuild_all.py`, `check_all.sh`, `fetch_codetables.py`. |
 | `report/` | The interactive page written during the session, and its builder. |
 | `logs/` | Raw output of the searches. |

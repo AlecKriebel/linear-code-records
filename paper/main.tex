@@ -37,8 +37,10 @@ the codes consist of a one-generator quasi-cyclic code, the all-ones word and
 one or two further coordinates supplied by Construction~X. Five are obtained
 from codes of this kind by appending one, two or three coordinates, and one
 by deleting a coordinate. Each minimum distance was computed exactly by
-three independent programs, two of which enumerate all codewords. The codes
-were
+three independent programs, two of which enumerate all codewords. For one
+of the seventeen parameter sets, \([113,7,89]_9\), another author published
+a different code seven and a half hours after ours had been made public
+(Section~\ref{sec:novelty}). The codes were
 found and checked by an AI system working autonomously;
 Section~\ref{sec:scope} states how, and what has not been checked.
 \end{abstract}
@@ -391,9 +393,9 @@ Times are in UTC.
 \item \emph{The tables~\cite{Grassl}.} The complete tables for
 \(q=5,7,8,9\) were read on 13 December 2026 and again on 14 December 2026
 at 01:09, 03:22 and 03:50; the pages of the \(21\) individual entries were
-read at 03:50. All \(21\) entries showed the lower bounds given in
-Tables~\ref{tab:results} and~\ref{tab:corollaries}; the oldest of them
-dates from 2001.
+read at 03:50 and again at 14:15. Each time all \(21\) entries showed the
+lower bounds given in Tables~\ref{tab:results} and~\ref{tab:corollaries};
+the oldest of them dates from 2001.
 \item \emph{MinT~\cite{MinT}.} For the seventeen parameter sets the lower
 bounds of MinT are equal to those of the tables or smaller.
 \item \emph{Chen's database of quasi-twisted codes~\cite{ChenDB}}, read on
@@ -406,17 +408,43 @@ archive~\cite{archive}. It was closed under the rules of
 Remark~\ref{rem:closure} before the comparison. The GitHub sources and arXiv
 were last read on 14 December 2026 at about 03:25, and Zenodo was searched
 again between 03:51 and 03:56.
+\item \emph{A search after publication.} On 14 December 2026 between 14:15
+and 14:45, the \(21\) parameter sets were looked for in the records
+created on Zenodo since 12 December that mention codes of this kind, and
+in the README files, issues and pull requests of GitHub. The collections
+\cite{Bolivar,Crawford,Loop,Vivas,Volokitin} had no new versions. This
+search found the code described below.
 \end{itemize}
 
 The codes were found on 13 December 2026 between 19:02 and 23:48 and were
 first made public in the repository~\cite{archive} on 14 December 2026 at
 03:21.
 
+\paragraph{A second code with parameters \([113,7,89]_9\).}
+A deposit by Rajendiran~\cite{Rajendiran}, which appeared on Zenodo on
+14 December 2026 at 10:52, seven and a half hours after the codes of this
+note had been made public, also contains a \([113,7,89]_9\) code. It
+consists of an evaluation code of length \(81\) (the polynomials of degree
+at most two and one cubic, at the points of the affine plane over
+\(\F_9\)) and \(32\) further coordinates. Its generator matrix was rebuilt
+from the numbers in the verification program of~\cite{Rajendiran}, and its
+codewords were counted with program~(i) of Section~\ref{sec:verification}:
+the minimum distance is \(89\) and \(A_{89}=1{,}592\). The code of
+Table~\ref{tab:results} has \(A_{89}=3{,}136\). The two codes are therefore
+not equivalent, and they come from different constructions. Both show that
+the entry can be raised to \(89\); which of them is recorded is for the
+maintainer of the tables to decide. The other parameter sets
+of~\cite{Rajendiran} have dimension at most \(9\) over \(\F_5\) and at most
+\(8\) over \(\F_7\), \(\F_8\) and \(\F_9\), and none of them gives one of
+the other \(20\) entries by the rules of Remark~\ref{rem:closure}. The
+rebuilt matrix and the count are part of the archive~\cite{archive}.
+
 This is a bounded search and not a certificate of priority. The area is
 moving quickly: six of the \(23\) codes that the search produced had
 already been published by others, five of them within the preceding three
-weeks (Section~\ref{sec:again}), and new deposits on record codes appeared
-on Zenodo during the days of the search. A claim that is not indexed under the
+weeks (Section~\ref{sec:again}), new deposits on record codes appeared
+on Zenodo during the days of the search, and one of the seventeen parameter
+sets was reached by another author within hours. A claim that is not indexed under the
 terms that were tried, or that is unpublished, cannot be excluded.
 
 \section{Codes that were found again}\label{sec:again}
@@ -533,6 +561,12 @@ parameters, in \emph{Monte Carlo and Quasi-Monte Carlo Methods 2004},
 Springer, Berlin, 2006, 457--469.
 \href{https://doi.org/10.1007/3-540-31186-6_28}{doi:10.1007/3-540-31186-6\_28};
 database at \url{http://mint.sbg.ac.at}, accessed 13 December 2026.
+
+\bibitem{Rajendiran}
+S.~Rajendiran, \emph{55 new linear code minimum-distance world records over
+GF(3) through GF(9) (codetables.de) with exact verifier and 129B/s Metal GPU
+screener}, Zenodo, 14 December 2026,
+\href{https://doi.org/10.5281/zenodo.25188090}{doi:10.5281/zenodo.25188090}.
 
 \bibitem{SRC}
 N.~J.~A.~Sloane, S.~M.~Reddy and C.-L.~Chen, New binary codes, \emph{IEEE

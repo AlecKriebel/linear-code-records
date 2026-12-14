@@ -24,6 +24,8 @@ Construction. Eleven of the codes are quasi-cyclic codes with check polynomial (
 
 Generator matrices in Magma format are in the attached file all_seventeen.magma. The same matrices, the complete weight distributions and all programs are at https://github.com/AlecKriebel/linear-code-records. A note describing the codes is archived with them at https://doi.org/10.5281/zenodo.25176033.
 
+A second code. One of these parameter sets, [113,7,89] over GF(9), has also been published by S. Rajendiran (https://doi.org/10.5281/zenodo.25188090). That deposit appeared on 14 December 2026 at 10:52 UTC, seven and a half hours after my repository had been made public at 03:21 UTC. The two codes are not equivalent: counted with the same C program, that code has A_89 = 1,592 and mine has A_89 = 3,136.
+
 Verification. The minimum distance of every code was computed by enumerating all codewords with a C program, and independently with GAP and GUAVA. I have not run Magma on them.
 
 Disclosure. The codes were found and checked by an AI system (Claude, made by Anthropic) working autonomously in a session that I started on 13 December 2026. It also wrote the search programs. I have not yet repeated the checks myself.
