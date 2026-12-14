@@ -1,0 +1,149 @@
+# Seventeen new best-known linear codes over GF(5), GF(7), GF(8) and GF(9)
+
+This repository gives generator matrices for 17 linear codes whose minimum distance is one higher than the lower bound in the tables of best known linear codes at [codetables.de](http://www.codetables.de) (maintained by Markus Grassl), as read on 14 December 2026 at 01:09 UTC. Deleting coordinates from two of the codes improves four more entries, so 21 entries of the tables change.
+
+The codes were found and verified on 13 December 2026, between 19:02 and 23:48 UTC.
+
+**Status.** Every minimum distance below was confirmed by three exact computations that share no code: a C program that enumerates every codeword, GAP with the GUAVA package, and a JavaScript enumeration in a web browser. A check with Magma, the system the tables are built with, has not been run yet. The codes have not been confirmed by the maintainer of the tables or by anyone else. The constructions are standard (quasi-cyclic codes, Construction X, extension by coordinates); what is new is the codes themselves.
+
+If you know of an earlier claim for any of these parameters, or find an error, please open an issue.
+
+## The codes
+
+`[n, k, d]` means length n, dimension k, minimum distance d. "Table" is the lower bound at codetables.de before these codes, "upper" is the table's upper bound, and "entry last changed" is the date shown on the table's page for that entry. A<sub>d</sub> is the number of codewords of minimum weight.
+
+| Code | Field | Table | Upper | Entry last changed | A<sub>d</sub> | How it was obtained | Files |
+|---|---|---|---|---|---|---|---|
+| [57, 11, **32**] | GF(5) | 31 | 37 | 2003-06-30 | 1,980 | Search: 5 blocks of length 11; check polynomial (x−1)·h₁·h₂, degrees 5 and 5; 2 extra coordinates | [matrix](codes/q5_n57_k11_d32.mat) · [Magma](codes/q5_n57_k11_d32.magma) · [weights](codes/q5_n57_k11_d32.verify.txt) |
+| [100, 11, **63**] | GF(5) | 62 | 71 | 2003-07-10 | 2,112 | Search: 3 blocks of length 33; check polynomial (x−1)·h, deg h = 10; 1 extra coordinate | [matrix](codes/q5_n100_k11_d63.mat) · [Magma](codes/q5_n100_k11_d63.magma) · [weights](codes/q5_n100_k11_d63.verify.txt) |
+| [67, 11, **42**] | GF(7) | 41 | 49 | 2014-08-27 | 2,574 | Search: 6 blocks of length 11; check polynomial (x−1)·h, deg h = 10; 1 extra coordinate | [matrix](codes/q7_n67_k11_d42.mat) · [Magma](codes/q7_n67_k11_d42.magma) · [weights](codes/q7_n67_k11_d42.verify.txt) |
+| [89, 11, **59**] | GF(7) | 58 | 67 | 2014-08-25 | 3,828 | Search: 8 blocks of length 11; check polynomial (x−1)·h, deg h = 10; 1 extra coordinate | [matrix](codes/q7_n89_k11_d59.mat) · [Magma](codes/q7_n89_k11_d59.magma) · [weights](codes/q7_n89_k11_d59.verify.txt) |
+| [91, 11, **60**] | GF(7) | 59 | 69 | 2007-02-12 | 1,728 | Extension: 1 coordinate added to a [90,11,59] code (8 blocks of length 11; check polynomial (x−1)·h, deg h = 10; 2 extra coordinates) | [matrix](codes/q7_n91_k11_d60.mat) · [Magma](codes/q7_n91_k11_d60.magma) · [weights](codes/q7_n91_k11_d60.verify.txt) |
+| [92, 9, **66**] | GF(8) | 65 | 73 | 2003-07-23 | 3,003 | Search: 7 blocks of length 13; check polynomial (x−1)·h₁·h₂, degrees 4 and 4; 1 extra coordinate | [matrix](codes/q8_n92_k9_d66.mat) · [Magma](codes/q8_n92_k9_d66.magma) · [weights](codes/q8_n92_k9_d66.verify.txt) |
+| [113, 7, **89**] | GF(9) | 88 | 95 | 2004-10-19 | 3,136 | Search: 4 blocks of length 28; check polynomial (x−1)·h₁·h₂, degrees 3 and 3; 1 extra coordinate | [matrix](codes/q9_n113_k7_d89.mat) · [Magma](codes/q9_n113_k7_d89.magma) · [weights](codes/q9_n113_k7_d89.verify.txt) |
+| [105, 9, **78**] | GF(9) | 77 | 86 | 2004-10-19 | 7,000 | Puncturing: last coordinate of the [106,9,79] code deleted | [matrix](codes/q9_n105_k9_d78.mat) · [Magma](codes/q9_n105_k9_d78.magma) · [weights](codes/q9_n105_k9_d78.verify.txt) |
+| [106, 9, **79**] | GF(9) | 78 | 87 | 2004-10-19 | 9,240 | Search: 3 blocks of length 35; check polynomial (x−1)·h₁·h₂, degrees 2 and 6; 1 extra coordinate | [matrix](codes/q9_n106_k9_d79.mat) · [Magma](codes/q9_n106_k9_d79.magma) · [weights](codes/q9_n106_k9_d79.verify.txt) |
+| [125, 9, **95**] | GF(9) | 94 | 104 | 2008-10-07 | 8,856 | Search: 3 blocks of length 41; check polynomial (x−1)·h₁·h₂, degrees 4 and 4; 2 extra coordinates | [matrix](codes/q9_n125_k9_d95.mat) · [Magma](codes/q9_n125_k9_d95.magma) · [weights](codes/q9_n125_k9_d95.verify.txt) |
+| [75, 10, **52**] | GF(9) | 51 | 59 | 2001-12-17 | 7,696 | Search: 2 blocks of length 37; check polynomial (x−1)·h, deg h = 9; 1 extra coordinate | [matrix](codes/q9_n75_k10_d52.mat) · [Magma](codes/q9_n75_k10_d52.magma) · [weights](codes/q9_n75_k10_d52.verify.txt) |
+| [97, 10, **69**] | GF(9) | 68 | 78 | 2003-10-30 | 1,312 | Extension: 1 coordinate added to a [96,10,68] code (5 blocks of length 19; check polynomial (x−1)·h, deg h = 9; 1 extra coordinate) | [matrix](codes/q9_n97_k10_d69.mat) · [Magma](codes/q9_n97_k10_d69.magma) · [weights](codes/q9_n97_k10_d69.verify.txt) |
+| [98, 10, **70**] | GF(9) | 69 | 79 | 2003-10-30 | 2,264 | Extension: 2 coordinates added to a [96,10,68] code (5 blocks of length 19; check polynomial (x−1)·h, deg h = 9; 1 extra coordinate) | [matrix](codes/q9_n98_k10_d70.mat) · [Magma](codes/q9_n98_k10_d70.magma) · [weights](codes/q9_n98_k10_d70.verify.txt) |
+| [99, 10, **71**] | GF(9) | 70 | 80 | 2005-06-07 | 3,704 | Extension: 3 coordinates added to a [96,10,68] code (5 blocks of length 19; check polynomial (x−1)·h, deg h = 9; 1 extra coordinate) | [matrix](codes/q9_n99_k10_d71.mat) · [Magma](codes/q9_n99_k10_d71.magma) · [weights](codes/q9_n99_k10_d71.verify.txt) |
+| [112, 10, **82**] | GF(9) | 81 | 91 | 2007-02-09 | 4,440 | Search: 3 blocks of length 37; check polynomial (x−1)·h, deg h = 9; 1 extra coordinate | [matrix](codes/q9_n112_k10_d82.mat) · [Magma](codes/q9_n112_k10_d82.magma) · [weights](codes/q9_n112_k10_d82.verify.txt) |
+| [115, 10, **84**] | GF(9) | 83 | 94 | 2003-10-23 | 2,672 | Extension: 2 coordinates added to a [113,10,82] code (3 blocks of length 37; check polynomial (x−1)·h, deg h = 9; 2 extra coordinates) | [matrix](codes/q9_n115_k10_d84.mat) · [Magma](codes/q9_n115_k10_d84.magma) · [weights](codes/q9_n115_k10_d84.verify.txt) |
+| [116, 10, **85**] | GF(9) | 84 | 95 | 2003-10-23 | 4,560 | Search: 6 blocks of length 19; check polynomial (x−1)·h, deg h = 9; 2 extra coordinates | [matrix](codes/q9_n116_k10_d85.mat) · [Magma](codes/q9_n116_k10_d85.magma) · [weights](codes/q9_n116_k10_d85.verify.txt) |
+
+All 17 are in one Magma file, [`codes/all_seventeen.magma`](codes/all_seventeen.magma).
+
+None of the codes meets the upper bound, so none is known to be optimal.
+
+### Four more entries, by deleting coordinates
+
+Deleting a coordinate lowers the minimum distance by at most one. For these four lengths that is still better than the table.
+
+| Code | Field | Table | Obtained from | A<sub>d</sub> | Files |
+|---|---|---|---|---|---|
+| [66, 11, **41**] | GF(7) | 40 | [67, 11, 42] without its last coordinate | 1,716 | [matrix](codes/corollaries/q7_n66_k11_d41.mat) · [Magma](codes/corollaries/q7_n66_k11_d41.magma) · [weights](codes/corollaries/q7_n66_k11_d41.verify.txt) |
+| [86, 11, **56**] | GF(7) | 55 | [89, 11, 59] without its last 3 coordinates | 1,026 | [matrix](codes/corollaries/q7_n86_k11_d56.mat) · [Magma](codes/corollaries/q7_n86_k11_d56.magma) · [weights](codes/corollaries/q7_n86_k11_d56.verify.txt) |
+| [87, 11, **57**] | GF(7) | 56 | [89, 11, 59] without its last 2 coordinates | 1,776 | [matrix](codes/corollaries/q7_n87_k11_d57.mat) · [Magma](codes/corollaries/q7_n87_k11_d57.magma) · [weights](codes/corollaries/q7_n87_k11_d57.verify.txt) |
+| [88, 11, **58**] | GF(7) | 57 | [89, 11, 59] without its last coordinate | 2,904 | [matrix](codes/corollaries/q7_n88_k11_d58.mat) · [Magma](codes/corollaries/q7_n88_k11_d58.magma) · [weights](codes/corollaries/q7_n88_k11_d58.verify.txt) |
+
+Applying the other standard derivations (shortening, subcodes, adding a zero coordinate) to the 21 codes improves no further entry.
+
+### Six codes that others had already posted
+
+The search also produced six codes that beat the table but match claims other people had published shortly before. They are not claimed here. They are kept in [`codes/rediscoveries/`](codes/rediscoveries/) only as a check that the search reproduces known results.
+
+| Code | Field | Table | Posted first by | File |
+|---|---|---|---|---|
+| [33, 10, 17] | GF(5) | 16 | Listed in Chen's database of quasi-twisted codes, credited there to A. Canli | [matrix](codes/rediscoveries/q5_n33_k10_d17.mat) |
+| [77, 9, 53] | GF(7) | 52 | Loop Studio, GitHub and Zenodo [10.5281/zenodo.24630884](https://doi.org/10.5281/zenodo.24630884), 27–28 November 2026 | [matrix](codes/rediscoveries/q7_n77_k9_d53.mat) |
+| [95, 9, 68] | GF(8) | 67 | J. R. Crawford, Zenodo [10.5281/zenodo.24865344](https://doi.org/10.5281/zenodo.24865344), 8 December 2026 | [matrix](codes/rediscoveries/q8_n95_k9_d68.mat) |
+| [96, 9, 69] | GF(8) | 68 | J. R. Crawford, Zenodo [10.5281/zenodo.24865344](https://doi.org/10.5281/zenodo.24865344), 8 December 2026 | [matrix](codes/rediscoveries/q8_n96_k9_d69.mat) |
+| [103, 9, 75] | GF(8) | 74 | J. R. Crawford, Zenodo [10.5281/zenodo.24865344](https://doi.org/10.5281/zenodo.24865344), 8 December 2026 | [matrix](codes/rediscoveries/q8_n103_k9_d75.mat) |
+| [120, 9, 89] | GF(8) | 88 | J. R. Crawford, Zenodo [10.5281/zenodo.24865344](https://doi.org/10.5281/zenodo.24865344), 8 December 2026 | [matrix](codes/rediscoveries/q8_n120_k9_d89.mat) |
+
+For [103, 9, 75] the earlier claim is a [102, 9, 75] code, which is at least as good.
+
+## Checking the codes
+
+Every code is a plain generator matrix, so the claim can be checked without trusting anything else in this repository.
+
+**With Magma.** Each `.magma` file defines the code and calls `MinimumDistance`. The smaller codes should finish in the free [online calculator](http://magma.maths.usyd.edu.au/calc/); the calculator has a time limit, so the larger ones may need a local installation.
+
+**With the C checker in this repository.** `verify/mindist.c` reads a matrix, checks its rank, enumerates every codeword up to scalar multiples and prints the full weight distribution. It shares no code with the search programs.
+
+```sh
+make                              # builds verify/mindist and the search programs (gcc, g++)
+./verify/mindist < codes/q9_n116_k10_d85.mat
+make check                        # recounts all 27 codes; about 8 minutes on one core
+```
+
+**With GAP.** `verify/gap/<code>.g` is a self-contained GAP script (it needs the GUAVA package) that prints `GAPMINDIST d ms t`. The outputs of the runs made here are next to the scripts. The 17 runs took between 2 seconds and 19 minutes each.
+
+**Rebuilding the matrices.** `python3 tools/rebuild_all.py` regenerates all 27 matrices from the stored search output in `results/records.json` and compares them byte for byte with the files in `codes/`.
+
+**Other consistency checks that were run.** The weight distribution of each of the 17 codes was put through the MacWilliams identities, which must return non-negative integers that sum to q<sup>n−k</sup> (`verify/macwilliams.py`, results in `results/macwilliams.json`). The interactive page in `report/` repeats the enumeration in the browser; serve the folder with any static web server to use it.
+
+### File formats
+
+A `.mat` file starts with a line `q n k`, followed by k rows of n entries. For GF(5) and GF(7) the entries are the integers 0 to q−1. For GF(8) and GF(9), `-1` stands for 0 and `e` stands for w<sup>e</sup>, where w is a root of the Conway polynomial: w³ = w + 1 in GF(8) and w² = w + 1 in GF(9). This is the same w that Magma and GAP use. A `.verify.txt` file is the output of the C checker for that matrix.
+
+## How the codes were found
+
+**The family.** Take a block length m coprime to q and irreducible factors h, or h₁ and h₂, of x<sup>m</sup> − 1 other than x − 1. A quasi-cyclic code with L blocks of length m and check polynomial h, or h₁·h₂, is fixed by one seed per block and per factor. Adding the all-ones word gives a code of dimension one higher, whose check polynomial also contains x − 1. Construction X then appends one or two extra coordinates that are nonzero exactly on the codewords that involve the all-ones word. If the code without the all-ones word has minimum distance at least d, and every codeword that involves the all-ones word has weight at least d minus the number of extra coordinates, the lengthened code has minimum distance at least d.
+
+**The search.** The weight of a block depends only on the class of its seed in a finite abelian group, so the weight of every codeword is a sum of table lookups (`src/qt.cpp`). For one block, the number of light codewords produced by every possible seed can be computed at once with fast Fourier transforms over that group (`src/br.py`, `src/br3.py`). The sweep programs (`src/sweepx.py`, `src/sweep3.py`) change one block at a time to the best seed, with a tabu rule to leave local optima, over all block lengths and factor choices for a field. Eleven of the 17 codes came directly out of these sweeps.
+
+**Extension.** A code that only ties the table but has few codewords of minimum weight can sometimes be lengthened by t coordinates so that its distance grows by t. `src/ext.c` samples candidate coordinates and `src/ext3.c` tests every possible coordinate and searches for three that fit together. Five of the 17 codes were obtained this way. Their base codes are a [96, 10, 68] and a [113, 10, 82] code over GF(9), which equal the table's values, and a [90, 11, 59] code over GF(7), which equals a code already listed in Chen's database of quasi-twisted codes.
+
+**Puncturing.** [105, 9, 78] over GF(9) is the [106, 9, 79] code without its last coordinate.
+
+Everything a search program reports is treated as a claim only. A code is recorded after the separate checker has rebuilt its matrix and counted every codeword.
+
+## What "new" was checked against
+
+A code counts as new here if it beats all of the following.
+
+- **codetables.de.** The full tables for GF(5), GF(7), GF(8) and GF(9) and the pages of the individual entries were read again on 14 December 2026 at 01:09 UTC. All 21 entries still showed the old values. The entry dates are in the table above; the oldest is from 2001.
+- **MinT**, the database at mint.sbg.ac.at. For all 17 parameter sets its lower bound equals the table's or is lower (`results/mint.json`).
+- **Chen's database of quasi-twisted codes** (`tables/chen_entries.json`).
+- **Claims published in 2026 on GitHub, Zenodo and arXiv** that are not in the tables yet: about 1,800 parameter sets from some 40 sources, listed with their sources in `tables/overlay.json` and `tables/overlay2.json`. The lists were closed under puncturing, shortening, subcodes and lengthening before comparing. The GitHub sources were fetched again on 14 December 2026 at about 01:15 UTC and had not changed; Zenodo and arXiv were searched again at about the same time.
+- Web searches for the exact parameters of each code.
+
+This area is moving quickly. Six of the 23 codes the search produced had been posted by other groups within the previous three weeks, and several new deposits about record codes appeared on Zenodo during the day of the search. It is possible that a claim was missed, or that someone posted one of these codes between the last check and the first commit of this repository.
+
+## Limits
+
+- Each improvement is by one. The gaps to the upper bounds remain between 5 and 10.
+- The result is incremental. It adds entries to a table with known methods and does not introduce a new construction.
+- Nothing here has been peer-reviewed.
+- The searches are heuristic. That they stopped finding codes says nothing about what exists.
+
+## How this was produced
+
+The search programs, the checks and the first version of this text were written and run by Claude, an AI model made by Anthropic, working autonomously in a cloud sandbox with four CPU cores during a single session of about six hours on 13 December 2026. The session was started by the owner of this repository with the instruction to find something new. No person had reviewed the code or the results when this repository was first committed. The logs of the session are in `logs/`; they contain paths from the sandbox and are kept as they were written.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `codes/` | The 17 codes: matrix, Magma input and checker output for each. `corollaries/` and `rediscoveries/` hold the other ten. |
+| `src/` | Search programs: `qt.cpp` (weight tables and matrix construction), `br.py`, `br3.py` (exact one-block search), the sweep drivers, `deep.py` (longer tabu search from near misses), `ext.c`, `ext3.c` (extension), `lit.py` (comparison with published claims). |
+| `verify/` | `mindist.c` (independent checker), `mkmatrix.py` (search line to matrix), GAP scripts and outputs, MacWilliams and MinT checks. |
+| `results/` | `records.json` (every verified code with its search line, checker result and SHA-256 of its matrix), plus the files the pipeline wrote. |
+| `tables/` | Search configurations and the lists of published claims. The codetables.de bounds are not redistributed; `tools/fetch_codetables.py` downloads them. See `tables/README.md`. |
+| `tools/` | `rebuild_all.py`, `check_all.sh`, `fetch_codetables.py`. |
+| `report/` | The interactive page written during the session, and its builder. |
+| `logs/` | Raw output of the searches. |
+| `SUBMISSION.md` | Draft of the message reporting the codes to the maintainer of the tables. |
+
+The sweeps need Python 3 with NumPy and SciPy and the bounds files from `tools/fetch_codetables.py`. Checking the codes needs only a C compiler.
+
+## Credits and references
+
+- Markus Grassl, *Bounds on the minimum distance of linear codes and quantum codes*, online at <http://www.codetables.de>, accessed 13 and 14 December 2026. All "table" values above are from there.
+- MinT, the online database for optimal parameters of (t, m, s)-nets, (t, s)-sequences, orthogonal arrays and linear codes, <http://mint.sbg.ac.at>.
+- Eric Z. Chen's online database of quasi-twisted codes.
+- The GAP system and the GUAVA package for error-correcting codes, used for the second check.
+- The 2026 public releases of record codes that form the comparison lists; each entry of `tables/overlay.json` and `tables/overlay2.json` names its source.
+- Construction X: N. J. A. Sloane, S. M. Reddy and C.-L. Chen, *New binary codes*, IEEE Transactions on Information Theory 18 (1972). Extension of codes by coordinates that cover the minimum-weight codewords follows A. Kohnert, *(l, s)-extension of linear codes*, Discrete Mathematics 309 (2009).

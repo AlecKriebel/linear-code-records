@@ -1,0 +1,4 @@
+TIE q=7 n=89 k=8 d=64 lb=64 ub=70 cnt=3 | m=29 alpha=1 r=2 d1=1 t1=0 d2=7 t2=28398 Q=28398 na=2 delta=2 | s1=0,0,0 s2=0,25767,20859
+TIE q=7 n=91 k=8 d=65 lb=65 ub=72 cnt=8 | m=29 alpha=1 r=2 d1=1 t1=0 d2=7 t2=28398 Q=28398 na=4 delta=4 | s1=0,0,0 s2=0,24383,23282
+TIE q=7 n=90 k=8 d=65 lb=65 ub=71 cnt=14 | m=29 alpha=1 r=2 d1=1 t1=0 d2=7 t2=28398 Q=28398 na=3 delta=3 | s1=0,0,0 s2=0,25551,23500
+TIE q=7 n=88 k=8 d=64 lb=64 ub=69 cnt=22 | m=29 alpha=1 r=2 d1=1 t1=0 d2=7 t2=28398 Q=28398 na=1 delta=1 | s1=0,0,0 s2=0,11805,20955

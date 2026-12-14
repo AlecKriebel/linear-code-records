@@ -1,0 +1,26 @@
+q8k46r3|NAMAX=2 python3 sweep3.py 8 130 3e6 3 3 1 0 215 4 6
+q8k46x|D1MAX=3 NAMAX=4 python3 sweepx.py 8 130 3e6 3 3 1 0 216 4 6
+q7k46r3|NAMAX=2 python3 sweep3.py 7 100 3e6 3 3 1 0 217 4 6
+q7k46x|D1MAX=3 NAMAX=4 python3 sweepx.py 7 100 3e6 3 3 1 0 218 4 6
+q5k47r3|NAMAX=2 python3 sweep3.py 5 130 3e6 3 3 1 0 219 4 7
+q5k47x|D1MAX=3 NAMAX=4 python3 sweepx.py 5 130 3e6 3 3 1 0 220 4 7
+deepB8a|python3 deep.py ../logs/nearB8a.txt 200 52
+deepB8b|python3 deep.py ../logs/nearB8b.txt 200 53
+deepS8|python3 deep.py ../logs/nearS8.txt 45 55
+deepS5|python3 deep.py ../logs/nearS5.txt 45 56
+deep7|python3 deep.py ../logs/near_q7.txt 120 44
+q7x4b|NAMAX=2 NBMAX=3 python3 sweep4.py 7 100 5e6 20 1 1 0 96 11 11
+q9xs2|D1MAX=1 NAMAX=3 python3 sweepx.py 9 130 1.2e7 40 1 1 0 87 9 10
+q5xs2|D1MAX=1 NAMAX=3 python3 sweepx.py 5 130 1.2e7 30 1 1 0 88 10 13
+q8xs2|D1MAX=1 NAMAX=3 python3 sweepx.py 8 130 1.2e7 30 1 1 0 89 9 10
+q5r3s2|NAMAX=3 python3 sweep3.py 5 130 3e6 10 1 1 0 81 10 13
+q7r3s2|NAMAX=3 python3 sweep3.py 7 100 3e6 10 1 1 0 82 9 11
+q5r3b|NAMAX=2 python3 sweep3.py 5 130 3e6 8 1 1 0 38 8 9
+q7c|D1MAX=1 NAMAX=3 python3 sweepx.py 7 100 1.2e7 40 1 1 0 29 11 11
+q7b|D1MIN=2 D1MAX=3 NAMAX=6 python3 sweepx.py 7 100 1.2e7 30 1 1 0 23 9 10
+q8b|D1MIN=2 D1MAX=3 NAMAX=6 python3 sweepx.py 8 130 1.2e7 30 1 1 0 24 8 10
+q5b|D1MIN=2 D1MAX=3 NAMAX=6 python3 sweepx.py 5 130 1.2e7 30 1 1 0 25 10 12
+q3r3b|NAMAX=2 python3 sweep3.py 3 243 3e6 8 1 1 0 136 12 19
+q4a|D1MAX=3 NAMAX=3 python3 sweepx.py 4 256 1.2e7 10 1 1 0 26 9 14
+q3a|D1MAX=3 NAMAX=3 python3 sweepx.py 3 243 1.2e7 10 1 1 0 27 12 18
+q3x4a|NAMAX=2 NBMAX=3 python3 sweep4.py 3 243 3e6 8 1 1 0 98 11 18

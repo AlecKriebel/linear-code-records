@@ -1,0 +1,3 @@
+TIE q=7 n=76 k=9 d=52 lb=52 ub=58 cnt=3 | m=25 alpha=1 r=3 d1=4 t1=96 d2=4 t2=192 Q=230400 na=1 delta=1 | s1=0,76,58 s2=0,1389,943
+TIE q=7 n=61 k=9 d=40 lb=40 ub=46 cnt=4 | m=20 alpha=1 r=3 d1=4 t1=120 d2=4 t2=240 Q=288000 na=1 delta=1 | s1=0,75,107 s2=0,2016,1803
+TIE q=7 n=76 k=9 d=52 lb=52 ub=58 cnt=5 | m=25 alpha=1 r=3 d1=4 t1=96 d2=4 t2=288 Q=230400 na=1 delta=1 | s1=0,50,50 s2=0,421,416

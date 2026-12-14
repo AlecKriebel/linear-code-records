@@ -1,0 +1,2 @@
+q9_n112_k10_d82: verified d=82 (claimed 82) A_d=4440 rank_ok=True | table lb=81 ub=91 | IMPROVES=True optimal=False (40.6s)
+q9_n75_k10_d52: verified d=52 (claimed 52) A_d=7696 rank_ok=True | table lb=51 ub=59 | IMPROVES=True optimal=False (28.6s)

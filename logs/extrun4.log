@@ -1,0 +1,21 @@
+# q=8 n=118 k=9 d=87 pts=78 T=3: chain 1 (5s) MIN 87 (expected 87) points: w87=78 w88=1183 w89=2925 FUNCTIONALS good=716 tested=19173961 total=19173961 (exhaustive) kept=716
+# q=7 n=61 k=9 d=40 pts=80 T=4: chain 1 (2s) MIN 40 (expected 40) points: w40=65 w41=1180 w42=2960 w43=7340 FUNCTIONALS good=490 tested=6725601 total=6725601 (exhaustive) kept=490
+# q=5 n=65 k=9 d=40 pts=84 T=4: chain 2 (0s) MIN 40 (expected 40) points: w40=28 w41=308 w42=980 w43=1809 FUNCTIONALS good=828 tested=488281 total=488281 (exhaustive) kept=828
+# q=5 n=66 k=9 d=41 pts=105 T=3: chain 1 (0s) MIN 41 (expected 41) points: w41=63 w42=553 w43=1183 FUNCTIONALS good=9 tested=488281 total=488281 (exhaustive) kept=9
+# q=5 n=47 k=9 d=27 pts=108 T=4: chain 1 (0s) MIN 27 (expected 27) points: w27=42 w28=387 w29=1143 w30=2331 FUNCTIONALS good=33 tested=488281 total=488281 (exhaustive) kept=33
+# q=7 n=76 k=9 d=52 pts=125 T=2: chain 0 (1s) MIN 52 (expected 52) points: w52=125 w53=1125 FUNCTIONALS good=0 tested=6725601 total=6725601 (exhaustive) kept=0
+# q=5 n=65 k=9 d=40 pts=153 T=4: chain 0 (0s) MIN 40 (expected 40) points: w40=55 w41=335 w42=882 w43=1833 FUNCTIONALS good=0 tested=488281 total=488281 (exhaustive) kept=0
+# q=8 n=118 k=9 d=87 pts=156 T=3: chain 0 (5s) MIN 87 (expected 87) points: w87=156 w88=1326 w89=2925 FUNCTIONALS good=0 tested=19173961 total=19173961 (exhaustive) kept=0
+# q=9 n=43 k=7 d=30 pts=168 T=4: chain 0 (0s) MIN 30 (expected 30) points: w30=168 w31=1043 w32=2814 w33=6832 FUNCTIONALS good=0 tested=597871 total=597871 (exhaustive) kept=0
+# q=8 n=106 k=9 d=77 pts=240 T=4: chain 0 (5s) MIN 77 (expected 77) points: w77=240 w78=835 w79=2510 w80=5970 FUNCTIONALS good=0 tested=19173961 total=19173961 (exhaustive) kept=0
+# q=9 n=126 k=9 d=95 pts=246 T=3: chain 0 (13s) MIN 95 (expected 95) points: w95=246 w96=2009 w97=4633 FUNCTIONALS good=0 tested=48427561 total=48427561 (exhaustive) kept=0
+# q=8 n=46 k=9 d=29 pts=270 T=3: chain 0 (4s) MIN 29 (expected 29) points: w29=270 w30=1350 w31=5940 FUNCTIONALS good=0 tested=19173961 total=19173961 (exhaustive) kept=0
+# q=9 n=113 k=7 d=89 pts=280 T=1: chain 0 (0s) MIN 89 (expected 89) points: w89=252 FUNCTIONALS good=0 tested=597871 total=597871 (exhaustive) kept=0
+# q=5 n=38 k=9 d=21 pts=288 T=3: chain 0 (0s) MIN 21 (expected 21) points: w21=108 w22=609 w23=1737 FUNCTIONALS good=0 tested=488281 total=488281 (exhaustive) kept=0
+# q=5 n=44 k=9 d=25 pts=315 T=3: chain 1 (0s) MIN 25 (expected 25) points: w25=105 w26=525 w27=1106 FUNCTIONALS good=10 tested=488281 total=488281 (exhaustive) kept=10
+# q=5 n=66 k=9 d=41 pts=315 T=3: chain 1 (0s) MIN 41 (expected 41) points: w41=105 w42=574 w43=1211 FUNCTIONALS good=4 tested=488281 total=488281 (exhaustive) kept=4
+# q=8 n=119 k=9 d=88 pts=351 T=2: chain 0 (5s) MIN 88 (expected 88) points: w88=351 w89=1625 FUNCTIONALS good=0 tested=19173961 total=19173961 (exhaustive) kept=0
+# q=9 n=50 k=7 d=36 pts=378 T=3: chain 0 (0s) MIN 36 (expected 36) points: w36=378 w37=1092 w38=3290 FUNCTIONALS good=0 tested=597871 total=597871 (exhaustive) kept=0
+# q=5 n=67 k=9 d=42 pts=399 T=2: chain 0 (0s) MIN 42 (expected 42) points: w42=217 w43=658 FUNCTIONALS good=0 tested=488281 total=488281 (exhaustive) kept=0
+# extrun done
+exit 0

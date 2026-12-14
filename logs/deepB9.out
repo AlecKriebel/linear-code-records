@@ -1,0 +1,5 @@
+RECORD q=9 n=106 k=9 d=79 lb=78 ub=87 cnt=33 | m=35 alpha=1 r=3 d1=2 t1=32 d2=6 t2=15184 Q=1214720 na=1 delta=1 | s1=0,8,10 s2=0,3507,75747
+TIE q=9 n=107 k=9 d=79 lb=79 ub=88 cnt=5 | m=35 alpha=1 r=3 d1=2 t1=32 d2=6 t2=15184 Q=1214720 na=2 delta=2 | s1=0,3,11 s2=0,38192,8508
+TIE q=9 n=124 k=9 d=94 lb=94 ub=103 cnt=6 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=640 Q=1049600 na=1 delta=1 | s1=0,5,59 s2=0,1693,5979
+TIE q=9 n=124 k=9 d=94 lb=94 ub=103 cnt=11 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=320 Q=1049600 na=1 delta=1 | s1=0,44,62 s2=0,2265,2617
+TIE q=9 n=124 k=9 d=94 lb=94 ub=103 cnt=12 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=960 Q=1049600 na=1 delta=1 | s1=0,7,43 s2=0,4194,6339

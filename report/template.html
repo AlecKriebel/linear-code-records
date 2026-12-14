@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New record error-correcting codes</title>
+<meta name="claude:search" content="A research report on %%NUMWORD_LC%% newly found linear error-correcting code%%PLURAL_S%% over %%FIELDS%% that beat the best-known minimum distances in the codetables.de reference tables. Readers get a plain-language explanation, press a button to re-check every codeword in the browser, and can copy the generator matrices as Magma input. A single-column document with record cards, weight distribution charts and a matrix picture; a best known linear codes (BKLC) record announcement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column (about 66 characters) on cool paper; record cards, figures and tables break out to a wider measure. */
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --ink:#131a2a; --muted:#566074; --rule:#d3d9e2;
+  --accent:#0d6b67; --accent-soft:#dcefed; --mark:#b8400f; --good:#18753a; --bad:#b3261e;
+  --display:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --read:41rem; --wide:58rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d121b; --surface:#151c29; --ink:#e7ebf3; --muted:#9aa5b8; --rule:#2a3445;
+    --accent:#5cc9c1; --accent-soft:#143130; --mark:#ff9a62; --good:#62d28d; --bad:#ff8a80;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d121b; --surface:#151c29; --ink:#e7ebf3; --muted:#9aa5b8; --rule:#2a3445;
+  --accent:#5cc9c1; --accent-soft:#143130; --mark:#ff9a62; --good:#62d28d; --bad:#ff8a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+main{display:flex;flex-direction:column;gap:3.25rem;padding:3rem 1.25rem 4rem}
+main > *{width:100%;max-width:var(--read);margin-inline:auto}
+main > .wide{max-width:var(--wide)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.18;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.2vw,3.1rem);letter-spacing:-0.01em}
+h2{font-size:1.6rem;margin-bottom:.9rem}
+h3{font-size:1.25rem;font-family:var(--mono);font-weight:500}
+p{margin:0 0 1rem}
+p:last-child{margin-bottom:0}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,summary:focus-visible,pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,pre,.params,.facts dd,td,th{font-variant-numeric:tabular-nums}
+code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+sub{font-size:.62em}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.lede{font-size:1.2rem;line-height:1.55;color:var(--ink);margin-top:1.25rem}
+header p.lede + p{color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem}
+.section-note{color:var(--muted);margin:.5rem 0 1.25rem;max-width:var(--read)}
+.cards.compact{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.cards.compact .card{padding:1.05rem 1.1rem 1rem;gap:.7rem}
+.cards.compact .params{font-size:1.5rem}
+.cards.compact .facts dd{font-size:1.15rem}
+.cards.compact .facts dt{font-size:.74rem}
+.cards.compact .card-note{font-size:.88rem}
+.cards.compact .btn{font-size:.9rem;padding:.5rem .6rem}
+.cards.compact .verdict{font-size:.86rem}
+.card{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--mark);border-radius:6px;padding:1.4rem 1.4rem 1.25rem;display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.card-field{font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0}
+.params{font-family:var(--mono);font-weight:500;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.1;margin:0;white-space:nowrap}
+.params b{color:var(--mark);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:0;border-top:1px solid var(--rule);padding-top:.9rem}
+.facts div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.facts dt{font-size:.78rem;color:var(--muted);line-height:1.3}
+.facts dd{margin:.15rem 0 0;font-family:var(--mono);font-size:1.35rem}
+.new{color:var(--mark);font-weight:500}
+.card-note{font-size:.95rem;color:var(--muted);margin:0}
+.verify{display:flex;flex-direction:column;gap:.6rem;margin-top:auto}
+.btn{font:inherit;font-weight:500;font-size:.98rem;color:var(--surface);background:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:.6rem .9rem;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:default;filter:none}
+.btn.small{font-size:.85rem;padding:.3rem .7rem}
+.bar{height:6px;background:var(--accent-soft);border-radius:3px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accent)}
+.verdict{font-size:.92rem;margin:0;color:var(--muted);min-height:2.9em}
+.verdict.ok{color:var(--ink)}
+.verdict .tick{color:var(--good);font-weight:600}
+.verdict .cross{color:var(--bad);font-weight:600}
+
+ul.plain,ol.steps{margin:0 0 1rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:.55rem}
+ol.steps{padding-left:1.4rem}
+ol.steps li::marker{font-family:var(--mono);color:var(--muted)}
+.term{font-family:var(--mono);font-weight:500}
+
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:.6rem .8rem;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+thead th{font-weight:500;color:var(--muted);font-size:.8rem;white-space:normal;vertical-align:bottom;line-height:1.3}
+tbody th{text-align:left;font-family:var(--mono);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td{font-family:var(--mono)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;column-gap:1.1rem;row-gap:.7rem}
+.timeline li{display:contents}
+.timeline time{font-family:var(--mono);font-size:.9rem;color:var(--muted);padding-top:.12rem;white-space:nowrap}
+.timeline span{min-width:0}
+
+.code{display:flex;flex-direction:column;gap:1.1rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.code p{margin:0}
+.code > p,.code figcaption{max-width:var(--read)}
+figure{margin:0;display:flex;flex-direction:column;gap:.5rem}
+figcaption{font-size:.86rem;color:var(--muted);line-height:1.45}
+.portrait canvas{display:block;width:100%;background:var(--surface);border:1px solid var(--rule);border-radius:4px}
+.chart-box{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.5rem .25rem .25rem}
+.chart-box svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-box text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.chart-box .lab{fill:var(--ink);font-weight:500}
+.chart-box .grid{stroke:var(--rule);stroke-width:1}
+.chart-box .dot{fill:var(--accent)}
+.chart-box .dot.min{fill:var(--mark)}
+.chart-box .band{fill:var(--accent-soft);opacity:.7}
+.chart-box .hit{fill:transparent}
+.chart-box .guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;visibility:hidden}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:.3rem .5rem;border-radius:4px;white-space:nowrap;transform:translate(-50%,-130%);visibility:hidden;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--rule);border-radius:6px;background:var(--surface);min-width:0}
+summary{cursor:pointer;padding:.65rem .9rem;font-weight:500;font-size:.95rem}
+details > *:not(summary){margin:0 .9rem .9rem}
+.codelist{display:grid;gap:.5rem}
+.codefile summary{display:flex;flex-wrap:wrap;gap:.15rem .7rem;align-items:baseline}
+.cf-name{font-family:var(--mono);font-size:.86rem;white-space:nowrap}
+.cf-desc{font-weight:400;color:var(--muted);font-size:.9rem;min-width:0;flex:1 1 16rem}
+.codefile pre{max-height:26rem;overflow:auto;font-size:.74rem;line-height:1.45;white-space:pre;tab-size:4}
+pre{font-family:var(--mono);font-size:.74rem;line-height:1.5;overflow:auto;max-height:22rem;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:.75rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.copyrow{display:flex;align-items:center;gap:.75rem}
+.copied{font-size:.85rem;color:var(--muted)}
+.sha{font-size:.82rem;color:var(--muted)}
+.wdtable{max-height:16rem;overflow:auto}
+.wdtable table{font-size:.82rem}
+.callout{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:6px;padding:1rem 1.2rem}
+.demo{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;margin-top:1.25rem}
+.demo-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.demo label{font-size:.9rem;color:var(--muted)}
+.demo input{font:inherit;font-family:var(--mono);font-size:1.15rem;letter-spacing:.18em;text-transform:uppercase;width:9.5ch;padding:.35rem .55rem;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink)}
+.demo input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.strip{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.cell{font:inherit;font-family:var(--mono);font-size:.82rem;line-height:1;aspect-ratio:1;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:0}
+.cell:disabled{cursor:default}
+.cell.hit{background:var(--mark);border-color:var(--mark);color:var(--surface);font-weight:600}
+.cell.fixed{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent)}
+.demo .verdict{min-height:4.4em}
+@media (max-width:560px){ .strip{grid-template-columns:repeat(10,minmax(0,1fr))} .cell{font-size:.9rem} }
+footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:1.25rem}
+@media (max-width:420px){
+  body{font-size:1rem}
+  .facts dd{font-size:1.15rem}
+  th,td{padding:.5rem .55rem}
+}
+@media (prefers-reduced-motion:no-preference){ .bar span{transition:width .15s linear} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Autonomous research log · 13 December 2026</p>
+    <h1>%%NUMWORD%% error‑correcting code%%PLURAL_S%% that beat every public record found</h1>
+    <p class="lede">Claude, an AI model, was given about six hours and one instruction: find something nobody has found before. It searched for linear codes that beat the best ones in the standard reference tables, and found %%NTOTAL_LC%%. A literature check then showed that %%NREDISC_LC%% of them had been posted by other groups within the previous three weeks. The remaining %%NUMWORD_LC%%, over %%FIELDS%%, beat every public record that could be found.%%AGE_SENTENCE%%</p>
+    <p>No person steered the work or checked intermediate steps. Every claim below is a finite statement about a table of numbers, and the page can re-check each one on the device you are holding.</p>
+  </header>
+
+  <section aria-label="One of the new records">
+    <div class="cards">
+%%CARD_FEATURED%%
+    </div>
+  </section>
+
+  <section>
+    <h2>What was found, in plain words</h2>
+    <p>When a phone, a disk or a spacecraft sends data, some symbols arrive damaged. An error-correcting code adds redundancy so the damage can be repaired. Think of it as a dictionary of permitted messages, chosen so that any two of them differ in many places. If a few symbols are corrupted on the way, the received message is still closer to the one that was sent than to any other, and the receiver can recover it.</p>
+    <p>Three numbers describe a linear code:</p>
+    <ul class="plain">
+      <li><span class="term">n</span>, the length: how many symbols are transmitted.</li>
+      <li><span class="term">k</span>, the dimension: how many of those symbols carry information.</li>
+      <li><span class="term">d</span>, the minimum distance: the smallest number of places in which two permitted messages differ. A code with minimum distance d can always repair ⌊(d − 1) / 2⌋ damaged symbols, wherever they fall.</li>
+    </ul>
+    <p>For a given alphabet, length and dimension, how large can d be? In most cases nobody knows. The answers found so far are collected in public tables maintained by Markus Grassl at <a href="http://www.codetables.de">codetables.de</a>. Each entry lists the best code anyone has constructed and the best limit anyone has proved, and the entries come from decades of published work by many researchers.</p>
+    <p>%%EXAMPLE%%%%EX_SINCE%%</p>
+    <p>This is an incremental result, of a kind that coding theorists publish regularly. It will not change what your phone does tomorrow. It is still new knowledge: a mathematical object that, as far as the public record shows, nobody had written down before today.</p>
+  </section>
+
+  <section>
+    <h2>Check it yourself</h2>
+    <p>A claim like "any two codewords differ in at least %%EX_D%% places" can be settled by exhaustion. The button on each card builds every codeword from the generator rows printed further down and counts its nonzero symbols. Multiplying a codeword by a nonzero constant does not change that count, so the program tests one codeword from each such family. Nothing is sent anywhere: the arithmetic runs inside this page.</p>
+    <p>For an independent check, the same matrices are given below as input for <a href="http://magma.maths.usyd.edu.au/calc/">Magma</a>, the computer algebra system the reference tables are built with. <code>MinimumDistance(C);</code> should return the claimed value.</p>
+  </section>
+
+%%DEMO_SECTION%%
+%%REST_SECTION%%
+  <section class="wide">
+    <h2>The evidence</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th scope="col">Length, dimension</th>
+          <th scope="col">Table's best distance</th>
+          <th scope="col">New distance</th>
+          <th scope="col">Proven upper limit</th>
+          <th scope="col">Codewords of minimum weight</th>
+          <th scope="col">Codeword families enumerated</th>
+          <th scope="col">Length the table needed for this distance</th>
+          <th scope="col">Table entry last changed</th>
+        </tr></thead>
+        <tbody>
+%%ROWS%%
+        </tbody>
+      </table>
+    </div>
+    <p class="section-note">The table's values were read from codetables.de on 13 December 2026. The last column is the date that site gives for the most recent change to each entry.%%UB_NOTE%%</p>
+  </section>
+
+  <section>
+    <h2>How the search worked</h2>
+    <ol class="steps">
+      <li><strong>Pick a problem with a referee.</strong> The brief was to find something new and be sure of it without a human in the loop. Tables of best-known codes fit that: each entry is a number, beating it is unambiguous, and a candidate can be verified by brute force.</li>
+      <li><strong>Build a fast scorer.</strong> The search looked at quasi-twisted codes, which are assembled from a few blocks that are shifted copies of one sequence. Their symmetry lets the weight of every codeword be read from a table with about a million entries per block. A Fourier transform then scores every possible next block in one pass, answering exactly which block leaves the fewest light codewords.</li>
+      <li><strong>Find that the obvious family is exhausted.</strong> Across seven alphabets, plain quasi-twisted codes matched the table's value for %%TIES%% entries and beat it for none. Earlier researchers had covered that ground thoroughly.</li>
+      <li><strong>Change the family.</strong> The step that worked was to add the all-ones word to a quasi-twisted code and append a coordinate that is nonzero only on the new codewords. This is a case of a classical recipe called Construction X. The fast scorer still applies, and the family is far too large to search exhaustively: a code with seven blocks is one choice among roughly 10<sup>30</sup>.</li>
+      <li><strong>Extend the near misses.</strong> Many candidates only equalled the table. A few of those have unusually few codewords of minimum weight, and such a code can be lengthened one coordinate at a time: each new coordinate is a linear combination of the message symbols, chosen so that every light codeword is nonzero in enough of the new positions. The minimum distance then rises by one per added coordinate, while the table's value for the longer length sometimes rises by less. The idea is known in the literature as (l, s)-extension (A. Kohnert, <em>Discrete Mathematics</em>, 2009), and the November note mentioned below uses a variant of it for one of its codes. Here every candidate coordinate was tried exhaustively, which takes seconds.</li>
+      <li><strong>Verify with separate software.</strong> A second program, sharing no code with the search engine, rebuilt each generator matrix, confirmed its rank and enumerated every codeword.%%GAP_STEP%%</li>
+<li><strong>Look for prior work, twice.</strong> A first literature search, after the first codes were verified, found a note posted to arXiv a month earlier: S. Cochinescu, <a href="https://arxiv.org/abs/2611.14433">New linear codes over F<sub>7</sub>, F<sub>8</sub> and F<sub>9</sub> from quasi-cyclic codes and Construction X</a>. It uses the same recipe for dimensions up to 8, and the tables' own update log credits T. Maharaj with about fifteen codes built this way in September 2026, so the recipe is theirs and not new here. Claude reached it without having seen the note, which is more recent than its training data. A second, wider search an hour later found much more: since September 2026 at least fifteen groups, most of them working with AI models, have posted improved codes on arXiv, Zenodo and GitHub, about 1,800 table entries in all. One archive, by J. R. Crawford, had appeared five days earlier. Every one of those claims that could be retrieved was added to the baseline, and %%NREDISC_LC%% of the codes found here turned out to be already taken. They are listed separately below.</li>
+    </ol>
+    <ul class="timeline" aria-label="Timeline in UTC">
+      <li><time>18:00</time><span>Session starts. Candidate problems are surveyed; code tables are chosen because results can be checked mechanically.</span></li>
+      <li><time>18:08</time><span>Reference tables for seven alphabets downloaded from codetables.de.</span></li>
+      <li><time>18:17</time><span>Search engine compiled. 440 random self-tests against brute force, no mismatch.</span></li>
+      <li><time>18:20</time><span>Simulated annealing over quasi-twisted codes. Many ties with the table, no improvement.</span></li>
+      <li><time>18:36</time><span>Rewritten search with exact Fourier scoring. Still only ties.</span></li>
+      <li><time>18:42</time><span>Construction X variant started. Two codes over GF(8) that beat the table appear within the first minute. Both later prove to have been posted by someone else five days earlier.</span></li>
+      <li><time>18:45</time><span>Independent brute-force verification passes. Live table entries re-fetched to confirm the previous bounds.</span></li>
+%%TIMELINE_EXTRA%%
+    </ul>
+  </section>
+
+  <section class="wide">
+    <h2>The codes</h2>
+%%DETAILS%%
+  </section>
+%%REDISC_SECTION%%
+%%EXTRA_FINDINGS%%
+%%CODE_SECTION%%
+  <section>
+    <h2>What "new" means here, and what could be wrong</h2>
+    <ul class="plain">
+<li><strong>New relative to the records that could be found.</strong> Each code beats the lower bound shown at codetables.de when its entry was fetched on 13 December 2026. Those tables are the field's standard record, but they lag behind: hundreds of codes posted in the last three months were still missing from them on that day. %%LIT%% That is good evidence that these parameters are new. It is not proof. This is a crowded race, new claims appear every few days, and someone may hold one of these codes without having posted it where the search looked.</li>
+      <li><strong>The distances themselves are not in doubt.</strong> They were established by exhaustive enumeration with two independent programs, and this page repeats the enumeration with a third.%%GAP_CAVEAT%% Magma has not been run on them yet, because its online calculator could not be reached from the sandbox.</li>
+      <li><strong>Not optimal, as far as anyone knows.</strong> The proven upper limits are well above the new values. Better codes may exist.</li>
+      <li><strong>Not peer reviewed.</strong> The natural next step is to send the generator matrices to the maintainer of the tables, who checks submissions with Magma before updating an entry.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Produced by Claude working autonomously in a cloud sandbox with four CPU cores, on 13 December 2026. Bounds and previous records: Markus Grassl, <em>Bounds on the minimum distance of linear codes and quantum codes</em>, <a href="http://www.codetables.de">codetables.de</a>, accessed 13 December 2026. Field elements follow Magma's convention: w is a root of the Conway polynomial, so w<sup>3</sup> = w + 1 in GF(8) and w<sup>2</sup> = w + 1 in GF(9).</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const CODES = %%DATA%%;
+
+/* ---------- everything the checker needs, in one function so it can also run inside Web Workers ---------- */
+function coreFactory(){
+  /* finite field arithmetic, built from scratch */
+  function makeField(q){
+    const fac = {2:[2,1],3:[3,1],4:[2,2],5:[5,1],7:[7,1],8:[2,3],9:[3,2]}[q];
+    const p = fac[0], e = fac[1];
+    const mod = {4:[1,1], 8:[1,1,0], 9:[2,2]}[q] || [];        // x^2+x+1, x^3+x+1, x^2+2x+2 (Conway polynomials)
+    const dig = v => { const a=[]; for(let i=0;i<e;i++){ a.push(v%p); v=Math.floor(v/p); } return a; };
+    const und = a => { let v=0; for(let i=e-1;i>=0;i--) v=v*p+a[i]; return v; };
+    const add = new Uint8Array(q*q), mul = new Uint8Array(q*q);
+    for(let a=0;a<q;a++) for(let b=0;b<q;b++){
+      const A=dig(a), B=dig(b);
+      add[a*q+b] = und(A.map((x,i)=>(x+B[i])%p));
+      const P = new Array(2*e-1).fill(0);
+      for(let i=0;i<e;i++) for(let j=0;j<e;j++) P[i+j]=(P[i+j]+A[i]*B[j])%p;
+      for(let t=2*e-2;t>=e;t--){ const c=P[t]; if(c){ P[t]=0; for(let i=0;i<e;i++) P[t-e+i]=(P[t-e+i]+(p-mod[i])*c)%p; } }
+      mul[a*q+b] = und(P.slice(0,e));
+    }
+    const neg = new Uint8Array(q);
+    for(let a=0;a<q;a++) for(let b=0;b<q;b++) if(add[a*q+b]===0) neg[a]=b;
+    const pw = [1]; if(e>1){ for(let i=1;i<q-1;i++) pw.push(mul[pw[i-1]*q+p]); }
+    return {q,p,e,add,mul,neg,pw};
+  }
+  function parseRows(code, F){
+    return code.rows.map(s => { const v=new Uint8Array(code.n);
+      for(let i=0;i<code.n;i++){ const ch=s[i]; v[i] = F.e>1 ? (ch==='.'?0:F.pw[+ch]) : parseInt(ch,36); }
+      return v; });
+  }
+  function pc(v){ v = v - ((v>>>1)&0x55555555); v = (v&0x33333333) + ((v>>>2)&0x33333333); return Math.imul((v+(v>>>4))&0x0F0F0F0F,0x01010101)>>>24; }
+  /* Codewords are split as (combination of the first kp rows) + (combination of the last lo rows).
+     Only one codeword per scalar family is visited: the first nonzero coefficient must be 1. */
+  function prep(code){
+    const F = makeField(code.q), q=code.q, n=code.n, k=code.k, G = parseRows(code,F);
+    let lo = 1; while(lo+1<=k-1 && Math.pow(q,lo+1)<=8192) lo++;
+    const kp = k-lo, NL = Math.pow(q,lo), NP = Math.pow(q,kp);
+    const char2 = F.p===2, E = F.e, W = char2 ? (n+31)>>>5 : (n+7)>>>3, EW = char2 ? E*W : W;
+    // char 2: one bit plane per coordinate of the field element; otherwise 4 bits per symbol
+    const pack = vec => { const o=new Int32Array(EW);
+      if(char2){ for(let i=0;i<n;i++){ const v=vec[i]; for(let b=0;b<E;b++) if((v>>b)&1) o[b*W+(i>>>5)] |= (1<<(i&31)); } }
+      else { for(let i=0;i<n;i++) o[i>>>3] |= vec[i] << ((i&7)*4); }
+      return o; };
+    const rowsMul = G.map(row => { const a=[null]; for(let s=1;s<q;s++){ const o=new Uint8Array(n); for(let i=0;i<n;i++) o[i]=F.mul[s*q+row[i]]; a.push(o); } return a; });
+    const Tu = new Uint8Array(NL*n), normLo = new Uint8Array(NL);
+    for(let idx=1; idx<NL; idx++){
+      let t=idx, pos=0, pwq=1; while(t%q===0){ t=Math.floor(t/q); pos++; pwq*=q; }
+      const d=t%q, prev=idx-d*pwq, src=rowsMul[k-1-pos][d];
+      for(let j=0;j<n;j++) Tu[idx*n+j]=F.add[Tu[prev*n+j]*q+src[j]];
+      let lead=idx; while(lead>=q) lead=Math.floor(lead/q); normLo[idx] = lead===1 ? 1 : 0;
+    }
+    const T = new Int32Array(NL*EW);
+    for(let idx=0; idx<NL; idx++) T.set(pack(Tu.subarray(idx*n,(idx+1)*n)), idx*EW);
+    return {F,q,n,k,kp,lo,NL,NP,char2,E,W,EW,rowsMul,T,normLo,pack,Xu:new Uint8Array(n),NXu:new Uint8Array(n)};
+  }
+  function runPrefix(st, pidx, hist){
+    const F=st.F, q=st.q, n=st.n, kp=st.kp, NL=st.NL, E=st.E, W=st.W, EW=st.EW, T=st.T, normLo=st.normLo, Xu=st.Xu, NXu=st.NXu;
+    let onlyNorm = false;
+    if(pidx===0){ onlyNorm = true; Xu.fill(0); }                    // prefix zero: the tail itself must be normalised
+    else {
+      let lead=pidx; while(lead>=q) lead=Math.floor(lead/q);
+      if(lead!==1) return 0;
+      Xu.fill(0); let t=pidx;
+      for(let r=kp-1;r>=0;r--){ const d=t%q; t=Math.floor(t/q); if(d){ const src=st.rowsMul[r][d]; for(let j=0;j<n;j++) Xu[j]=F.add[Xu[j]*q+src[j]]; } }
+    }
+    let classes = 0;
+    if(st.char2){
+      const X = st.pack(Xu);
+      for(let c=0,o=0;c<NL;c++,o+=EW){
+        if(onlyNorm && !normLo[c]) continue;
+        let wt=0;
+        if(E===3){ for(let w=0;w<W;w++) wt+=pc((X[w]^T[o+w])|(X[W+w]^T[o+W+w])|(X[2*W+w]^T[o+2*W+w])); }
+        else if(E===2){ for(let w=0;w<W;w++) wt+=pc((X[w]^T[o+w])|(X[W+w]^T[o+W+w])); }
+        else { for(let w=0;w<W;w++) wt+=pc(X[w]^T[o+w]); }
+        hist[wt]++; classes++;
+      }
+    } else {
+      for(let i=0;i<n;i++) NXu[i]=F.neg[Xu[i]];
+      const X = st.pack(NXu);                                        // a symbol of the sum is zero exactly where the tail equals -X
+      for(let c=0,o=0;c<NL;c++,o+=W){
+        if(onlyNorm && !normLo[c]) continue;
+        let wt=0;
+        for(let w=0;w<W;w++){ const v=X[w]^T[o+w]; wt+=pc((((v&0x77777777)+0x77777777)|v)&0x88888888); }
+        hist[wt]++; classes++;
+      }
+    }
+    return classes;
+  }
+  /* Nearest codeword to a received word, over the prefixes p0..p1-1 (every codeword this time, not one per family).
+     base holds minus the received word, so the weight of (codeword + base) is the number of places where they differ. */
+  function runCoset(st, p0, p1, base){
+    const F=st.F, q=st.q, n=st.n, kp=st.kp, NL=st.NL, E=st.E, W=st.W, EW=st.EW, T=st.T, Xu=st.Xu, NXu=st.NXu;
+    let best=n+1, bp=-1, bc=-1;
+    for(let pidx=p0; pidx<p1; pidx++){
+      Xu.set(base); let t=pidx;
+      for(let r=kp-1;r>=0;r--){ const d=t%q; t=Math.floor(t/q); if(d){ const src=st.rowsMul[r][d]; for(let j=0;j<n;j++) Xu[j]=F.add[Xu[j]*q+src[j]]; } }
+      if(st.char2){
+        const X = st.pack(Xu);
+        for(let c=0,o=0;c<NL;c++,o+=EW){
+          let wt=0;
+          if(E===3){ for(let w=0;w<W;w++) wt+=pc((X[w]^T[o+w])|(X[W+w]^T[o+W+w])|(X[2*W+w]^T[o+2*W+w])); }
+          else if(E===2){ for(let w=0;w<W;w++) wt+=pc((X[w]^T[o+w])|(X[W+w]^T[o+W+w])); }
+          else { for(let w=0;w<W;w++) wt+=pc(X[w]^T[o+w]); }
+          if(wt<best){ best=wt; bp=pidx; bc=c; }
+        }
+      } else {
+        for(let i=0;i<n;i++) NXu[i]=F.neg[Xu[i]];
+        const X = st.pack(NXu);
+        for(let c=0,o=0;c<NL;c++,o+=W){
+          let wt=0;
+          for(let w=0;w<W;w++){ const v=X[w]^T[o+w]; wt+=pc((((v&0x77777777)+0x77777777)|v)&0x88888888); }
+          if(wt<best){ best=wt; bp=pidx; bc=c; }
+        }
+      }
+    }
+    return {best, bp, bc};
+  }
+  return {makeField, parseRows, pc, prep, runPrefix, runCoset};
+}
+const CORE = coreFactory();
+const makeField = CORE.makeField, parseRows = CORE.parseRows;
+
+/* ---------- exhaustive weight enumeration, spread over Web Workers when the browser allows it ---------- */
+function verifyCode(code, onProgress, onDone, forceMain){
+  const t0 = Date.now(), n = code.n, st = CORE.prep(code), NP = st.NP;
+  let hist = new Float64Array(n+1), classes = 0, next = 0, doneP = 0, finished = false;
+  const finish = mode => { if(finished) return; finished = true; onDone({hist, classes, seconds:(Date.now()-t0)/1000, mode}); };
+  const mainThread = () => {
+    hist = new Float64Array(n+1); classes = 0; next = 0;
+    (function step(){ const ts=Date.now();
+      while(next<NP && Date.now()-ts<40){ classes += CORE.runPrefix(st,next,hist); next++; }
+      if(next<NP){ onProgress(next/NP); setTimeout(step,0); } else finish("one thread"); })();
+  };
+  if(forceMain || typeof Worker==="undefined" || typeof Blob==="undefined" || typeof URL==="undefined" || !URL.createObjectURL){ mainThread(); return; }
+  let url, workers = [], active = 0, fellBack = false;
+  const fallback = () => { if(fellBack || finished) return; fellBack = true; workers.forEach(w=>{ try{ w.terminate(); }catch(e){} }); mainThread(); };
+  try {
+    const src = "const CORE=("+coreFactory.toString()+")();let st=null;onmessage=function(e){const m=e.data;if(m.code){st=CORE.prep(m.code);return;}"
+      + "const hist=new Float64Array(st.n+1);let classes=0;for(let p=m.p0;p<m.p1;p++)classes+=CORE.runPrefix(st,p,hist);postMessage({hist:hist,classes:classes,count:m.p1-m.p0});};";
+    url = URL.createObjectURL(new Blob([src],{type:"text/javascript"}));
+  } catch(e){ mainThread(); return; }
+  const chunk = Math.max(16, Math.floor(NP/400));
+  let nw = 4; try { nw = Math.max(1, Math.min(8, navigator.hardwareConcurrency||4)); } catch(e){}
+  const give = w => {
+    if(fellBack) return;
+    if(next>=NP){ try{ w.terminate(); }catch(e){} active--; if(active===0) finish(workers.length+" threads"); return; }
+    const p0=next, p1=Math.min(NP,next+chunk); next=p1; w.postMessage({p0,p1});
+  };
+  for(let i=0;i<nw;i++){
+    let w; try { w = new Worker(url); } catch(e){ break; }
+    w.onmessage = e => { if(fellBack) return; const m=e.data; for(let j=0;j<=n;j++) hist[j]+=m.hist[j]; classes+=m.classes; doneP+=m.count; onProgress(doneP/NP); give(w); };
+    w.onerror = () => fallback();
+    workers.push(w); active++;
+  }
+  if(workers.length===0){ mainThread(); return; }
+  workers.forEach(w => { w.postMessage({code:{q:code.q,n:code.n,k:code.k,rows:code.rows}}); give(w); });
+}
+/* ---------- nearest-codeword decoding by exhaustive search (used by the damage-and-repair demo) ---------- */
+function decodeNearest(code, recv, onProgress, onDone, forceMain){
+  const t0 = Date.now(), F = CORE.makeField(code.q), n = code.n;
+  const base = new Uint8Array(n); for(let i=0;i<n;i++) base[i] = F.neg[recv[i]];
+  let st = null, NP = Math.pow(code.q, code.k), best = {best:n+1,bp:-1,bc:-1}, finished = false, next = 0, doneP = 0;
+  const take = r => { if(r.best<best.best || (r.best===best.best && r.bp>=0 && (best.bp<0 || r.bp<best.bp))) best = {best:r.best,bp:r.bp,bc:r.bc}; };
+  const finish = mode => { if(finished) return; finished = true; onDone({distance:best.best, index:best.bp*NLs+best.bc, seconds:(Date.now()-t0)/1000, mode}); };
+  let lo = 1; while(lo+1<=code.k-1 && Math.pow(code.q,lo+1)<=8192) lo++;
+  const NLs = Math.pow(code.q, lo); NP = Math.pow(code.q, code.k-lo);
+  const mainThread = () => {
+    st = st || CORE.prep(code); best = {best:n+1,bp:-1,bc:-1}; next = 0;
+    (function step(){ const ts=Date.now();
+      while(next<NP && Date.now()-ts<40){ const p1=Math.min(NP,next+8); take(CORE.runCoset(st,next,p1,base)); next=p1; }
+      if(next<NP){ onProgress(next/NP); setTimeout(step,0); } else finish("one thread"); })();
+  };
+  if(forceMain || typeof Worker==="undefined" || typeof Blob==="undefined" || typeof URL==="undefined" || !URL.createObjectURL){ mainThread(); return; }
+  let url, workers = [], active = 0, fellBack = false;
+  const fallback = () => { if(fellBack || finished) return; fellBack = true; workers.forEach(w=>{ try{ w.terminate(); }catch(e){} }); mainThread(); };
+  try {
+    const src = "const CORE=("+coreFactory.toString()+")();let st=null,base=null;onmessage=function(e){const m=e.data;if(m.code){st=CORE.prep(m.code);base=m.base;return;}"
+      + "const r=CORE.runCoset(st,m.p0,m.p1,base);r.count=m.p1-m.p0;postMessage(r);};";
+    url = URL.createObjectURL(new Blob([src],{type:"text/javascript"}));
+  } catch(e){ mainThread(); return; }
+  const chunk = Math.max(8, Math.floor(NP/200));
+  let nw = 4; try { nw = Math.max(1, Math.min(8, navigator.hardwareConcurrency||4)); } catch(e){}
+  const give = w => {
+    if(fellBack) return;
+    if(next>=NP){ try{ w.terminate(); }catch(e){} active--; if(active===0) finish(workers.length+" threads"); return; }
+    const p0=next, p1=Math.min(NP,next+chunk); next=p1; w.postMessage({p0,p1});
+  };
+  for(let i=0;i<nw;i++){
+    let w; try { w = new Worker(url); } catch(e){ break; }
+    w.onmessage = e => { if(fellBack) return; const m=e.data; take(m); doneP+=m.count; onProgress(doneP/NP); give(w); };
+    w.onerror = () => fallback();
+    workers.push(w); active++;
+  }
+  if(workers.length===0){ mainThread(); return; }
+  workers.forEach(w => { w.postMessage({code:{q:code.q,n:code.n,k:code.k,rows:code.rows}, base}); give(w); });
+}
+function summarize(code, res){
+  // a rank deficiency would show up as a codeword of weight 0
+  let d=-1; for(let w=0;w<=code.n;w++){ if(res.hist[w]>0){ d=w; break; } }
+  const Ad = res.hist[d]*(code.q-1);
+  let match = true; const exp = new Map(code.wd);
+  for(let w=0;w<=code.n;w++){ if((exp.get(w)||0) !== res.hist[w]*(code.q-1)) match=false; }
+  const expectClasses = (Math.pow(code.q,code.k)-1)/(code.q-1);
+  return {d, Ad, match, complete: res.classes===expectClasses};
+}
+
+if(typeof module!=="undefined"){ module.exports={CODES,CORE,verifyCode,summarize,decodeNearest}; }
+
+/* ---------- page wiring ---------- */
+if(typeof document!=="undefined"){
+  const nf = x => x.toLocaleString("en-US");
+  const byId = Object.fromEntries(CODES.map(c=>[c.id,c]));
+  let busy = false;
+  document.querySelectorAll(".verify").forEach(box => {
+    const code = byId[box.dataset.code], btn = box.querySelector("button"), bar = box.querySelector(".bar"), fill = bar.querySelector("span"), out = box.querySelector(".verdict");
+    btn.addEventListener("click", () => {
+      if(busy) return; busy = true;
+      document.querySelectorAll(".verify button").forEach(b=>b.disabled=true);
+      out.className="verdict"; out.textContent="Enumerating codewords…";
+      setTimeout(() => verifyCode(code, f => { fill.style.width=(100*f).toFixed(1)+"%"; bar.setAttribute("aria-valuenow", Math.round(100*f)); }, res => {
+        fill.style.width="100%"; bar.setAttribute("aria-valuenow","100");
+        const s = summarize(code,res), total = Math.pow(code.q,code.k)-1;
+        const ok = s.complete && s.d===code.d && s.match;
+        out.className = "verdict ok";
+        out.innerHTML = ok
+          ? `<span class="tick">✓ Confirmed.</span> Checked ${nf(res.classes)} codeword families, covering all ${nf(total)} nonzero codewords, in ${res.seconds.toFixed(1)} s on ${res.mode}. The lightest has ${s.d} nonzero symbols, and ${nf(s.Ad)} codewords reach that minimum. The table's previous best was ${code.prev}. The count at every weight matches the separate C program.`
+          : `<span class="cross">✗ Mismatch.</span> This run found minimum distance ${s.d} over ${nf(res.classes)} families. That does not agree with the claim and should be reported.`;
+        busy = false; document.querySelectorAll(".verify button").forEach(b=>{ b.disabled=false; });
+        btn.textContent = "Run the check again";
+      }), 30);
+    });
+  });
+
+  /* damage-and-repair demo */
+  (function(){
+    const box = document.getElementById("demo"); if(!box) return;
+    const code = byId[box.dataset.code], q = code.q, n = code.n, k = code.k, tcap = Math.floor((code.d-1)/2);
+    const F = makeField(q), G = parseRows(code, F), ALPHA = " ABCDEFGHIJKLMNOPQRSTUVWXYZ", LW = +box.dataset.letters, total = Math.pow(q,k);
+    const input = document.getElementById("demo-word"), grid = document.getElementById("demo-grid"), status = document.getElementById("demo-status");
+    const bDamage = document.getElementById("demo-damage"), bRepair = document.getElementById("demo-repair"), bReset = document.getElementById("demo-reset");
+    const bar = box.querySelector(".bar"), fill = bar.querySelector("span");
+    let sent = new Uint8Array(n), recv = new Uint8Array(n), fixed = null, running = false;
+    const clean = s => { let o=""; for(const ch of s.toUpperCase()){ if(ALPHA.indexOf(ch)>=0 && o.length<LW) o+=ch; } return o; };
+    const toIndex = w => { let v=0; for(let i=0;i<LW;i++){ const ch = i<w.length ? w[i] : " "; v = v*27 + ALPHA.indexOf(ch); } return v; };
+    const toWord = v => { if(v>=Math.pow(27,LW)) return null; let s=""; for(let i=0;i<LW;i++){ s = ALPHA[v%27] + s; v = Math.floor(v/27); } return s; };
+    const encode = idx => { const c = new Uint8Array(n); let t = idx;
+      for(let r=k-1;r>=0;r--){ const d=t%q; t=Math.floor(t/q); if(d){ const row=G[r]; for(let j=0;j<n;j++) c[j]=F.add[c[j]*q+F.mul[d*q+row[j]]]; } }
+      return c; };
+    const cells = [];
+    for(let i=0;i<n;i++){ const b=document.createElement("button"); b.type="button"; b.className="cell";
+      b.addEventListener("click", () => { if(running) return; fixed=null; recv[i]=(recv[i]+1)%q; render(); describe(); });
+      grid.appendChild(b); cells.push(b); }
+    const damaged = () => { let c=0; for(let i=0;i<n;i++) if(recv[i]!==sent[i]) c++; return c; };
+    function render(){
+      for(let i=0;i<n;i++){ const b=cells[i], hit = recv[i]!==sent[i], fx = fixed && fixed[i];
+        b.textContent = String(recv[i]); b.className = "cell" + (hit ? " hit" : (fx ? " fixed" : ""));
+        b.setAttribute("aria-label", "Symbol "+(i+1)+": "+recv[i]+(hit ? ", damaged" : (fx ? ", repaired" : ""))); }
+    }
+    function describe(){
+      const c = damaged();
+      status.className = "verdict";
+      status.textContent = c===0 ? "Nothing is damaged yet. Tap cells to change them, or damage "+tcap+" at random."
+        : c<=tcap ? c+" of "+n+" symbols damaged. The code guarantees repair of up to "+tcap+", wherever they fall."
+        : c+" of "+n+" symbols damaged, which is past the guarantee of "+tcap+". Repair may still work, but it is no longer certain.";
+      fill.style.width="0%"; bar.setAttribute("aria-valuenow","0");
+    }
+    function load(){ const w = clean(input.value); if(input.value!==w) input.value=w; sent = encode(toIndex(w)); recv = sent.slice(); fixed=null; render(); describe(); }
+    input.addEventListener("input", () => { if(!running) load(); });
+    bReset.addEventListener("click", () => { if(!running) load(); });
+    bDamage.addEventListener("click", () => { if(running) return; recv = sent.slice(); fixed=null;
+      const pos = Array.from({length:n},(_,i)=>i);
+      for(let j=0;j<tcap;j++){ const r = j + Math.floor(Math.random()*(n-j)); const tmp=pos[j]; pos[j]=pos[r]; pos[r]=tmp;
+        recv[pos[j]] = (sent[pos[j]] + 1 + Math.floor(Math.random()*(q-1))) % q; }
+      render(); describe(); });
+    bRepair.addEventListener("click", () => {
+      if(running || busy) return; running = true; busy = true;
+      const was = damaged(), before = recv.slice();
+      [bDamage,bRepair,bReset,input].concat(cells).forEach(e=>e.disabled=true);
+      document.querySelectorAll(".verify button").forEach(b=>b.disabled=true);
+      status.className="verdict"; status.textContent="Comparing the damaged word with every one of the "+nf(total)+" codewords…";
+      setTimeout(() => decodeNearest(code, before, f => { fill.style.width=(100*f).toFixed(1)+"%"; bar.setAttribute("aria-valuenow", Math.round(100*f)); }, res => {
+        fill.style.width="100%"; bar.setAttribute("aria-valuenow","100");
+        const c = encode(res.index), word = toWord(res.index); let same = true; for(let i=0;i<n;i++) if(c[i]!==sent[i]) same=false;
+        fixed = null;
+        if(same){ fixed = new Uint8Array(n); for(let i=0;i<n;i++) if(c[i]!==before[i]) fixed[i]=1; recv = sent.slice(); }
+        status.className = "verdict ok";
+        const spelled = word===null ? "does not spell a word" : "spells “"+word.replace(/ +$/,"")+"”";
+        status.innerHTML = same
+          ? (was===0 ? `<span class="tick">✓ Nothing to repair.</span> The word was already a codeword.`
+             : `<span class="tick">✓ Repaired.</span> The closest of all ${nf(total)} codewords differs from the damaged word in ${res.distance} place${res.distance===1?"":"s"} and ${spelled}. ${res.distance<=tcap ? "Every other codeword is further away." : "That was past the guarantee, and the search still landed on the right codeword."} Search time: ${res.seconds.toFixed(1)} s on ${res.mode}.`)
+          : `<span class="cross">✗ Not recovered.</span> With ${was} symbols damaged, a different codeword is now closer (${res.distance} places away). It ${spelled}. That can only happen beyond the guarantee of ${tcap}.`;
+        render();
+        running = false; busy = false;
+        [bDamage,bRepair,bReset,input].concat(cells).forEach(e=>e.disabled=false);
+        document.querySelectorAll(".verify button").forEach(b=>b.disabled=false);
+      }), 30);
+    });
+    load();
+  })();
+
+  /* program listings: text files stored beside the page, fetched when a listing is first opened */
+  document.querySelectorAll("details.codefile").forEach(d => d.addEventListener("toggle", async () => {
+    if(!d.open || d.dataset.loaded) return;
+    const pre = d.querySelector("pre");
+    try { const r = await fetch(d.dataset.src); if(!r.ok) throw new Error(r.status); pre.textContent = await r.text(); d.dataset.loaded = "1"; }
+    catch(e){ pre.textContent = "This listing is stored in a file beside the page and could not be loaded here."; }
+  }));
+
+  /* copy buttons */
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    const note = b.parentElement.querySelector(".copied");
+    try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); note.textContent="Copied."; }
+    catch(e){ note.textContent="Copying was blocked. Select the text below and copy it by hand."; }
+  }));
+
+  /* matrix portraits */
+  function drawPortraits(){
+    const cs = getComputedStyle(document.documentElement), accent = cs.getPropertyValue("--accent").trim(), rule = cs.getPropertyValue("--rule").trim();
+    document.querySelectorAll(".portrait canvas").forEach(cv => {
+      const code = byId[cv.dataset.code], F = makeField(code.q), G = parseRows(code,F);
+      const blocks = code.m>0 ? code.L : 1, gap = 0.6, cols = code.n + gap*(blocks - 1 + (code.na>0?1:0));
+      const cssW = cv.clientWidth, cw = cssW/(cols+1), chh = Math.max(7, Math.min(16, cw*1.9)), cssH = Math.round(chh*code.k + cw);
+      const dpr = window.devicePixelRatio||1; cv.width=Math.round(cssW*dpr); cv.height=Math.round(cssH*dpr); cv.style.height=cssH+"px";
+      const g = cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,cssW,cssH);
+      for(let r=0;r<code.k;r++) for(let c=0;c<code.n;c++){
+        const blk = code.m>0 ? Math.min(Math.floor(c/code.m), blocks) : 0, x = cw*0.5 + (c + gap*blk)*cw, y = cw*0.5 + r*chh, v = G[r][c];
+        if(v===0){ g.globalAlpha=1; g.fillStyle=rule; g.fillRect(x+cw*0.38,y+chh*0.42,Math.max(1,cw*0.24),Math.max(1,chh*0.16)); }
+        else { g.globalAlpha = 0.28 + 0.72*(v-1)/Math.max(1,code.q-2); g.fillStyle=accent; g.fillRect(x+0.5,y+0.5,Math.max(1,cw-1),Math.max(1,chh-1)); }
+      }
+      g.globalAlpha=1;
+    });
+  }
+
+  /* weight distribution charts: dots on a log axis */
+  function drawCharts(){
+    const NS="http://www.w3.org/2000/svg";
+    const el=(tag,attrs,parent,text)=>{ const e=document.createElementNS(NS,tag); for(const a in attrs) e.setAttribute(a,attrs[a]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; };
+    document.querySelectorAll(".chart-box").forEach(box => {
+      const code = byId[box.dataset.code]; box.textContent="";
+      const narrow = box.clientWidth<520, Wd = narrow?420:760, Ht = narrow?270:300, mL=narrow?64:86, mR=18, mT=30, mB=44;
+      const svg = el("svg",{viewBox:`0 0 ${Wd} ${Ht}`,role:"img","aria-label":`Weight distribution of the [${code.n}, ${code.k}, ${code.d}] code`},box);
+      const xmin = code.prev-3, xmax = code.n+1, counts = code.wd.map(p=>p[1]);
+      const lmin = Math.floor(Math.log10(Math.min(...counts))), lmax = Math.log10(Math.max(...counts))+0.25;
+      const X = w => mL + (w-xmin)/(xmax-xmin)*(Wd-mL-mR), Y = c => mT + (lmax-Math.log10(c))/(lmax-lmin)*(Ht-mT-mB);
+      const names = {0:"1",1:"10",2:"100",3:"1,000",4:"10,000",5:"100,000",6:"1 million",7:"10 million",8:"100 million",9:"1 billion",10:"10 billion"};
+      el("rect",{class:"band",x:X(xmin),y:mT,width:X(code.prev+0.5)-X(xmin),height:Ht-mT-mB},svg);
+      for(let t=lmin;t<=Math.floor(lmax);t++){ el("line",{class:"grid",x1:mL,x2:Wd-mR,y1:Y(10**t),y2:Y(10**t)},svg); el("text",{x:mL-8,y:Y(10**t)+4,"text-anchor":"end"},svg,names[t]||("10^"+t)); }
+      const stepX = narrow?10:5;
+      for(let w=Math.ceil(xmin/stepX)*stepX; w<=code.n; w+=stepX){ el("text",{x:X(w),y:Ht-mB+18,"text-anchor":"middle"},svg,String(w)); }
+      el("text",{x:(mL+Wd-mR)/2,y:Ht-6,"text-anchor":"middle"},svg,"Weight: number of nonzero symbols in the codeword");
+      el("text",{class:"lab",x:X(xmin)+4,y:mT-10},svg,`No codeword at ${code.prev} or below`);
+      const guide = el("line",{class:"guide",y1:mT,y2:Ht-mB},svg);
+      code.wd.forEach(([w,c]) => el("circle",{class:"dot"+(w===code.d?" min":""),cx:X(w),cy:Y(c),r:w===code.d?5:4},svg));
+      const [w0,c0] = code.wd[0];
+      el("text",{class:"lab",x:X(w0)+10,y:Y(c0)+4},svg,`${w0}: ${nf(c0)} codewords`);
+      const tip = document.createElement("div"); tip.className="tip"; box.appendChild(tip);
+      code.wd.forEach(([w,c]) => { const h = el("rect",{class:"hit",x:X(w-0.5),y:mT,width:X(w+0.5)-X(w-0.5),height:Ht-mT-mB},svg);
+        const show = () => { const r=svg.getBoundingClientRect(), b=box.getBoundingClientRect(), sx=r.width/Wd; tip.textContent=`Weight ${w}: ${nf(c)} codewords`; tip.style.left=Math.min(Math.max((r.left-b.left)+X(w)*sx, 90), b.width-90)+"px"; tip.style.top=((r.top-b.top)+Y(c)*sx)+"px"; tip.style.visibility="visible"; guide.setAttribute("x1",X(w)); guide.setAttribute("x2",X(w)); guide.style.visibility="visible"; };
+        const hide = () => { tip.style.visibility="hidden"; guide.style.visibility="hidden"; };
+        h.addEventListener("pointerenter",show); h.addEventListener("pointerdown",show); h.addEventListener("pointerleave",hide); });
+      /* table view */
+      const fig = box.parentElement; let det = fig.querySelector("details.wd");
+      if(!det){ det=document.createElement("details"); det.className="wd"; const sm=document.createElement("summary"); sm.textContent="Show these numbers as a table"; det.appendChild(sm);
+        const wrap=document.createElement("div"); wrap.className="wdtable"; const tb=document.createElement("table");
+        tb.innerHTML="<thead><tr><th scope='col'>Weight</th><th scope='col'>Codewords</th></tr></thead><tbody>"+code.wd.map(([w,c])=>`<tr><td>${w}</td><td>${nf(c)}</td></tr>`).join("")+"</tbody>";
+        wrap.appendChild(tb); det.appendChild(wrap); fig.appendChild(det); }
+    });
+  }
+  function redraw(){ drawPortraits(); drawCharts(); }
+  redraw();
+  let rt=null; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(redraw,150); });
+  new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  if(window.matchMedia){ const mq=window.matchMedia("(prefers-color-scheme: dark)"); if(mq.addEventListener) mq.addEventListener("change",redraw); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+}
+</script>
+</body>
+</html>

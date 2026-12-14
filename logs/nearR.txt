@@ -1,0 +1,7 @@
+RECORD q=9 n=113 k=7 d=89 lb=88 ub=95 cnt=14 | m=28 alpha=1 r=3 d1=3 t1=26 d2=3 t2=156 Q=18928 na=1 delta=1 | s1=0,25,19,14 s2=0,339,633,579
+RECORD q=9 n=112 k=10 d=82 lb=81 ub=91 cnt=15 | m=37 alpha=1 r=2 d1=1 t1=0 d2=9 t2=10470824 Q=10470824 na=1 delta=1 | s1=0,0,0 s2=0,6115232,3201781
+RECORD q=5 n=100 k=11 d=63 lb=62 ub=71 cnt=16 | m=33 alpha=1 r=2 d1=1 t1=0 d2=10 t2=295928 Q=295928 na=1 delta=1 | s1=0,0,0 s2=0,236876,41514
+RECORD q=9 n=113 k=7 d=89 lb=88 ub=95 cnt=20 | m=28 alpha=1 r=3 d1=3 t1=26 d2=3 t2=52 Q=18928 na=1 delta=1 | s1=0,17,23,22 s2=0,252,430,704
+RECORD q=9 n=125 k=9 d=95 lb=94 ub=104 cnt=27 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=320 Q=1049600 na=2 delta=2 | s1=0,124,17 s2=0,282,4310
+RECORD q=9 n=106 k=9 d=79 lb=78 ub=87 cnt=33 | m=35 alpha=1 r=3 d1=2 t1=32 d2=6 t2=15184 Q=1214720 na=1 delta=1 | s1=0,8,10 s2=0,3507,75747
+RECORD q=5 n=57 k=11 d=32 lb=31 ub=37 cnt=45 | m=11 alpha=1 r=3 d1=5 t1=284 d2=5 t2=568 Q=887216 na=2 delta=2 | s1=0,28,256,19,269 s2=0,1905,1208,2067,1921

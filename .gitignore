@@ -1,0 +1,13 @@
+# compiled programs (make)
+src/qt
+src/ext
+src/ext3
+verify/mindist
+__pycache__/
+*.pyc
+
+# third-party pages and tables; download them with tools/fetch_codetables.py
+tables/bounds_q*.txt
+tables/tab*.html
+results/*.table_entry.html
+report/code_manifest.json

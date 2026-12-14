@@ -1,0 +1,9 @@
+MIN 68 (expected 68) points: w68=19 w69=1216 w70=3249  (56s)
+TABLES NA=59049 NB=59049 row=4544  (60s)
+FUNCTIONALS good=46499974 tested=435848050 (exhaustive) fewest level-1 zeros=82, keeping 500517 with at most 110  (108s)
+KEPT 500517 functionals  (163s)
+SEARCH scanned 94055 of 500517 first functionals  (1172s)
+CHAIN t=3
+COL 1 -1 0 2 4 -1 7 7 3 5 6
+COL 2 0 5 4 6 4 2 4 5 6 6
+COL 3 0 1 -1 7 7 -1 7 5 0 4

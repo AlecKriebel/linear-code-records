@@ -1,0 +1,3 @@
+# q=7 n=34 k=11 d=17 pts=55 T=3: chain 1 (48s) MIN 17 (expected 17) points: w17=55 w18=1518 w19=7238 FUNCTIONALS good=60169 tested=300000000 total=329554457 (sampled) kept=60169
+# q=7 n=78 k=11 d=50 pts=110 T=3: chain 1 (61s) MIN 50 (expected 50) points: w50=110 w51=1298 w52=4015 FUNCTIONALS good=21 tested=300000000 total=329554457 (sampled) kept=21
+# extrun done

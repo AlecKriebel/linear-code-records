@@ -1,0 +1,4 @@
+# q=7 n=90 k=11 d=59 pts=110 T=1: chain 1 (67s) MIN 59 (expected 59) points: w59=110 FUNCTIONALS good=39 tested=300000000 total=329554457 (sampled) kept=39
+EXT q7_n91_k11_d60: verified d=60 A_d=1728 rank_ok=True | table lb=59 ub=69 lit=59 | IMPROVES=True optimal=False (26.8s)
+# q=7 n=90 k=11 d=59 pts=110 T=2: chain 1 (66s) MIN 59 (expected 59) points: w59=110 w60=1287 FUNCTIONALS good=43 tested=300000000 total=329554457 (sampled) kept=43
+# extrun done

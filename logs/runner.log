@@ -1,0 +1,47 @@
+19:07:17 start q7a: D1MAX=1 NAMAX=4 python3 sweepx.py 7 100 1.2e7 40 1 1 0 21 8 10
+19:14:21 start q9b: D1MIN=2 D1MAX=3 NAMAX=6 python3 sweepx.py 9 130 1.2e7 30 1 1 0 22 9 10
+19:14:30 start q8r3a: NAMAX=2 python3 sweep3.py 8 130 2.5e6 8 1 2 0 31 9 10
+19:17:33 start q8r3b: NAMAX=2 python3 sweep3.py 8 130 2.5e6 8 1 2 1 31 9 10
+19:17:51 start q9r3: NAMAX=2 python3 sweep3.py 9 130 3e6 8 1 1 0 32 9 10
+19:19:55 start deep8: python3 deep.py ../logs/near_q8.txt 240 41
+19:20:28 start deep9: python3 deep.py ../logs/near_q9.txt 240 42
+19:22:16 start deep5: python3 deep.py ../logs/near_q5.txt 240 43
+19:26:04 start q7r3: NAMAX=2 python3 sweep3.py 7 100 3e6 8 1 1 0 33 9 11
+19:31:08 start deepB9: python3 deep.py ../logs/nearB9.txt 200 51
+19:42:27 start q5r3: NAMAX=2 python3 sweep3.py 5 130 3e6 8 1 1 0 34 10 13
+19:48:00 start q8r3k8: NAMAX=2 python3 sweep3.py 8 130 3e6 6 1 1 0 71 7 8
+19:49:04 start q9r3k8: NAMAX=2 python3 sweep3.py 9 130 3e6 6 1 1 0 72 7 8
+19:49:52 start q7r3k8: NAMAX=2 python3 sweep3.py 7 100 3e6 6 1 1 0 73 7 8
+19:53:10 start deepB7: python3 deep.py ../logs/nearB7.txt 200 54
+19:57:58 start q9r3k11: NAMAX=2 python3 sweep3.py 9 130 3e6 8 1 1 0 75 11 11
+19:58:01 start q8r3k11: NAMAX=2 python3 sweep3.py 8 130 3e6 8 1 1 0 76 11 12
+19:58:04 start q7r3k12: NAMAX=2 python3 sweep3.py 7 100 3e6 8 1 1 0 77 12 13
+19:58:08 start q5r3c: NAMAX=2 python3 sweep3.py 5 130 3e6 8 1 1 0 78 14 16
+19:58:11 start q9r3s2: NAMAX=3 python3 sweep3.py 9 130 3e6 10 1 1 0 79 9 10
+20:02:14 start deepR: python3 deep.py ../logs/nearR.txt 300 61
+20:03:17 start q9r3k10: NAMAX=2 python3 sweep3.py 9 130 6e6 20 1 1 0 83 10 10
+20:05:20 start q8r3s2: NAMAX=3 python3 sweep3.py 8 130 3e6 10 1 1 0 80 9 10
+20:09:23 start q9x4a (manual): NAMAX=2 NBMAX=3 python3 sweep4.py 9 130 3e6 8 1 1 0 91 7 9
+20:09:23 start q5x4a (manual): NAMAX=2 NBMAX=3 python3 sweep4.py 5 130 3e6 8 1 1 0 94 8 13
+20:17:10 start q8x4a: NAMAX=2 NBMAX=3 python3 sweep4.py 8 130 3e6 8 1 1 0 92 7 10
+20:18:44 start q7x4a: NAMAX=2 NBMAX=3 python3 sweep4.py 7 100 3e6 8 1 1 0 93 7 10
+20:19:02 start q4r3: NAMAX=2 python3 sweep3.py 4 256 3e6 8 1 1 0 35 10 15
+20:19:35 start q3r3: NAMAX=2 python3 sweep3.py 3 243 3e6 8 1 1 0 36 12 19
+20:22:53 start q9x4b: NAMAX=2 NBMAX=3 python3 sweep4.py 9 130 6e6 20 1 1 0 95 10 10
+20:23:11 start q4x4a: NAMAX=2 NBMAX=3 python3 sweep4.py 4 256 3e6 8 1 1 0 97 9 14
+20:25:29 start q4r3b: NAMAX=2 python3 sweep3.py 4 256 3e6 8 1 1 0 135 10 15
+20:28:35 start q9k46r3 (manual): NAMAX=2 python3 sweep3.py 9 130 3e6 3 0 1 0 212 4 6
+20:29:35 start deepF4 (manual): python3 deep.py ../logs/nearF4.txt 150 71
+20:29:43 stopped q4r3b (no ties in 40 configs; GF(4)/GF(3) moved to the end of the queue)
+20:35:27 start q9m19 (manual): MONLY=19 D1MAX=1 NAMAX=3 python3 sweepx.py 9 130 2.2e7 60 1 1 0 301 10 10
+20:36:14 start q7m22 (manual): MONLY=22 D1MAX=1 NAMAX=3 python3 sweepx.py 7 100 1.4e7 60 1 1 0 302 11 11
+20:36:47 stopped q9x4b (no ties after 7 configs; memory needed for the period-19 search)
+20:37:10 start q9m34 (manual): MONLY=34 D1MIN=2 D1MAX=2 NAMAX=4 python3 sweepx.py 9 130 1.4e7 60 1 1 0 303 10 10
+20:37:45 stopped q9m34 (to be rerun when memory frees up)
+20:44:35 start q9k46x: D1MAX=3 NAMAX=4 python3 sweepx.py 9 130 3e6 3 3 1 0 214 4 6
+20:48:22 held the small-job queue and stopped deepF4, q9k46x to give the period-19 family the CPU
+20:48:24 queue empty
+21:00:17 start q9m34 (lane B): env MONLY=34 D1MIN=2 D1MAX=2 NAMAX=4 python3 sweepx.py 9 130 1.4e7 60 1 1 0 303 10 10
+21:06:42 start q9r3k10b (lane B): env NAMAX=2 python3 sweep3.py 9 130 1.2e7 30 1 1 0 304 10 10 34 35
+21:10:02 start deepM19 (lane A): python3 deep.py ../logs/nearM19.txt 420 72
+21:16:58 start q7r3k11 (lane B): env NAMAX=2 python3 sweep3.py 7 100 1.2e7 20 1 1 0 84 11 11

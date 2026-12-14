@@ -1,0 +1,7 @@
+TIE q=8 n=110 k=9 d=80 lb=80 ub=89 cnt=33 | m=27 alpha=1 r=3 d1=2 t1=7 d2=6 t2=9709 Q=611667 na=0 nb=2 gb=1 delta=0 | s1=0,4,3,5 s2=0,25214,61489,74630
+TIE q=8 n=110 k=9 d=80 lb=80 ub=89 cnt=31 | m=27 alpha=1 r=3 d1=2 t1=14 d2=6 t2=9709 Q=611667 na=0 nb=2 gb=1 delta=0 | s1=0,1,5,0 s2=0,42713,14736,62915
+TIE q=8 n=110 k=9 d=80 lb=80 ub=89 cnt=32 | m=27 alpha=1 r=3 d1=2 t1=28 d2=6 t2=9709 Q=611667 na=0 nb=2 gb=1 delta=0 | s1=0,0,2,1 s2=0,41253,27085,65128
+TIE q=8 n=120 k=7 d=93 lb=93 ub=100 cnt=25 | m=117 alpha=1 r=3 d1=2 t1=7 d2=4 t2=35 Q=2205 na=1 nb=2 gb=1 delta=1 | s1=0 s2=0
+TIE q=8 n=120 k=7 d=93 lb=93 ub=100 cnt=25 | m=117 alpha=1 r=3 d1=2 t1=7 d2=4 t2=35 Q=2205 na=0 nb=3 gb=2 delta=0 | s1=0 s2=0
+TIE q=8 n=121 k=7 d=94 lb=94 ub=101 cnt=26 | m=117 alpha=1 r=3 d1=2 t1=7 d2=4 t2=35 Q=2205 na=1 nb=3 gb=2 delta=1 | s1=0 s2=0
+TIE q=8 n=32 k=7 d=20 lb=20 ub=23 cnt=22 | m=15 alpha=1 r=3 d1=2 t1=21 d2=4 t2=273 Q=17199 na=0 nb=2 gb=1 delta=0 | s1=0,7 s2=0,699

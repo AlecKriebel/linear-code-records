@@ -1,0 +1,17 @@
+TIE q=9 n=84 k=9 d=62 lb=62 ub=68 cnt=162 | m=82 alpha=1 r=3 d1=4 t1=80 d2=4 t2=320 Q=524800 na=2 delta=2 | s1=0 s2=0
+TIE q=9 n=83 k=9 d=62 lb=62 ub=67 cnt=122 | m=82 alpha=1 r=3 d1=4 t1=80 d2=4 t2=640 Q=524800 na=1 delta=1 | s1=0 s2=0
+TIE q=9 n=84 k=9 d=62 lb=62 ub=68 cnt=122 | m=82 alpha=1 r=3 d1=4 t1=80 d2=4 t2=640 Q=524800 na=2 delta=2 | s1=0 s2=0
+TIE q=9 n=124 k=9 d=94 lb=94 ub=103 cnt=15 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=320 Q=1049600 na=1 delta=1 | s1=0,115,153 s2=0,3806,2979
+TIE q=9 n=126 k=9 d=95 lb=95 ub=105 cnt=6 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=320 Q=1049600 na=3 delta=3 | s1=0,80,135 s2=0,1800,3755
+TIE q=9 n=42 k=9 d=26 lb=26 ub=30 cnt=1 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=640 Q=1049600 na=1 delta=1 | s1=0 s2=0
+TIE q=9 n=83 k=9 d=62 lb=62 ub=67 cnt=244 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=640 Q=1049600 na=1 delta=1 | s1=0,0 s2=0,3280
+TIE q=9 n=124 k=9 d=94 lb=94 ub=103 cnt=12 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=640 Q=1049600 na=1 delta=1 | s1=0,88,3 s2=0,4235,5479
+TIE q=9 n=43 k=9 d=27 lb=27 ub=31 cnt=13 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=640 Q=1049600 na=2 delta=2 | s1=0 s2=0
+TIE q=9 n=84 k=9 d=62 lb=62 ub=68 cnt=244 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=640 Q=1049600 na=2 delta=2 | s1=0,0 s2=0,3280
+TIE q=9 n=125 k=9 d=95 lb=95 ub=104 cnt=34 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=640 Q=1049600 na=2 delta=2 | s1=0,40,64 s2=0,3637,2506
+TIE q=9 n=126 k=9 d=95 lb=95 ub=105 cnt=11 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=640 Q=1049600 na=3 delta=3 | s1=0,8,127 s2=0,883,2924
+TIE q=9 n=124 k=9 d=94 lb=94 ub=103 cnt=15 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=960 Q=1049600 na=1 delta=1 | s1=0,153,101 s2=0,930,6526
+TIE q=9 n=126 k=9 d=95 lb=95 ub=105 cnt=10 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=960 Q=1049600 na=3 delta=3 | s1=0,97,86 s2=0,2403,1346
+TIE q=9 n=124 k=9 d=94 lb=94 ub=103 cnt=12 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=1760 Q=1049600 na=1 delta=1 | s1=0,6,5 s2=0,6272,2452
+TIE q=9 n=126 k=9 d=95 lb=95 ub=105 cnt=10 | m=41 alpha=1 r=3 d1=4 t1=160 d2=4 t2=1760 Q=1049600 na=3 delta=3 | s1=0,78,139 s2=0,5108,1642
+TIE q=9 n=107 k=9 d=79 lb=79 ub=88 cnt=6 | m=35 alpha=1 r=3 d1=2 t1=32 d2=6 t2=15184 Q=1214720 na=2 delta=2 | s1=0,7,1 s2=0,35612,15905
